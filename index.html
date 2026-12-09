@@ -340,6 +340,10 @@ legend{font-family:var(--f-sans);font-weight:700;font-size:12px;letter-spacing:.
 .mp-cd{position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:#1a1a1c center/cover no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
 .mp-cd::after{content:"";position:absolute;inset:38%;border-radius:50%;background:var(--page);box-shadow:0 0 0 2px #d9d9dc}
 .mp.on .mp-cd{animation:ost-spin 3.6s linear infinite}
+.mp-slot{margin-top:18px;max-width:360px;aspect-ratio:16/11;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--f-sans);font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.mp-slot.used{aspect-ratio:auto;border-color:transparent}.mp-slot.used span{visibility:hidden}
+.mp.docked{position:fixed;right:auto;bottom:auto;z-index:5;box-shadow:none;border:1px solid var(--ink)}
+.mp.docked .mp-bar{border-top:1px solid var(--ink)}
 .mp-t{flex:1;min-width:0;font-family:var(--f-sans);font-size:12px;line-height:1.35}
 .mp-t b,.mp-t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mp-t b{font-weight:600}.mp-t small{color:var(--muted)}
@@ -462,7 +466,7 @@ function ytId(u){var m=/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-
 function mpTrack(pid,i){var p=byId(pid),tr=p?(p.tracks||[]).filter(function(t){return t&&(t.title||t.url)}):[];return tr[i]?{p:p,t:tr[i],n:tr.length}:null}
 function mpDock(){var d=document.getElementById('mp');if(d)return d;d=document.createElement('div');d.id='mp';d.className='mp';d.setAttribute('role','region');d.setAttribute('aria-label','테마곡 플레이어');
   d.innerHTML='<div class="mp-v"><div id="mp-yt"></div></div><div class="mp-bar"><span class="mp-cd" aria-hidden="true"></span><span class="mp-t"></span><button type="button" class="mp-b" data-mp="toggle" aria-label="재생 / 일시정지">❚❚</button><button type="button" class="mp-b" data-mp="next" aria-label="다음 곡">›</button><button type="button" class="mp-b" data-mp="close" aria-label="닫기">✕</button></div>';
-  document.body.appendChild(d);
+  document.body.appendChild(d);mpFollow();
   d.addEventListener('click',function(e){var b=e.target.closest('[data-mp]');if(!b)return;var k=b.dataset.mp;if(k==='toggle'){if(!yt||!yt.getPlayerState)return;if(yt.getPlayerState()===1){yt.pauseVideo();mpSet(false)}else{yt.playVideo();mpSet(true)}}else if(k==='next')mpNext();else mpClose()});return d}
 function mpSet(on){var x=mpCur&&mpTrack(mpCur.pid,mpCur.i),old=playing;playing=on&&mpCur?{pid:mpCur.pid,i:mpCur.i}:null;var d=document.getElementById('mp');
   if(d&&x){d.querySelector('.mp-t').innerHTML='<b>'+esc(x.t.title||'')+'</b>'+(x.t.artist?'<small>'+esc(x.t.artist)+'</small>':'');d.classList.toggle('on',!!on);d.querySelector('[data-mp="toggle"]').textContent=on?'❚❚':'▶';d.style.setProperty('--pc',x.p.color||'#121212');d.querySelector('.mp-cd').style.backgroundImage=x.p.cover?'url("'+String(x.p.cover).replace(/["\\]/g,'')+'")':''}
@@ -475,7 +479,13 @@ function mpPlay(pid,i){var x=mpTrack(pid,i);if(!x)return;var vid=ytId(x.t.url);i
 function mpToggle(pid,i){if(mpCur&&mpCur.pid===pid&&mpCur.i===i&&yt&&yt.getPlayerState){if(yt.getPlayerState()===1){yt.pauseVideo();mpSet(false)}else{yt.playVideo();mpSet(true)}return}mpPlay(pid,i)}
 function mpNext(auto){if(!mpCur)return;var x=mpTrack(mpCur.pid,mpCur.i);if(x&&mpCur.i+1<x.n)mpPlay(mpCur.pid,mpCur.i+1);else if(auto)mpSet(false);else mpPlay(mpCur.pid,0)}
 function mpStop(){if(yt&&yt.pauseVideo)yt.pauseVideo();mpSet(false)}
-function mpClose(){if(yt&&yt.destroy){try{yt.destroy()}catch(_){}}yt=null;var d=document.getElementById('mp');if(d)d.remove();var old=playing;playing=null;mpCur=null;if(old)refreshOst(old.pid)}
+var mpRaf=0;
+function mpFollow(){cancelAnimationFrame(mpRaf);var d=document.getElementById('mp');if(!d)return;
+  var sl=mpCur&&document.querySelector('.mp-slot[data-pid="'+mpCur.pid+'"]'),r=sl&&sl.getBoundingClientRect();
+  if(r&&r.width>0){d.classList.add('docked');d.style.left=r.left+'px';d.style.top=r.top+'px';d.style.width=r.width+'px';var hh=d.offsetHeight+'px';if(sl.style.height!==hh)sl.style.height=hh;sl.classList.add('used')}
+  else{d.classList.remove('docked');d.style.left=d.style.top=d.style.width=''}
+  mpRaf=requestAnimationFrame(mpFollow)}
+function mpClose(){cancelAnimationFrame(mpRaf);document.querySelectorAll('.mp-slot.used').forEach(function(x){x.classList.remove('used');x.style.height=''});if(yt&&yt.destroy){try{yt.destroy()}catch(_){}}yt=null;var d=document.getElementById('mp');if(d)d.remove();var old=playing;playing=null;mpCur=null;if(old)refreshOst(old.pid)}
 function urlOk(u){return /^https?:\/\//i.test(String(u||''))?String(u):''}
 function ostHtml(p,k){
   var tr=(p.tracks||[]).filter(function(t){return t&&(t.title||t.url)});
@@ -485,7 +495,7 @@ function ostHtml(p,k){
   if(!tr.length)return h+'<p class="muted">아직 넣어둔 테마곡이 없어요. ‘이 페어 편집’에서 곡을 넣어주세요. (이 안내는 나만 보여요)</p></section>';
   var cv=p.cover?'<img src="'+esc(p.cover)+'" alt="">':'';
   h+='<div class="ost-body"><div><div class="deck'+(cur?' on':'')+'" style="--pc:'+esc(p.color||'#121212')+'"><div class="slot"><div class="disc">'+cv+'<i class="hole"></i></div></div><div class="sleeve">'+cv+'<b><small>Original soundtrack</small>'+brk(p.name)+'</b></div></div>';
-  h+='<div class="np" aria-live="polite">'+(cur?'<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="np-t"><span class="label">Now playing</span><span>'+esc(cur.title)+(cur.artist?' — '+esc(cur.artist):'')+'</span></span><button class="btn ghost" data-act="trkstop" data-id="'+esc(p.id)+'">멈춤</button>':'<span class="label">곡을 누르면 CD가 돌아가요</span>')+'</div></div>';
+  h+='<div class="np" aria-live="polite">'+(cur?'<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="np-t"><span class="label">Now playing</span><span>'+esc(cur.title)+(cur.artist?' — '+esc(cur.artist):'')+'</span></span><button class="btn ghost" data-act="trkstop" data-id="'+esc(p.id)+'">멈춤</button>':'<span class="label">곡을 누르면 CD가 돌아가요</span>')+'</div>'+(EMBED?'<div class="mp-slot" data-pid="'+esc(p.id)+'"><span>곡을 누르면 여기서 재생돼요</span></div>':'')+'</div>';
   h+='<div><div class="label" style="margin-bottom:10px">Side A · '+two(tr.length)+' tracks</div><ol class="trk">';
   tr.forEach(function(t,i){var u=EMBED&&ytId(t.url)?'':urlOk(t.url),isOn=i===on,at=' class="tk'+(isOn?' on':'')+'" data-act="track" data-id="'+esc(p.id)+'" data-i="'+i+'"';
     var inner='<span class="tk-n">'+two(i+1)+'</span><span class="tk-t"><b>'+esc(t.title||'제목 없음')+'</b>'+(t.artist?'<small>'+esc(t.artist)+'</small>':'')+'</span><span class="tk-p">'+(isOn?'<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>Playing':(u?'YouTube ↗':'▶'))+'</span>';
