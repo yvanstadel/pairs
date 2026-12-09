@@ -340,10 +340,11 @@ legend{font-family:var(--f-sans);font-weight:700;font-size:12px;letter-spacing:.
 .mp-cd{position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:#1a1a1c center/cover no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
 .mp-cd::after{content:"";position:absolute;inset:38%;border-radius:50%;background:var(--page);box-shadow:0 0 0 2px #d9d9dc}
 .mp.on .mp-cd{animation:ost-spin 3.6s linear infinite}
-.mp-slot{margin-top:18px;max-width:360px;aspect-ratio:16/11;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--f-sans);font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.mp-slot{margin-top:18px;max-width:260px;aspect-ratio:16/11;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--f-sans);font-size:11px;letter-spacing:.08em;color:var(--muted)}
 .mp-slot.used{aspect-ratio:auto;border-color:transparent}.mp-slot.used span{visibility:hidden}
 .mp.docked{position:fixed;right:auto;bottom:auto;z-index:5;box-shadow:none;border:1px solid var(--ink)}
 .mp.docked .mp-bar{border-top:1px solid var(--ink)}
+.mp.docked .mp-cd{display:none}.mp.docked .mp-bar{padding:7px 6px 7px 10px;gap:6px}.mp.docked .mp-b{width:30px;height:30px;font-size:12px}
 .mp-t{flex:1;min-width:0;font-family:var(--f-sans);font-size:12px;line-height:1.35}
 .mp-t b,.mp-t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mp-t b{font-weight:600}.mp-t small{color:var(--muted)}
