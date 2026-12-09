@@ -1,0 +1,129 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>배우자 사분면 진단 · Elias &amp; Torri</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=Oswald:wght@500;600&family=Montserrat:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono&display=swap">
+<style>
+:root{--ink:#121212;--muted:#7C7C7C;--line:#E3E3E3;--field:#F4F4F4;--page:#fff;--acc:#E39B0B;
+--didone:"Bodoni Moda","Noto Sans KR",Georgia,serif;--cond:"Oswald","Noto Sans KR",sans-serif;--sans:"Montserrat","Noto Sans KR",sans-serif;--kr:"Noto Sans KR",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--page);color:var(--ink)}
+body{font:14px/1.7 var(--kr);-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:36px 28px 40px}
+.k{font:600 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.top{display:flex;justify-content:space-between;gap:12px}.top .mono{font:11px var(--mono);color:var(--muted)}
+h1{font:400 clamp(38px,8vw,60px)/1 var(--didone);letter-spacing:-.01em;margin:22px 0 6px}
+h1 i{font-style:italic}
+.sub{font:500 13px var(--kr);color:var(--muted);margin:0 0 26px}
+.meta{display:grid;grid-template-columns:2fr 1fr 1fr;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.meta>div{padding:12px 14px 14px 0}.meta>div+div{border-left:1px solid var(--line);padding-left:14px}
+.meta b{display:block;font:600 15px var(--kr);margin-top:6px}.meta .bb{color:var(--acc)}
+h2{display:flex;align-items:baseline;gap:12px;font:600 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:10px;margin:48px 0 22px}
+h2 .n{font:400 30px/1 var(--didone);letter-spacing:0}h2 .kr{font:700 17px var(--kr);letter-spacing:0;text-transform:none}h2 .r{margin-left:auto;font-size:10px;color:var(--muted)}
+.v{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start}
+.cw{position:relative}.chart{display:block;width:100%;height:auto;font-family:var(--kr)}
+.chart .frame{fill:none;stroke:var(--line)}.chart .g{stroke:var(--line);stroke-dasharray:2 4}.chart .axis{stroke:var(--ink);stroke-width:1.4}
+.chart .ax{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px}
+.chart .ql{font-size:13px;font-weight:500;fill:#B9B9B9}.chart .ql.on{fill:var(--ink);font-weight:700}
+.chart .qa{fill:#EDEDED}.chart .qb{fill:color-mix(in srgb,var(--acc) 9%,#fff)}
+.chart .da{fill:var(--ink);stroke:#fff;stroke-width:3}.chart .db{fill:var(--acc);stroke:#fff;stroke-width:3}
+.bub{position:absolute;left:var(--x);top:var(--y);width:min(54%,230px);background:#fff;border:1.3px solid var(--ink);padding:9px 11px;font:500 11.5px/1.5 var(--kr);box-shadow:3px 3px 0 var(--ink);z-index:2}
+.bub .bn{display:block;font:600 9.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.bub.bb{border-color:var(--acc);box-shadow:3px 3px 0 var(--acc)}.bub.bb .bn{color:var(--acc)}
+.bub.r{transform:translate(14px,var(--ty))}.bub.l{transform:translate(calc(-100% - 14px),var(--ty))}
+.bub.b{--ty:16px}.bub.t{--ty:calc(-100% - 16px)}
+.st{border-top:2px solid var(--ink)}
+.sh{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.sh .nm{font:700 14px var(--kr);display:flex;align-items:center;gap:8px}.sh .nm:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.sh.b .nm{color:var(--acc)}.sh.b .nm:before{background:var(--acc)}
+.sh .ax2{font:600 9.5px var(--sans);letter-spacing:.08em;color:var(--muted);text-align:right}.sh .val{font:400 26px/1 var(--didone);text-align:right;display:block;color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin-top:6px}td{padding:6px 4px;border-bottom:1px solid var(--line);font-size:13px}
+td:nth-child(3),td:nth-child(4){text-align:center;width:62px}tr.sec td{font:700 11px var(--kr);color:var(--muted);background:var(--field);padding:6px 8px}
+.qn{font:11px var(--mono);color:var(--muted)}
+.pill{display:inline-block;min-width:38px;padding:2px 8px;border-radius:99px;font:600 12px/1.5 var(--sans);text-align:center;border:1.4px solid var(--ink);background:var(--ink);color:#fff}
+.pill.neg{background:#fff;color:var(--ink)}.pill.b{border-color:var(--acc);background:var(--acc)}.pill.b.neg{background:#fff;color:var(--acc)}
+.vcards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.vcard{display:flex;gap:14px;align-items:center;border:1.5px solid var(--ink);padding:14px 16px}.vcard.b{border-color:var(--acc)}
+.ic{display:inline-flex;width:30px;height:30px;flex:none}.ic svg{width:100%;height:100%}.b .ic{color:var(--acc)}
+.vk{font:600 11px var(--kr);color:var(--muted)}.vcard.b .vk{color:var(--acc)}.vt{font:700 21px/1.2 var(--kr)}.vt small{font:500 11px var(--sans);color:var(--muted);margin-left:4px}
+.profs{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.prof .pk{font:700 19px var(--kr);display:flex;align-items:center;gap:8px}.prof .pk:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.prof.b .pk{color:var(--acc)}.prof.b .pk:before{background:var(--acc)}
+.prof h3{display:flex;align-items:center;gap:10px;font:700 30px/1.1 var(--kr);margin:16px 0 6px}.prof h3 .ic{width:34px;height:34px}
+.jj{font:600 11px var(--kr);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.pen{font:600 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.prof p{margin:12px 0}.tags{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:6px}.tags li{background:var(--field);padding:3px 10px;font-size:12px}
+blockquote{margin:0;border-left:3px solid var(--ink);background:var(--field);padding:14px 16px;font:400 15px/1.65 var(--didone)}
+.prof.b blockquote{border-color:var(--acc)}
+.ssec{font:700 11.5px var(--kr);color:var(--muted);background:var(--field);padding:8px 10px;margin-top:10px}
+.item{display:grid;grid-template-columns:.9fr 1.3fr 1.3fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.iq .qn{display:block;margin-bottom:4px}.iq b{font:500 13.5px/1.55 var(--kr)}
+.ia,.ib{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}.ia p,.ib p{margin:0;font-size:13px;line-height:1.65}
+.who{display:none}
+.combo{border:1px solid var(--line);padding:30px 16px 24px;text-align:center}
+.combo .pair{display:flex;justify-content:center;align-items:center;gap:22px}.combo .ic{width:40px;height:40px}
+.combo .t{font:700 21px var(--kr);margin-top:6px}.combo .nm{font:600 12px var(--kr)}.combo .b .nm{color:var(--acc)}.combo .x{font:400 26px var(--didone);color:var(--muted)}
+.combo .hint{font-size:12.5px;color:var(--muted);margin:16px 0 0}
+.final{border-left:3px solid var(--ink);padding:4px 0 4px 20px;margin:26px 0 0;font:400 17px/1.8 var(--didone)}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:2px solid var(--ink);margin-top:48px;padding-top:12px;font:11px var(--mono);color:var(--muted)}
+@media (max-width:640px){.wrap{padding:26px 18px}.v,.profs,.vcards{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}.meta>div:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}.meta>div:nth-child(2){border-left:0;padding-left:0}
+.item{grid-template-columns:1fr;gap:10px}.who{display:block;grid-column:1/-1;font:600 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.ib .who{color:var(--acc)}
+.bub{width:min(60%,210px);font-size:11px}}
+</style></head><body><main class="wrap">
+<div class="top"><span class="k">■ Spouse Quadrant Report</span><span class="mono">SQ-261126-0353</span></div>
+<h1>배우자 사분면 <i>진단 보고서</i></h1><p class="sub">Which kind of spouse are they? · Elias &amp; Torri</p>
+<div class="meta"><div><span class="k">피검자</span><b>엘리아스 빈터 <span style="color:var(--muted)">×</span> <span class="bb">윤채안 (토리)</span></b></div>
+<div><span class="k">발급일</span><b>2026.11.26</b></div><div><span class="k">측정 항목</span><b>8문항 · 2축</b></div></div>
+
+<h2><span class="n">01</span><span class="kr">사분면 판정</span><span class="r">Quadrant Verdict</span></h2>
+<div class="v"><div class="cw"><svg viewBox="0 0 520 520" class="chart" role="img" aria-label="사분면 위치: 엘리아스 빈터 남편계, 윤채안 (토리) 서방계">
+<rect x="40" y="40" width="220.0" height="220.0" class="qa"/><rect x="260.0" y="260.0" width="220.0" height="220.0" class="qb"/><rect x="40" y="40" width="440" height="440" class="frame"/><line x1="150.0" y1="40" x2="150.0" y2="480" class="g"/><line x1="40" y1="150.0" x2="480" y2="150.0" class="g"/><line x1="370.0" y1="40" x2="370.0" y2="480" class="g"/><line x1="40" y1="370.0" x2="480" y2="370.0" class="g"/>
+<line x1="260.0" y1="26" x2="260.0" y2="494" class="axis"/><line x1="26" y1="260.0" x2="494" y2="260.0" class="axis"/>
+<text x="260.0" y="20" text-anchor="middle" class="ax">가부장</text><text x="260.0" y="510" text-anchor="middle" class="ax">조신함</text>
+<text x="34" y="252.0" text-anchor="start" class="ax">착취당함</text><text x="486" y="252.0" text-anchor="end" class="ax">착취함</text>
+<text x="50" y="62" text-anchor="start" class="ql on">남편계</text><text x="470" y="62" text-anchor="end" class="ql">놈편계</text><text x="50" y="284.0" text-anchor="start" class="ql">마누라계</text><text x="470" y="284.0" text-anchor="end" class="ql on">서방계</text>
+<circle cx="241.66666666666666" cy="168.33333333333334" r="9" class="da"/><circle cx="480.0" cy="406.6666666666667" r="9" class="db"/>
+</svg><div class="bub ba r t" style="--x:46.47%;--y:32.37%"><span class="bn">Elias</span>“...Looks accurate to me. Come here under the blanket, Director—time for your afternoon nap.”</div><div class="bub bb l t" style="--x:92.31%;--y:78.21%"><span class="bn">Torri</span>“I got the highest scores? Good. Now give me another piece of strawberry cake, Elias.”</div></div>
+<div class="st">
+<div class="sh"><span class="nm">엘리아스 빈터</span><span><span class="ax2">가부장 ↕ 조신</span><span class="val">+5</span></span><span><span class="ax2">당함 ↔ 착취</span><span class="val">−1</span></span></div>
+<div class="sh b"><span class="nm">윤채안 (토리)</span><span><span class="ax2">가부장 ↕ 조신</span><span class="val">−8</span></span><span><span class="ax2">당함 ↔ 착취</span><span class="val">+12</span></span></div>
+<table><tr><td class="qn"></td><td class="k">문항</td><td class="k" style="font-size:9px">Elias</td><td class="k" style="font-size:9px;color:var(--acc)">Torri</td></tr><tr class="sec"><td colspan="4">가부장 ↑ · 조신함 ↓</td></tr><tr><td class="qn">Q1</td><td>주도권</td><td><span class="pill a">+2</span></td><td><span class="pill b neg">−1</span></td></tr><tr><td class="qn">Q2</td><td>큰소리</td><td><span class="pill a neg">−3</span></td><td><span class="pill b neg">−2</span></td></tr><tr><td class="qn">Q3</td><td>앞장</td><td><span class="pill a">+3</span></td><td><span class="pill b neg">−3</span></td></tr><tr><td class="qn">Q4</td><td>책임감</td><td><span class="pill a">+3</span></td><td><span class="pill b neg">−2</span></td></tr><tr class="sec"><td colspan="4">착취당함 ← · 착취함 →</td></tr><tr><td class="qn">Q5</td><td>챙김받기</td><td><span class="pill a neg">−2</span></td><td><span class="pill b">+3</span></td></tr><tr><td class="qn">Q6</td><td>맞춰받기</td><td><span class="pill a neg">−3</span></td><td><span class="pill b">+3</span></td></tr><tr><td class="qn">Q7</td><td>실속</td><td><span class="pill a">+1</span></td><td><span class="pill b">+3</span></td></tr><tr><td class="qn">Q8</td><td>길들이기</td><td><span class="pill a">+3</span></td><td><span class="pill b">+3</span></td></tr></table>
+</div></div>
+<div class="vcards"><div class="vcard a"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 5.5v13c-3-1.2-5-3.8-5-7.2V7.6z" fill="currentColor"/></svg></span><div><div class="vk">엘리아스 빈터</div>
+<div class="vt">남편계 <small>+5 · −1</small></div></div></div><div class="vcard b"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2A8.8 8.8 0 1 0 20.8 14 7 7 0 0 1 15.5 3.2z" fill="currentColor"/></svg></span><div><div class="vk">윤채안 (토리)</div>
+<div class="vt">찐 서방계 <small>−8 · +12</small></div></div></div></div>
+
+<h2><span class="n">02</span><span class="kr">유형 해설</span><span class="r">Type Profile</span></h2>
+<div class="profs"><article class="prof a"><div class="pk">엘리아스 빈터</div>
+<h3><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 5.5v13c-3-1.2-5-3.8-5-7.2V7.6z" fill="currentColor"/></svg></span>남편계</h3>
+<div class="pen">The Husband · 가부장 +5 · 착취당함 −1</div>
+<p>말없이 짐을 다 지는 사람. 힘든 일은 혼자 처리하고 &quot;괜찮아&quot; 한마디로 끝낸다. 옆에 있으면 세상이 조용해지는데, 정작 본인은 기댈 데가 없다.</p><ul class="tags"><li>혼자 다 짊어짐</li><li>괜찮아가 입버릇</li><li>등이 넓음</li></ul>
+<blockquote>세상만사 다 귀찮아도 내 여자 밥 먹이고 안아 나르는 건 평생 은퇴 못 하는 헌신적 집사.</blockquote></article><article class="prof b"><div class="pk">윤채안 (토리)</div>
+<h3><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2A8.8 8.8 0 1 0 20.8 14 7 7 0 0 1 15.5 3.2z" fill="currentColor"/></svg></span>서방계<span class="jj">찐</span></h3>
+<div class="pen">The Quiet Ruler · 조신함 −8 · 착취함 +12</div>
+<p>목소리 한 번 높이지 않는데 이상하게 모든 게 이 사람 뜻대로 흘러간다. 다정하게 챙겨 주는 손길에 익숙해지다 보면, 그 품을 벗어날 생각이 안 든다.</p><ul class="tags"><li>조용한 실세</li><li>다정한 덫</li><li>빠져나갈 수 없음</li></ul>
+<blockquote>손 하나 까딱 안 하고 전설의 헌터를 대형견처럼 부리는 S급 길고양이 보스.</blockquote></article></div>
+
+<h2><span class="n">03</span><span class="kr">문항별 채점</span><span class="r">Score Sheet</span></h2>
+<div class="ssec">세로축 · 가부장(+) ↔ 조신함(−)</div><div class="item"><div class="iq"><span class="qn">Q1 · 주도권</span><b>데이트·일정 등 정하는 건 늘 이 사람이다</b></div>
+<div class="ia"><span class="who">Elias</span><span class="pill a">+2</span><p>토리가 귀찮아하는 대외 일정은 전부 차단하고, 토리가 좋아할 만한 따뜻한 온실 게이트나 코인 세탁소 데이트, 식단 등을 알아서 계획하고 실행함</p></div>
+<div class="ib"><span class="who">Torri</span><span class="pill b neg">−1</span><p>세부적인 이동이나 게이트 선별은 엘리아스에게 위임하지만, 케이크를 먹거나 이불 속에 있겠다는 등 당장의 행동 우선순위는 본인의 변덕과 기분대로 정함</p></div></div><div class="item"><div class="iq"><span class="qn">Q2 · 큰소리</span><b>걱정하거나 다투면 목소리부터 커진다</b></div>
+<div class="ia"><span class="who">Elias</span><span class="pill a neg">−3</span><p>어떤 상황에서도 언성을 높이지 않는 극도로 낮고 나른한 톤을 유지하며, 화가 나면 말 대신 칼질이나 완력으로 조용히 상황을 정리함</p></div>
+<div class="ib"><span class="who">Torri</span><span class="pill b neg">−2</span><p>소리 지르는 환경을 싫어하며 불만이 있거나 원하는 게 있을 때는 목소리를 높이는 대신 입술을 깨물거나 짧고 단호한 단어로 요구함</p></div></div><div class="item"><div class="iq"><span class="qn">Q3 · 앞장</span><b>남들 앞에서 앞장서서 나선다</b></div>
+<div class="ia"><span class="who">Elias</span><span class="pill a">+3</span><p>평소엔 만사를 귀찮아하지만 토리 앞에 인퀴지션, 기자, 타 길드원 등 불청객이 나타나면 즉각 앞을 가로막고 서류 서명과 무력 제압을 도맡음</p></div>
+<div class="ib"><span class="who">Torri</span><span class="pill b neg">−3</span><p>낯을 많이 가려 기자나 외부인이 오면 엘리아스의 등 뒤나 코트 아래로 숨지만, 마수나 탈주범을 물리적으로 부숴야 할 때만 배트를 들고 나섬</p></div></div><div class="item"><div class="iq"><span class="qn">Q4 · 책임감</span><b>책임지는 쪽은 자기여야 한다고 여긴다</b></div>
+<div class="ia"><span class="who">Elias</span><span class="pill a">+3</span><p>토리의 법적 방패가 되기 위해 평생 비웃던 IGC 체제에 스스로 등록하고, 그녀의 안전과 의식주, 목욕과 빨래까지 온전히 자신이 책임지려 함</p></div>
+<div class="ib"><span class="who">Torri</span><span class="pill b neg">−2</span><p>서류상 유닛 디렉터(ST-001)이나 행정과 실무, 가사 전반을 엘리아스에게 일임하고 보호받는 것을 자연스럽게 여김</p></div></div><div class="ssec">가로축 · 착취당함(−) ↔ 착취함(+)</div><div class="item"><div class="iq"><span class="qn">Q5 · 챙김받기</span><b>결국 상대가 이 사람을 챙기게 된다</b></div>
+<div class="ia"><span class="who">Elias</span><span class="pill a neg">−2</span><p>가사와 케어를 전담하지만, 담배 대신 입술을 찾고 새 칼을 선물 받으며 30년 만의 숙면을 취하는 등 정서적·심리적으로는 토리에게 깊이 의존함</p></div>
+<div class="ib"><span class="who">Torri</span><span class="pill b">+3</span><p>집 안에서 발이 바닥에 닿지 않게 안겨 다니고 식사와 디저트를 입에 떠먹여 주어야 할 정도로 일상 전반에서 엘리아스의 극진한 보살핌을 받음</p></div></div><div class="item"><div class="iq"><span class="qn">Q6 · 맞춰받기</span><b>갈등이 생기면 상대가 먼저 맞춰 준다</b></div>
+<div class="ia"><span class="who">Elias</span><span class="pill a neg">−3</span><p>침대 위에서 밤에 놓아주지 않는 것만 빼면 일상에서는 토리의 모든 요구와 투정, 사고 수습을 조건 없이 져주고 받아줌</p></div>
+<div class="ib"><span class="who">Torri</span><span class="pill b">+3</span><p>툭하면 사과나무를 부러뜨리거나 겨울 이불 속에서 16시간 동안 안 나와도 엘리아스가 혼내기는커녕 장작으로 쓰겠다며 옆에 누워 맞춰 줌</p></div></div><div class="item"><div class="iq"><span class="qn">Q7 · 실속</span><b>돈이든 마음이든 실속은 이 사람이 쥐고 있다</b></div>
+<div class="ia"><span class="who">Elias</span><span class="pill a">+1</span><p>모든 현상금과 명의를 토리에게 넘겨주었으나, 정작 토리를 품 안에 두고 외출복까지 단속하며 한시도 떨어지지 않는 실질적 독점욕을 채움</p></div>
+<div class="ib"><span class="who">Torri</span><span class="pill b">+3</span><p>유닛의 모든 현상금 수령권과 블랙·골드 카드를 쥐고 있으며, 엘리아스의 30년 공허와 불면증을 단숨에 휘어잡은 절대적 갑의 위치</p></div></div><div class="item"><div class="iq"><span class="qn">Q8 · 길들이기</span><b>상대가 이 사람 없이는 못 살게 됐다</b></div>
+<div class="ia"><span class="who">Elias</span><span class="pill a">+3</span><p>버려질까 봐 두려워하던 낡은 쇠배트만 쥐고 떠돌던 토리에게 영원히 변치 않을 집과 안식처, 새로운 생명줄이 되어 줌</p></div>
+<div class="ib"><span class="who">Torri</span><span class="pill b">+3</span><p>관성으로만 살아가던 엘리아스에게 아침에 눈을 뜨고 밤에 잠드는 유일한 이유이자 살아남아야 할 목적이 되어 버림</p></div></div>
+
+<h2><span class="n">04</span><span class="kr">두 사람의 조합</span><span class="r">Combination</span></h2>
+<div class="combo"><div class="pair"><div class="a"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 5.5v13c-3-1.2-5-3.8-5-7.2V7.6z" fill="currentColor"/></svg></span><div class="t">남편계</div><div class="nm">엘리아스 빈터</div></div>
+<span class="x">×</span><div class="b"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2A8.8 8.8 0 1 0 20.8 14 7 7 0 0 1 15.5 3.2z" fill="currentColor"/></svg></span><div class="t">서방계</div><div class="nm">윤채안 (토리)</div></div></div>
+<p class="hint">정반대 사분면이에요. 겉도 속도 서로 반대쪽이에요.</p></div>
+<p class="final">버려질까 봐 두려워하던 길고양이와 살아갈 이유를 찾지 못하던 전설의 헌터가 만나, 서로에게 유일한 체온이자 완벽한 안식처가 되어준 천생연분 고립형 순애 페어.</p>
+<footer><span>SPOUSE QUADRANT LAB · SQ-261126-0353</span><span>롤플레이 대화를 바탕으로 작성된 가상의 진단입니다.</span><span>made by @Cookie_B_A</span></footer>
+</main></body></html>

@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ELIAS VINTER — ONYX BLACK TERMINAL</title>
+<style>
+ :root {
+ --bg-void: #08090b;
+ --bg-onyx: #101215;
+ --bg-panel: #16191e;
+ --bg-card: #1d2128;
+ --bg-card-hover: #252b34;
+ --accent-green: #2c4a3e;
+ --accent-green-light: #5c8a76;
+ --accent-cream: #e8e1d5;
+ --accent-amber: #d49b54;
+ --accent-red: #b84a4a;
+ --text-main: #dfe3e8;
+ --text-sub: #8b939e;
+ --text-muted: #58606b;
+ --border-line: rgba(255, 255, 255, 0.07);
+ --safe-radius: 38px;
+ }
+ * {
+ box-sizing: border-box;
+ margin: 0;
+ padding: 0;
+ -webkit-tap-highlight-color: transparent;
+ user-select: none;
+ }
+ html, body {
+ width: 100%;
+ height: 100%;
+ background-color: #050607;
+ color: var(--text-main);
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Pretendard", "Malgun Gothic", sans-serif;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ overflow: hidden;
+ }
+ /* Ambient Background */
+ .ambient-bg {
+ position: fixed;
+ inset: 0;
+ background: radial-gradient(circle at 50% 30%, #17231e 0%, #050607 70%);
+ pointer-events: none;
+ z-index: 0;
+ }
+ /* Top Hardware Controls (Flip Phone / Brightness Toggle) */
+ .external-controls {
+ position: relative;
+ z-index: 10;
+ display: flex;
+ gap: 8px;
+ margin-bottom: 10px;
+ flex-wrap: wrap;
+ justify-content: center;
+ padding: 0 10px;
+ }
+ .ext-btn {
+ min-height: 44px;
+ padding: 0 14px;
+ background: #14181d;
+ color: var(--accent-cream);
+ border: 1px solid #2a323b;
+ border-radius: 22px;
+ font-size: 12px;
+ font-weight: 600;
+ cursor: pointer;
+ touch-action: manipulation;
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ transition: transform 0.12s ease, background 0.15s ease;
+ }
+ .ext-btn:active {
+ transform: scale(0.95);
+ background: #1f262e;
+ }
+ /* Phone Chassis */
+ .phone-wrapper {
+ position: relative;
+ z-index: 5;
+ width: 100%;
+ max-width: 390px;
+ height: 84vh;
+ max-height: 780px;
+ min-height: 560px;
+ perspective: 1200px;
+ }
+ @media (max-width: 430px) {
+ .external-controls {
+ margin-bottom: 6px;
+ }
+ .phone-wrapper {
+ height: calc(100vh - 64px);
+ max-height: none;
+ max-width: 96vw;
+ }
+ }
+ .phone-flipper {
+ width: 100%;
+ height: 100%;
+ position: relative;
+ transform-style: preserve-3d;
+ transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+ }
+ .phone-flipper.flipped {
+ transform: rotateY(180deg);
+ }
+ .phone-face {
+ position: absolute;
+ inset: 0;
+ backface-visibility: hidden;
+ -webkit-backface-visibility: hidden;
+ border-radius: var(--safe-radius);
+ background: var(--bg-onyx);
+ border: 3px solid #2a2e35;
+ box-shadow:
+ 0 0 0 1px #000,
+ 0 24px 60px rgba(0,0,0,0.85),
+ inset 0 0 12px rgba(255,255,255,0.03);
+ overflow: hidden;
+ display: flex;
+ flex-direction: column;
+ }
+ .phone-flipper.flipped .phone-front {
+ pointer-events: none;
+ }
+ .phone-flipper:not(.flipped) .phone-back {
+ pointer-events: none;
+ }
+ /* Back Chassis (Onyx Black Titanium + Worn Glow Cat Sticker) */
+ .phone-back {
+ transform: rotateY(180deg);
+ background: linear-gradient(145deg, #16181c 0%, #0c0d10 55%, #14171c 100%);
+ padding: 28px;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ }
+ .camera-module {
+ width: 96px;
+ height: 106px;
+ background: #090a0c;
+ border: 2px solid #252930;
+ border-radius: 22px;
+ padding: 12px;
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 10px;
+ box-shadow: inset 0 2px 6px rgba(0,0,0,0.9);
+ }
+ .cam-lens {
+ width: 30px;
+ height: 30px;
+ border-radius: 50%;
+ background: radial-gradient(circle at 35% 35%, #2b3c4d, #05070a 70%);
+ border: 2px solid #30353e;
+ }
+ .cam-sensor {
+ width: 16px;
+ height: 16px;
+ border-radius: 50%;
+ background: #2c241e;
+ align-self: center;
+ justify-self: center;
+ border: 1px solid #443a32;
+ }
+ .titanium-spec {
+ text-align: center;
+ color: #464d57;
+ font-size: 11px;
+ letter-spacing: 1.5px;
+ line-height: 1.7;
+ margin-top: 20px;
+ }
+ .back-bottom-area {
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-end;
+ }
+ .device-spec-card {
+ background: rgba(255,255,255,0.03);
+ border: 1px solid var(--border-line);
+ border-radius: 14px;
+ padding: 12px;
+ font-size: 11.5px;
+ color: var(--text-sub);
+ line-height: 1.55;
+ max-width: 65%;
+ }
+ .cat-sticker {
+ width: 78px;
+ height: 78px;
+ background: radial-gradient(circle, rgba(196, 245, 190, 0.22) 0%, rgba(196, 245, 190, 0.06) 70%);
+ border: 2px dashed rgba(215, 247, 205, 0.45);
+ border-radius: 18px;
+ transform: rotate(-8deg);
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ cursor: pointer;
+ touch-action: manipulation;
+ position: relative;
+ box-shadow: 0 0 18px rgba(173, 255, 182, 0.18);
+ transition: transform 0.15s ease, box-shadow 0.2s ease;
+ }
+ .cat-sticker:active {
+ transform: rotate(-4deg) scale(0.94);
+ }
+ .cat-sticker::after {
+ content: "반쯤 닳음";
+ position: absolute;
+ bottom: 4px;
+ font-size: 9px;
+ color: #b7d9b2;
+ opacity: 0.8;
+ }
+ /* 20% Low Brightness Dimmer Overlay (Pointer-events NONE!) */
+ .dimmer-overlay {
+ position: absolute;
+ inset: 0;
+ background: rgba(0, 0, 0, 0.26);
+ pointer-events: none;
+ z-index: 90;
+ transition: opacity 0.25s ease;
+ }
+ .dimmer-overlay.bright {
+ opacity: 0;
+ }
+ /* Top Status Bar */
+ .status-bar {
+ position: relative;
+ z-index: 50;
+ height: 44px;
+ padding: 0 20px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ font-size: 12px;
+ font-weight: 600;
+ color: var(--accent-cream);
+ background: linear-gradient(to bottom, rgba(0,0,0,0.65), transparent);
+ flex-shrink: 0;
+ cursor: pointer;
+ touch-action: manipulation;
+ }
+ .status-left, .status-right {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ }
+ .dnd-badge {
+ font-size: 10px;
+ background: rgba(44, 74, 62, 0.65);
+ color: #b8dfd0;
+ padding: 2px 6px;
+ border-radius: 8px;
+ border: 1px solid rgba(133, 189, 166, 0.3);
+ }
+ .battery-pill {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ font-size: 11px;
+ }
+ .bat-icon {
+ width: 20px;
+ height: 10px;
+ border: 1.5px solid var(--accent-cream);
+ border-radius: 3px;
+ padding: 1px;
+ position: relative;
+ }
+ .bat-icon::after {
+ content: "";
+ position: absolute;
+ right: -3.5px;
+ top: 2px;
+ width: 2px;
+ height: 4px;
+ background: var(--accent-cream);
+ border-radius: 0 1px 1px 0;
+ }
+ .bat-fill {
+ width: 34%;
+ height: 100%;
+ background: var(--accent-amber);
+ border-radius: 1px;
+ }
+ /* Screen Viewport Container */
+ .screen-viewport {
+ position: relative;
+ flex: 1;
+ width: 100%;
+ overflow: hidden;
+ }
+ /* Unified Screen System */
+ .screen {
+ position: absolute;
+ inset: 0;
+ display: flex;
+ flex-direction: column;
+ background: var(--bg-onyx);
+ opacity: 0;
+ visibility: hidden;
+ pointer-events: none;
+ transform: translateY(10px) scale(0.985);
+ transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+ z-index: 10;
+ overflow: hidden;
+ }
+ .screen.active {
+ opacity: 1;
+ visibility: visible;
+ pointer-events: auto;
+ transform: translateY(0) scale(1);
+ z-index: 20;
+ }
+ /* Lock Screen */
+ #screen-lock {
+ background:
+ linear-gradient(to bottom, rgba(14,12,18,0.35) 0%, rgba(28,18,16,0.45) 55%, rgba(8,9,11,0.92) 100%),
+ radial-gradient(circle at 68% 38%, rgba(235, 142, 82, 0.52) 0%, rgba(138, 69, 52, 0.38) 42%, #121318 85%);
+ justify-content: space-between;
+ padding: 28px 22px 24px;
+ }
+ .kodak-grain {
+ position: absolute;
+ inset: 0;
+ background-image: repeating-linear-gradient(
+ 0deg,
+ rgba(255, 220, 185, 0.02) 0px,
+ rgba(255, 220, 185, 0.02) 1px,
+ transparent 1px,
+ transparent 3px
+ );
+ pointer-events: none;
+ }
+ .lock-clock-box {
+ text-align: center;
+ margin-top: 8px;
+ position: relative;
+ z-index: 2;
+ }
+ .lock-time {
+ font-size: 56px;
+ font-weight: 200;
+ letter-spacing: -1px;
+ color: var(--accent-cream);
+ text-shadow: 0 2px 16px rgba(0,0,0,0.6);
+ }
+ .lock-date {
+ font-size: 13px;
+ color: #dfd3c3;
+ margin-top: 2px;
+ opacity: 0.9;
+ }
+ /* Kodak Photo Illustration Card on Lock Screen */
+ .lock-photo-memory {
+ position: relative;
+ z-index: 2;
+ margin: auto 0;
+ background: rgba(16, 14, 15, 0.58);
+ border: 1px solid rgba(232, 225, 213, 0.16);
+ border-radius: 18px;
+ padding: 14px;
+ backdrop-filter: blur(4px);
+ }
+ .kodak-stamp {
+ font-family: monospace;
+ font-size: 11px;
+ color: #f39c4f;
+ text-align: right;
+ letter-spacing: 1px;
+ margin-bottom: 6px;
+ text-shadow: 0 0 6px rgba(243, 156, 79, 0.6);
+ }
+ .lock-photo-caption {
+ font-size: 12px;
+ color: #d8cfc4;
+ line-height: 1.5;
+ }
+ .lock-notif-card {
+ position: relative;
+ z-index: 2;
+ background: rgba(22, 26, 31, 0.88);
+ border: 1px solid rgba(92, 138, 118, 0.45);
+ border-radius: 16px;
+ padding: 12px 14px;
+ margin-bottom: 14px;
+ cursor: pointer;
+ touch-action: manipulation;
+ transition: transform 0.12s ease;
+ }
+ .lock-notif-card:active {
+ transform: scale(0.98);
+ }
+ .unlock-btn {
+ position: relative;
+ z-index: 2;
+ width: 100%;
+ min-height: 50px;
+ border-radius: 25px;
+ border: 1px solid rgba(232, 225, 213, 0.28);
+ background: rgba(232, 225, 213, 0.12);
+ color: var(--accent-cream);
+ font-size: 13.5px;
+ font-weight: 600;
+ cursor: pointer;
+ touch-action: manipulation;
+ transition: background 0.15s ease, transform 0.12s ease;
+ }
+ .unlock-btn:active {
+ transform: scale(0.97);
+ background: rgba(232, 225, 213, 0.22);
+ }
+ /* Home Screen */
+ #screen-home {
+ background:
+ linear-gradient(to bottom, rgba(8,9,11,0.6) 0%, rgba(8,9,11,0.12) 30%, rgba(8,9,11,0.1) 55%, rgba(8,9,11,0.82) 100%),
+ #1d1b1a url("img/wall.jpg") center 32% / cover no-repeat;
+ justify-content: space-between;
+ padding: 12px 16px 10px;
+ }
+ /* Subtle background visual: Duvet + Torri’s nose zoom-in wallpaper */
+ .home-wallpaper-art {
+ position: absolute;
+ inset: 0;
+ pointer-events: none;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ opacity: 0.42;
+ }
+ .duvet-curve {
+ width: 260px;
+ height: 170px;
+ border-radius: 50% 50% 35% 35%;
+ background: radial-gradient(circle at 50% 30%, #ece6dc, #8f867b 80%);
+ position: relative;
+ display: flex;
+ align-items: flex-end;
+ justify-content: center;
+ padding-bottom: 24px;
+ box-shadow: 0 14px 40px rgba(0,0,0,0.8);
+ }
+ .wallpaper-tag {
+ margin-top: 10px;
+ font-size: 10.5px;
+ color: var(--accent-cream);
+ background: rgba(0,0,0,0.55);
+ padding: 3px 9px;
+ border-radius: 10px;
+ }
+ .home-pages-wrapper {
+ position: relative;
+ z-index: 5;
+ flex: 1;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ overflow: hidden;
+ }
+ .home-page {
+ display: none;
+ flex-direction: column;
+ height: 100%;
+ justify-content: space-between;
+ }
+ .home-page.active-page {
+ display: flex;
+ animation: fadePage 0.2s ease;
+ }
+ @keyframes fadePage {
+ from { opacity: 0.4; transform: translateX(8px); }
+ to { opacity: 1; transform: translateX(0); }
+ }
+ /* Maidenhead Weather Widget */
+ .weather-widget {
+ background: rgba(18, 22, 26, 0.84);
+ border: 1px solid rgba(255,255,255,0.1);
+ border-radius: 20px;
+ padding: 15px 18px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ cursor: pointer;
+ touch-action: manipulation;
+ transition: transform 0.12s ease, background 0.15s ease;
+ }
+ .weather-widget:active {
+ transform: scale(0.98);
+ background: rgba(26, 32, 38, 0.92);
+ }
+ .w-loc {
+ font-size: 12px;
+ color: var(--accent-green-light);
+ font-weight: 700;
+ margin-bottom: 3px;
+ }
+ .w-temp {
+ font-size: 28px;
+ font-weight: 300;
+ color: var(--accent-cream);
+ }
+ .w-desc {
+ font-size: 11.5px;
+ color: var(--text-sub);
+ text-align: right;
+ line-height: 1.5;
+ }
+ /* Page Switcher Controls */
+ .page-dots-bar {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: 10px;
+ margin: 6px 0;
+ z-index: 6;
+ }
+ .page-pill-btn {
+ min-width: 68px;
+ min-height: 44px;
+ padding: 0 12px;
+ border-radius: 22px;
+ border: 1px solid var(--border-line);
+ background: rgba(16, 19, 24, 0.78);
+ color: var(--text-sub);
+ font-size: 11.5px;
+ font-weight: 600;
+ cursor: pointer;
+ touch-action: manipulation;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 5px;
+ transition: all 0.15s ease;
+ }
+ .page-pill-btn.current {
+ background: var(--accent-green);
+ color: var(--accent-cream);
+ border-color: var(--accent-green-light);
+ }
+ .page-pill-btn:active {
+ transform: scale(0.94);
+ }
+ /* App Grid (Page 2 & Dock) */
+ .app-grid {
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ gap: 12px 8px;
+ padding: 4px 0;
+ align-content: start;
+ overflow-y: auto;
+ }
+ .app-item {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: flex-start;
+ gap: 6px;
+ min-height: 74px;
+ cursor: pointer;
+ touch-action: manipulation;
+ position: relative;
+ padding: 4px 2px;
+ border: none;
+ background: transparent;
+ color: var(--text-main);
+ transition: transform 0.12s ease;
+ }
+ .app-item:active {
+ transform: scale(0.91);
+ }
+ .app-icon-box {
+ width: 52px;
+ height: 52px;
+ border-radius: 14px;
+ background: #1b2027;
+ border: 1px solid rgba(255,255,255,0.09);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 22px;
+ position: relative;
+ box-shadow: 0 6px 14px rgba(0,0,0,0.45);
+ }
+ .app-badge {
+ position: absolute;
+ top: -5px;
+ right: -6px;
+ background: var(--accent-red);
+ color: #fff;
+ font-size: 10px;
+ font-weight: 700;
+ min-width: 19px;
+ height: 19px;
+ padding: 0 5px;
+ border-radius: 10px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ border: 1.5px solid var(--bg-onyx);
+ }
+ .app-badge.muted-badge {
+ background: #464e59;
+ color: #d1d6dc;
+ }
+ .app-label {
+ font-size: 11px;
+ color: var(--accent-cream);
+ text-align: center;
+ line-height: 1.2;
+ word-break: keep-all;
+ text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+ }
+ /* Bottom Dock (Page 1 & Persistent Feel) */
+ .home-dock {
+ position: relative;
+ z-index: 6;
+ background: rgba(18, 21, 26, 0.86);
+ border: 1px solid rgba(255,255,255,0.09);
+ border-radius: 24px;
+ padding: 8px 6px;
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ gap: 4px;
+ }
+ .home-dock .app-item {
+ min-height: 64px;
+ }
+ /* App Common Header */
+ .app-header {
+ min-height: 54px;
+ padding: 6px 12px;
+ background: var(--bg-panel);
+ border-bottom: 1px solid var(--border-line);
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ flex-shrink: 0;
+ }
+ .icon-nav-btn {
+ min-width: 44px;
+ min-height: 44px;
+ border-radius: 12px;
+ border: none;
+ background: transparent;
+ color: var(--accent-cream);
+ font-size: 15px;
+ font-weight: 600;
+ cursor: pointer;
+ touch-action: manipulation;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 4px;
+ padding: 0 8px;
+ transition: background 0.15s ease, transform 0.1s ease;
+ }
+ .icon-nav-btn:active {
+ background: rgba(255,255,255,0.08);
+ transform: scale(0.94);
+ }
+ .app-title {
+ font-size: 15px;
+ font-weight: 700;
+ color: var(--accent-cream);
+ flex: 1;
+ text-align: center;
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ }
+ .app-body {
+ flex: 1;
+ overflow-y: auto;
+ padding: 14px;
+ -webkit-overflow-scrolling: touch;
+ }
+ .app-body::-webkit-scrollbar {
+ width: 4px;
+ }
+ .app-body::-webkit-scrollbar-thumb {
+ background: #2b313a;
+ border-radius: 2px;
+ }
+ /* Bottom System Navigation Bar */
+ .sys-navbar {
+ position: relative;
+ z-index: 60;
+ height: 52px;
+ background: #0c0e11;
+ border-top: 1px solid var(--border-line);
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ align-items: center;
+ flex-shrink: 0;
+ }
+ .sys-btn {
+ height: 48px;
+ border: none;
+ background: transparent;
+ color: var(--text-sub);
+ font-size: 16px;
+ cursor: pointer;
+ touch-action: manipulation;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ transition: color 0.15s ease, transform 0.1s ease;
+ }
+ .sys-btn:active {
+ color: var(--accent-cream);
+ transform: scale(0.9);
+ }
+ /* Sub-components: Cards, Lists, Tabs */
+ .info-banner {
+ background: rgba(44, 74, 62, 0.22);
+ border: 1px solid rgba(92, 138, 118, 0.35);
+ border-radius: 12px;
+ padding: 11px 13px;
+ font-size: 12px;
+ color: #c6dad1;
+ line-height: 1.55;
+ margin-bottom: 12px;
+ }
+ .list-card {
+ background: var(--bg-card);
+ border: 1px solid var(--border-line);
+ border-radius: 14px;
+ padding: 13px 14px;
+ margin-bottom: 9px;
+ cursor: pointer;
+ touch-action: manipulation;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ transition: background 0.15s ease, transform 0.12s ease;
+ }
+ .list-card:active {
+ background: var(--bg-card-hover);
+ transform: scale(0.985);
+ }
+ .avatar-circle {
+ width: 44px;
+ height: 44px;
+ border-radius: 50%;
+ background: #2a3038;
+ color: var(--accent-cream);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 17px;
+ flex-shrink: 0;
+ border: 1px solid rgba(255,255,255,0.08);
+ }
+ .avatar-torri {
+ background: linear-gradient(135deg, #3b5e4f, #d49b54);
+ }
+ .item-main {
+ flex: 1;
+ min-width: 0;
+ }
+ .item-title-row {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ margin-bottom: 3px;
+ }
+ .item-name {
+ font-size: 14px;
+ font-weight: 600;
+ color: var(--text-main);
+ }
+ .item-preview {
+ font-size: 12.5px;
+ color: var(--text-sub);
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ }
+ .item-meta {
+ text-align: right;
+ flex-shrink: 0;
+ font-size: 11px;
+ color: var(--text-muted);
+ }
+ /* Segment Tabs */
+ .seg-tabs {
+ display: flex;
+ gap: 6px;
+ margin-bottom: 12px;
+ overflow-x: auto;
+ padding-bottom: 2px;
+ }
+ .seg-tab {
+ min-height: 44px;
+ padding: 0 13px;
+ border-radius: 12px;
+ border: 1px solid var(--border-line);
+ background: var(--bg-panel);
+ color: var(--text-sub);
+ font-size: 12px;
+ font-weight: 600;
+ white-space: nowrap;
+ cursor: pointer;
+ touch-action: manipulation;
+ transition: all 0.15s ease;
+ }
+ .seg-tab.active {
+ background: var(--accent-green);
+ color: var(--accent-cream);
+ border-color: var(--accent-green-light);
+ }
+ .seg-tab:active {
+ transform: scale(0.95);
+ }
+ /* Chat Bubbles */
+ .chat-room-body {
+ flex: 1;
+ overflow-y: auto;
+ padding: 14px 12px;
+ display: flex;
+ flex-direction: column;
+ gap: 10px;
+ background: #0d0f12;
+ }
+ .chat-date-chip {
+ align-self: center;
+ font-size: 11px;
+ color: var(--text-muted);
+ background: #171a20;
+ padding: 4px 10px;
+ border-radius: 10px;
+ margin: 4px 0;
+ }
+ .bubble-row {
+ display: flex;
+ flex-direction: column;
+ max-width: 82%;
+ }
+ .bubble-row.them {
+ align-self: flex-start;
+ }
+ .bubble-row.me {
+ align-self: flex-end;
+ align-items: flex-end;
+ }
+ .bubble-sender {
+ font-size: 11px;
+ color: var(--text-sub);
+ margin-bottom: 3px;
+ padding-left: 4px;
+ }
+ .bubble-box {
+ padding: 10px 13px;
+ border-radius: 16px;
+ font-size: 13px;
+ line-height: 1.5;
+ word-break: break-word;
+ }
+ .bubble-row.them .bubble-box {
+ background: #1e232b;
+ color: var(--text-main);
+ border-top-left-radius: 4px;
+ }
+ .bubble-row.me .bubble-box {
+ background: var(--accent-green);
+ color: var(--accent-cream);
+ border-top-right-radius: 4px;
+ }
+ .bubble-time {
+ font-size: 10px;
+ color: var(--text-muted);
+ margin-top: 3px;
+ padding: 0 4px;
+ }
+ .chat-attachment {
+ margin-top: 6px;
+ background: rgba(0,0,0,0.3);
+ border: 1px solid rgba(255,255,255,0.12);
+ border-radius: 10px;
+ padding: 10px;
+ cursor: pointer;
+ touch-action: manipulation;
+ font-size: 12px;
+ color: var(--accent-cream);
+ }
+ .chat-input-bar {
+ padding: 8px 10px;
+ background: var(--bg-panel);
+ border-top: 1px solid var(--border-line);
+ display: flex;
+ flex-direction: column;
+ gap: 6px;
+ }
+ .emoji-quick-row {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ font-size: 11px;
+ color: var(--text-muted);
+ }
+ .quick-emoji-btn {
+ min-width: 44px;
+ min-height: 44px;
+ border-radius: 10px;
+ border: 1px solid var(--border-line);
+ background: var(--bg-card);
+ font-size: 18px;
+ cursor: pointer;
+ touch-action: manipulation;
+ }
+ .quick-emoji-btn:active {
+ transform: scale(0.92);
+ }
+ .chat-compose-row {
+ display: flex;
+ gap: 6px;
+ }
+ .chat-input {
+ flex: 1;
+ min-height: 44px;
+ background: #101317;
+ border: 1px solid #2a303a;
+ border-radius: 22px;
+ padding: 0 14px;
+ color: var(--text-main);
+ font-size: 13px;
+ outline: none;
+ }
+ .chat-send-btn {
+ min-width: 54px;
+ min-height: 44px;
+ border-radius: 22px;
+ border: none;
+ background: var(--accent-green);
+ color: var(--accent-cream);
+ font-size: 13px;
+ font-weight: 600;
+ cursor: pointer;
+ touch-action: manipulation;
+ }
+ .chat-send-btn:active {
+ transform: scale(0.94);
+ }
+ /* Gallery Grid */
+ .gallery-grid {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 10px;
+ }
+ .photo-thumb {
+ background: var(--bg-card);
+ border: 1px solid var(--border-line);
+ border-radius: 14px;
+ overflow: hidden;
+ cursor: pointer;
+ touch-action: manipulation;
+ display: flex;
+ flex-direction: column;
+ transition: transform 0.12s ease;
+ }
+ .photo-thumb:active {
+ transform: scale(0.96);
+ }
+ .thumb-art {
+ height: 104px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 32px;
+ position: relative;
+ }
+ .thumb-badge {
+ position: absolute;
+ top: 7px;
+ right: 7px;
+ background: rgba(0,0,0,0.68);
+ color: #fff;
+ font-size: 10px;
+ padding: 2px 6px;
+ border-radius: 8px;
+ }
+ .thumb-caption {
+ padding: 9px 10px;
+ font-size: 11.5px;
+ color: var(--text-main);
+ line-height: 1.35;
+ }
+ /* Action Button inside Apps */
+ .primary-action-btn {
+ width: 100%;
+ min-height: 48px;
+ border-radius: 14px;
+ border: 1px solid var(--accent-green-light);
+ background: var(--accent-green);
+ color: var(--accent-cream);
+ font-size: 13.5px;
+ font-weight: 600;
+ cursor: pointer;
+ touch-action: manipulation;
+ margin-top: 8px;
+ transition: transform 0.12s ease, opacity 0.15s ease;
+ }
+ .primary-action-btn:active {
+ transform: scale(0.98);
+ opacity: 0.9;
+ }
+ /* Modal Sheet (For Photo Detail / Call Detail / Status Info) */
+ .modal-backdrop {
+ position: absolute;
+ inset: 0;
+ background: rgba(0,0,0,0.78);
+ z-index: 80;
+ display: flex;
+ align-items: flex-end;
+ opacity: 0;
+ visibility: hidden;
+ pointer-events: none;
+ transition: opacity 0.2s ease, visibility 0.2s;
+ }
+ .modal-backdrop.open {
+ opacity: 1;
+ visibility: visible;
+ pointer-events: auto;
+ }
+ .modal-sheet {
+ width: 100%;
+ max-height: 82%;
+ background: #171b21;
+ border-top: 1px solid rgba(255,255,255,0.14);
+ border-radius: 24px 24px 0 0;
+ padding: 18px 18px 22px;
+ overflow-y: auto;
+ transform: translateY(20px);
+ transition: transform 0.22s ease;
+ }
+ .modal-backdrop.open .modal-sheet {
+ transform: translateY(0);
+ }
+ .modal-title {
+ font-size: 15px;
+ font-weight: 700;
+ color: var(--accent-cream);
+ margin-bottom: 8px;
+ }
+ .modal-body-text {
+ font-size: 13px;
+ color: var(--text-sub);
+ line-height: 1.65;
+ white-space: pre-line;
+ }
+ /* Toast Feedback */
+ .toast-msg {
+ position: absolute;
+ bottom: 66px;
+ left: 50%;
+ transform: translateX(-50%) translateY(10px);
+ background: rgba(232, 225, 213, 0.94);
+ color: #101215;
+ padding: 9px 16px;
+ border-radius: 20px;
+ font-size: 12px;
+ font-weight: 600;
+ z-index: 85;
+ opacity: 0;
+ visibility: hidden;
+ pointer-events: none;
+ transition: all 0.2s ease;
+ white-space: nowrap;
+ max-width: 90%;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ }
+ .toast-msg.show {
+ opacity: 1;
+ visibility: visible;
+ transform: translateX(-50%) translateY(0);
+ }
+ /* Jazz Equalizer Animation */
+ .eq-bars {
+ display: inline-flex;
+ align-items: flex-end;
+ gap: 3px;
+ height: 16px;
+ }
+ .eq-bar {
+ width: 3px;
+ height: 4px;
+ background: var(--accent-green-light);
+ border-radius: 2px;
+ transition: height 0.2s ease;
+ }
+ .playing .eq-bar:nth-child(1) { animation: eqBounce 0.7s infinite alternate; }
+ .playing .eq-bar:nth-child(2) { animation: eqBounce 0.5s infinite alternate 0.15s; }
+ .playing .eq-bar:nth-child(3) { animation: eqBounce 0.8s infinite alternate 0.3s; }
+ @keyframes eqBounce {
+ from { height: 4px; }
+ to { height: 16px; }
+ }
+ .home-wallpaper-art { justify-content: flex-end; padding-bottom: 168px; opacity: 1; }
+ .duvet-curve { display: none; }
+ .photo-thumb .thumb-art.has-img { height: 150px; background-size: cover; background-position: center 30%; }
+ .modal-img { display: none; width: 100%; border-radius: 14px; margin-bottom: 12px; border: 1px solid var(--border-line); }
+ .modal-img.show { display: block; }
+ .lock-photo-img { width: 100%; height: 150px; object-fit: cover; object-position: center 35%; border-radius: 10px; margin-bottom: 8px; filter: sepia(0.15) contrast(1.02); }
+</style>
+</head>
+<body>
+<div class="ambient-bg"></div>
+<!-- Hardware External Controls -->
+<div class="external-controls">
+ <button type="button" class="ext-btn" id="btn-flip-device">🔄 기기 뒷면 보기 (고양이 스티커)</button>
+ <button type="button" class="ext-btn" id="btn-toggle-dim">🔅 밝기 20% 고정됨 (해제/적용)</button>
+ <button type="button" class="ext-btn" id="btn-lock-toggle">🔒 잠금화면</button>
+</div>
+<div class="phone-wrapper">
+ <div class="phone-flipper" id="phone-flipper">
+ <!-- FRONT SCREEN FACE -->
+ <div class="phone-face phone-front">
+ <!-- 20% Brightness Dimmer (pointer-events: none) -->
+ <div class="dimmer-overlay" id="dimmer-overlay"></div>
+ <!-- Status Bar -->
+ <div class="status-bar" id="status-bar-trigger" title="기기 상태 요약 보기">
+ <div class="status-left">
+ <span id="live-clock">11:02</span>
+ <span class="dnd-badge">🌙 방해금지 (토리🐾 예외)</span>
+ </div>
+ <div class="status-right">
+ <span>IGC-ST</span>
+ <span class="battery-pill">
+ <span>34%</span>
+ <span class="bat-icon"><span class="bat-fill"></span></span>
+ </span>
+ </div>
+ </div>
+ <!-- Screen Viewport -->
+ <div class="screen-viewport">
+ <!-- 0. LOCK SCREEN -->
+ <section class="screen active" id="screen-lock">
+ <div class="kodak-grain"></div>
+ <div class="lock-clock-box">
+ <div class="lock-time" id="lock-clock">11:02</div>
+ <div class="lock-date">11월 25일 수요일 · 메이든헤드 2°C</div>
+ </div>
+ <div class="lock-photo-memory">
+ <div class="kodak-stamp">'95 9 22 · KODAK FUNSAVER</div>
+ <img class="lock-photo-img" src="img/kodak95.jpg" alt="'95 코닥 인화 사진">
+ <div class="lock-photo-caption">
+ 석양 지는 런던 골든 주빌리 브리지.<br>
+ 어깨에 기대 올려다보는 노을빛 토리와, 카메라 대신 그녀만 내려다보느라 초점이 살짝 흔들린 인화 사진 재촬영본.
+ </div>
+ </div>
+ <div>
+ <div class="lock-notif-card" id="lock-torri-shortcut">
+ <div style="display:flex; justify-content:space-between; font-size:11px; color:#88b8a3; margin-bottom:4px;">
+ <span>📌 유일한 알림 허용 대상 · 토리 🐾</span>
+ <span>상단 고정</span>
+ </div>
+ <div style="display:flex; gap:10px; align-items:center; font-size:13px; color:var(--accent-cream);">
+ <img src="img/toes.jpg" alt="" style="width:40px; height:40px; object-fit:cover; border-radius:8px; flex-shrink:0;">
+ <span>[사진] 거위털 이불 아래 발가락만 꼼지락거리는 사진</span>
+ </div>
+ <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">
+ 외 171개의 무음 차단 알림 (펠릭스 23, IGC 142 등 숨김 처리됨)
+ </div>
+ </div>
+ <button type="button" class="unlock-btn" id="btn-unlock">
+ 생체 인식 해제됨 (지문·홍채) — 터치하여 홈으로
+ </button>
+ </div>
+ </section>
+ <!-- 1. HOME SCREEN -->
+ <section class="screen" id="screen-home">
+ <!-- Wallpaper: Torri under goose duvet -->
+ <div class="home-wallpaper-art">
+ <div class="duvet-curve">
+ <div style="text-align:center;">
+ <div style="font-size:26px;">🛌👃💤</div>
+ <div style="font-size:11px; color:#2b2623; font-weight:700; margin-top:2px;">(코만 빼꼼)</div>
+ </div>
+ </div>
+ <div class="wallpaper-tag">토리가 몰래 바꿔놓은 배경화면 (그대로 쓰는 중)</div>
+ </div>
+ <div class="home-pages-wrapper">
+ <!-- HOME PAGE 1: Only Weather Widget + Empty Space (Folders too bothersome) -->
+ <div class="home-page active-page" id="home-page-1">
+ <div class="weather-widget" id="widget-weather">
+ <div>
+ <div class="w-loc">📍 영국 메이든헤드 (자택)</div>
+ <div class="w-temp">2°C <span style="font-size:15px; color:#9fb4c7;">❄️ 서리·한파주의</span></div>
+ </div>
+ <div class="w-desc">
+ 강수확률 10%<br>
+ 체감 -1°C · 외출 금지 요망<br>
+ <span style="color:var(--accent-amber); font-size:10.5px;">터치하여 기상 상세</span>
+ </div>
+ </div>
+ <div style="margin:auto 0; text-align:center; pointer-events:none;">
+ <div style="display:inline-block; background:rgba(10,12,15,0.68); border:1px solid rgba(255,255,255,0.08); padding:8px 14px; border-radius:14px; font-size:11.5px; color:var(--text-sub);">
+ 하루 평균 사용 38분 (메신저·사진첩 25분)<br>폴더 정리 귀찮아서 비워둔 첫 화면
+ </div>
+ </div>
+ </div>
+ <!-- HOME PAGE 2: Unorganized Installed Apps -->
+ <div class="home-page" id="home-page-2">
+ <div class="app-grid" id="home-app-grid">
+ <button type="button" class="app-item" data-open-app="screen-browser">
+ <div class="app-icon-box">🧭<span class="app-badge muted-badge">17</span></div>
+ <span class="app-label">인터넷</span>
+ </button>
+ <button type="button" class="app-item" data-open-app="screen-notes">
+ <div class="app-icon-box">📝</div>
+ <span class="app-label">메모장</span>
+ </button>
+ <button type="button" class="app-item" data-open-app="screen-clock">
+ <div class="app-icon-box">⏱️</div>
+ <span class="app-label">시계·타이머</span>
+ </button>
+ <button type="button" class="app-item" data-open-app="screen-concierge">
+ <div class="app-icon-box">💳<span class="app-badge muted-badge">4</span></div>
+ <span class="app-label">컨시어지·장바구니</span>
+ </button>
+ <button type="button" class="app-item" data-open-app="screen-patisserie">
+ <div class="app-icon-box">🧁</div>
+ <span class="app-label">Le Guide Sucré</span>
+ </button>
+ <button type="button" class="app-item" data-open-app="screen-grocery">
+ <div class="app-icon-box">🥛</div>
+ <span class="app-label">새벽 식자재</span>
+ </button>
+ <button type="button" class="app-item" data-open-app="screen-radio">
+ <div class="app-icon-box">🎺</div>
+ <span class="app-label">올드 재즈·BBC</span>
+ </button>
+ <button type="button" class="app-item" data-open-app="screen-bluepass">
+ <div class="app-icon-box">🛡️<span class="app-badge muted-badge">142</span></div>
+ <span class="app-label">BluePass 포털</span>
+ </button>
+ <button type="button" class="app-item" data-open-app="screen-bank">
+ <div class="app-icon-box">🏛️</div>
+ <span class="app-label">헤일 뱅크</span>
+ </button>
+ <button type="button" class="app-item" data-open-app="screen-frontline">
+ <div class="app-icon-box">📺<span class="app-badge">999+</span></div>
+ <span class="app-label">Frontline LIVE</span>
+ </button>
+ <button type="button" class="app-item" data-open-app="screen-forum">
+ <div class="app-icon-box">🕶️</div>
+ <span class="app-label">익명 포럼 뷰어</span>
+ </button>
+ <button type="button" class="app-item" data-open-app="screen-settings">
+ <div class="app-icon-box">⚙️</div>
+ <span class="app-label">기기 정보</span>
+ </button>
+ </div>
+ </div>
+ </div>
+ <!-- Page Switcher -->
+ <div class="page-dots-bar">
+ <button type="button" class="page-pill-btn current" id="btn-page-1">1페이지 (홈)</button>
+ <button type="button" class="page-pill-btn" id="btn-page-2">2페이지 (전체 앱 12)</button>
+ </div>
+ <!-- Dock Bar (4 Core Apps) -->
+ <div class="home-dock" id="home-dock">
+ <button type="button" class="app-item" data-open-app="screen-phone">
+ <div class="app-icon-box" style="background:#1e2b25;; color: #ffffff">📞<span class="app-badge muted-badge">17</span></div>
+ <span class="app-label">전화</span>
+ </button>
+ <button type="button" class="app-item" data-open-app="screen-messenger">
+ <div class="app-icon-box" style="background:#243830;; color: #ffffff">💬<span class="app-badge">29</span></div>
+ <span class="app-label">메신저</span>
+ </button>
+ <button type="button" class="app-item" data-open-app="screen-camera">
+ <div class="app-icon-box" style="background:#21252b;; color: #ffffff">📷</div>
+ <span class="app-label">카메라</span>
+ </button>
+ <button type="button" class="app-item" data-open-app="screen-gallery">
+ <div class="app-icon-box" style="background:#2c2523;; color: #ffffff">🖼️</div>
+ <span class="app-label">사진첩</span>
+ </button>
+ </div>
+ </section>
+ <!-- 2. PHONE / CALL LOGS -->
+ <section class="screen" id="screen-phone">
+ <div class="app-header">
+ <button type="button" class="icon-nav-btn" data-nav="back">← 뒤로</button>
+ <div class="app-title">최근 통화 기록</div>
+ <div style="width:44px;"></div>
+ </div>
+ <div class="app-body">
+ <div class="info-banner">
+ 어젯밤 크라운 게이트 가봉실에서 토리를 코트에 둘둘 말아 데리고 나오며 전원을 꺼버려 부재중 17통이 찍혀 있습니다. (성이나 직함은 귀찮아서 생략)
+ </div>
+ <div id="call-log-list"></div>
+ </div>
+ </section>
+ <!-- 3. MESSENGER LIST -->
+ <section class="screen" id="screen-messenger">
+ <div class="app-header">
+ <button type="button" class="icon-nav-btn" data-nav="back">← 뒤로</button>
+ <div class="app-title">메신저</div>
+ <button type="button" class="icon-nav-btn" id="btn-my-profile" title="내 프로필">👤</button>
+ </div>
+ <div class="app-body">
+ <div class="seg-tabs" id="messenger-tabs">
+ <button type="button" class="seg-tab active" data-msg-tab="main">일반 대화 (6)</button>
+ <button type="button" class="seg-tab" data-msg-tab="spam">스팸 보관함 (2)</button>
+ </div>
+ <div id="chat-list-container"></div>
+ </div>
+ </section>
+ <!-- 3-1. MESSENGER CHAT ROOM -->
+ <section class="screen" id="screen-chat-room">
+ <div class="app-header">
+ <button type="button" class="icon-nav-btn" data-nav="back">← 목록</button>
+ <div class="app-title" id="chat-room-title">대화방</div>
+ <div style="width:44px;"></div>
+ </div>
+ <div class="chat-room-body" id="chat-room-messages"></div>
+ <div class="chat-input-bar">
+ <div class="emoji-quick-row">
+ <span>최근 사용 이모티콘(단 2개뿐):</span>
+ <button type="button" class="quick-emoji-btn" data-insert-emoji="🐾">🐾</button>
+ <button type="button" class="quick-emoji-btn" data-insert-emoji="🍫">🍫</button>
+ </div>
+ <div class="chat-compose-row">
+ <input type="text" class="chat-input" id="chat-input-field" placeholder="메시지 입력..." autocomplete="off">
+ <button type="button" class="chat-send-btn" id="btn-send-chat">전송</button>
+ </div>
+ </div>
+ </section>
+ <!-- 4. CAMERA APP -->
+ <section class="screen" id="screen-camera">
+ <div class="app-header">
+ <button type="button" class="icon-nav-btn" data-nav="back">← 뒤로</button>
+ <div class="app-title">카메라 (무음 셔터)</div>
+ <button type="button" class="icon-nav-btn" data-open-app="screen-gallery">사진첩</button>
+ </div>
+ <div class="app-body" style="display:flex; flex-direction:column; justify-content:space-between;">
+ <div style="flex:1; background:linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, transparent 25%, transparent 55%, rgba(0,0,0,0.85) 100%), #111317 url('img/viewfinder.jpg') center 30% / cover no-repeat; border:1px solid var(--border-line); border-radius:18px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:20px; text-align:center; position:relative; min-height:300px;">
+ <div style="position:absolute; top:12px; left:14px; font-size:11px; color:var(--accent-amber);">AF 고정: [토리]</div>
+  <div style="font-size:13px; color:var(--accent-cream); line-height:1.5;">
+ 현재 뷰파인더: 침대 거위털 이불을 고치처럼 두른 채<br>빗질 받고 있는 토리
+ </div>
+ <div style="font-size:11px; color:var(--text-muted); margin-top:8px;">
+ * 셔터를 길게 누르면 연사가 된다는 걸 몰라서 가끔 8장씩 찍힘
+ </div>
+ </div>
+ <div style="padding-top:14px; display:flex; gap:10px;">
+ <button type="button" class="primary-action-btn" id="btn-shutter-single" style="flex:1; margin-top:0;">📸 1장 찍기</button>
+ <button type="button" class="primary-action-btn" id="btn-shutter-burst" style="flex:1; margin-top:0; background:#232a32; border-color:#3b4654;">📸 실수로 꾹 누르기(연사)</button>
+ </div>
+ </div>
+ </section>
+ <!-- 5. PHOTO GALLERY -->
+ <section class="screen" id="screen-gallery">
+ <div class="app-header">
+ <button type="button" class="icon-nav-btn" data-nav="back">← 뒤로</button>
+ <div class="app-title">사진첩 (314장 · 영상 6)</div>
+ <div style="width:44px;"></div>
+ </div>
+ <div class="app-body">
+ <div class="info-banner">
+ 앨범 분류법을 몰라 기본 [최근 항목]과 [즐겨찾기 ♥]만 존재합니다. 본인 셀카나 마수 부산물 사진은 0장이며, 95%가 토리·5%가 삼색 고양이와 간식입니다.
+ </div>
+ <div class="seg-tabs" id="gallery-tabs">
+ <button type="button" class="seg-tab active" data-gal-tab="recent">최근 항목</button>
+ <button type="button" class="seg-tab" data-gal-tab="fav">즐겨찾기 ♥19</button>
+ <button type="button" class="seg-tab" data-gal-tab="video">동영상 (6)</button>
+ <button type="button" class="seg-tab" data-gal-tab="shot">스크린샷</button>
+ </div>
+ <div class="gallery-grid" id="gallery-grid-container"></div>
+ </div>
+ </section>
+ <!-- 6. BROWSER & SEARCH HISTORY -->
+ <section class="screen" id="screen-browser">
+ <div class="app-header">
+ <button type="button" class="icon-nav-btn" data-nav="back">← 뒤로</button>
+ <div class="app-title">인터넷 (시크릿 모드 모름)</div>
+ <div style="width:44px;"></div>
+ </div>
+ <div class="app-body">
+ <div class="seg-tabs" id="browser-tabs">
+ <button type="button" class="seg-tab active" data-brw-tab="search">🔍 최근 검색어 (9)</button>
+ <button type="button" class="seg-tab" data-brw-tab="open">열려있는 탭 [17]</button>
+ </div>
+ <div id="browser-content-container"></div>
+ </div>
+ </section>
+ <!-- 7. NOTES APP -->
+ <section class="screen" id="screen-notes">
+ <div class="app-header">
+ <button type="button" class="icon-nav-btn" data-nav="back">← 뒤로</button>
+ <div class="app-title">메모장 (총 2개)</div>
+ <div style="width:44px;"></div>
+ </div>
+ <div class="app-body" id="notes-list-container"></div>
+ </section>
+ <!-- 7-1. NOTE DETAIL -->
+ <section class="screen" id="screen-note-detail">
+ <div class="app-header">
+ <button type="button" class="icon-nav-btn" data-nav="back">← 메모 목록</button>
+ <div class="app-title" id="note-detail-title">메모 상세</div>
+ <div style="width:44px;"></div>
+ </div>
+ <div class="app-body">
+ <div style="background:var(--bg-card); border:1px solid var(--border-line); border-radius:16px; padding:18px; line-height:1.75; font-size:13.5px; color:var(--accent-cream); white-space:pre-line;" id="note-detail-body"></div>
+ </div>
+ </section>
+ <!-- 8. CLOCK & TIMERS -->
+ <section class="screen" id="screen-clock">
+ <div class="app-header">
+ <button type="button" class="icon-nav-btn" data-nav="back">← 뒤로</button>
+ <div class="app-title">시계 및 타이머</div>
+ <div style="width:44px;"></div>
+ </div>
+ <div class="app-body">
+ <div class="info-banner">
+ 🔕 <b>기상 알람: 0개</b><br>
+ 시끄러운 기계음을 극도로 싫어할 뿐더러, 잠든 토리가 깰까 봐 알람은 절대 맞추지 않습니다.
+ </div>
+ <div style="text-align:center; background:var(--bg-card); border:1px solid var(--border-line); border-radius:18px; padding:18px; margin-bottom:14px;">
+ <div style="font-size:12px; color:var(--text-sub); margin-bottom:4px;" id="timer-active-label">자주 쓰는 타이머를 선택하세요</div>
+ <div style="font-size:42px; font-weight:300; font-variant-numeric:tabular-nums; color:var(--accent-cream);" id="timer-readout">06:30</div>
+ <div style="display:flex; gap:8px; margin-top:12px;">
+ <button type="button" class="primary-action-btn" id="btn-timer-toggle" style="margin-top:0; flex:1;">▶ 시작 / 일시정지</button>
+ <button type="button" class="primary-action-btn" id="btn-timer-reset" style="margin-top:0; flex:1; background:#252a32; border-color:#3a424e;">↺ 초기화</button>
+ </div>
+ </div>
+ <div id="timer-presets-container"></div>
+ </div>
+ </section>
+ <!-- 9. CONCIERGE SHOPPING CART -->
+ <section class="screen" id="screen-concierge">
+ <div class="app-header">
+ <button type="button" class="icon-nav-btn" data-nav="back">← 뒤로</button>
+ <div class="app-title">로열 크라운 컨시어지 몰</div>
+ <div style="width:44px;"></div>
+ </div>
+ <div class="app-body">
+ <div class="info-banner">
+ 결제 전 담아둔 장바구니 4건 — 블랙 카드 연결됨 (한도 알림 꺼짐)
+ </div>
+ <div id="cart-items-container"></div>
+ <button type="button" class="primary-action-btn" id="btn-checkout-cart">💳 블랙 카드로 일괄 결제 요청</button>
+ </div>
+ </section>
+ <!-- 10. LE GUIDE SUCRÉ (PATISSERIE) -->
+ <section class="screen" id="screen-patisserie">
+ <div class="app-header">
+ <button type="button" class="icon-nav-btn" data-nav="back">← 뒤로</button>
+ <div class="app-title">Le Guide Sucré</div>
+ <div style="width:44px;"></div>
+ </div>
+ <div class="app-body" id="patisserie-container"></div>
+ </section>
+ <!-- 11. DAWN GROCERY DELIVERY -->
+ <section class="screen" id="screen-grocery">
+ <div class="app-header">
+ <button type="button" class="icon-nav-btn" data-nav="back">← 뒤로</button>
+ <div class="app-title">프리미엄 식자재 새벽 배송</div>
+ <div style="width:44px;"></div>
+ </div>
+ <div class="app-body">
+ <div class="info-banner">📌 상단 고정 — 자주 사는 상품 (6품목)</div>
+ <div id="grocery-list-container"></div>
+ </div>
+ </section>
+ <!-- 12. RADIO & CHET BAKER JAZZ -->
+ <section class="screen" id="screen-radio">
+ <div class="app-header">
+ <button type="button" class="icon-nav-btn" data-nav="back">← 뒤로</button>
+ <div class="app-title">BBC Radio 3 & 올드 재즈</div>
+ <div style="width:44px;"></div>
+ </div>
+ <div class="app-body">
+ <div class="info-banner">
+ 이어폰을 끼면 주변 기척과 토리의 숨소리가 안 들린다는 이유로 음악을 거의 듣지 않습니다.
+ </div>
+ <div style="background:var(--bg-card); border:1px solid var(--border-line); border-radius:18px; padding:20px; text-align:center;" id="jazz-player-card">
+ <div style="font-size:38px; margin-bottom:10px;">🎺🌧️</div>
+ <div style="font-size:11px; color:var(--accent-green-light); margin-bottom:4px;">유일한 최근 재생 기록 · 거실 스피커 블루투스(볼륨 12%)</div>
+ <div style="font-size:15px; font-weight:700; color:var(--accent-cream); margin-bottom:6px;">
+ 1990s Chet Baker Instrumental Playlist
+ </div>
+ <div style="font-size:12px; color:var(--text-sub); margin-bottom:14px;">
+ 보컬 없는 트럼펫 연주곡 모음 (비 오던 날 재생)
+ </div>
+ <div style="margin-bottom:14px;">
+ <span class="eq-bars" id="jazz-eq">
+ <span class="eq-bar"></span>
+ <span class="eq-bar"></span>
+ <span class="eq-bar"></span>
+ </span>
+ <span style="font-size:12px; color:var(--text-muted); margin-left:6px;" id="jazz-status-text">정지됨</span>
+ </div>
+ <button type="button" class="primary-action-btn" id="btn-toggle-jazz">▶ 거실 스피커로 아주 작게 틀기</button>
+ </div>
+ </div>
+ </section>
+ <!-- 13. IGC BLUEPASS PORTAL -->
+ <section class="screen" id="screen-bluepass">
+ <div class="app-header">
+ <button type="button" class="icon-nav-btn" data-nav="back">← 뒤로</button>
+ <div class="app-title">BluePass Digital</div>
+ <div style="width:44px;"></div>
+ </div>
+ <div class="app-body">
+ <div style="background:linear-gradient(135deg, #1b2e26, #13181e); border:1px solid var(--accent-green-light); border-radius:16px; padding:15px; margin-bottom:12px;">
+ <div style="font-size:11px; color:#8ec2aa; letter-spacing:1px;">INDEPENDENT SPECIAL UNIT : STRAYS</div>
+ <div style="font-size:16px; font-weight:700; color:var(--accent-cream); margin:4px 0;">ELIAS VINTER [S-RANK]</div>
+ <div style="font-size:12px; color:var(--text-sub);">
+ 코드: IGC-001-ST-002 / 유닛: IGC-ISU-1995-001<br>
+ 페어 대표자: TORRI YOON (IGC-032-ST-001)<br>
+ 미열람 제네바 행정·공략 요청: <b>142건</b>
+ </div>
+ </div>
+ <div class="info-banner">
+ 엘리아스가 유일하게 눌러보는 항목: <b>[내부 평균 기온 및 습도]</b> (추우면 거절, 20도 안팎이면 보류)
+ </div>
+ <div id="gate-list-container"></div>
+ </div>
+ </section>
+ <!-- 14. HALE PRIVATE BANK -->
+ <section class="screen" id="screen-bank">
+ <div class="app-header">
+ <button type="button" class="icon-nav-btn" data-nav="back">← 뒤로</button>
+ <div class="app-title">헤일 프라이빗 뱅크</div>
+ <div style="width:44px;"></div>
+ </div>
+ <div class="app-body">
+ <div style="background:var(--bg-card); border:1px solid var(--border-line); border-radius:16px; padding:18px; margin-bottom:12px;">
+ <div style="font-size:11.5px; color:var(--text-sub);">VINTER-HALE 신탁 & 유닛 정산 통합 계좌</div>
+ <div style="font-size:22px; font-weight:700; color:var(--accent-cream); margin:8px 0;" id="bank-balance-text">£ ••,•••,•••.•• (스크롤 조회 안 함)</div>
+ <button type="button" class="primary-action-btn" id="btn-reveal-balance" style="background:#222831; border-color:#38414f;">잔고 숫자 표시/숨김 (본인은 관심 없음)</button>
+ </div>
+ <div class="list-card" data-modal-title="블랙 & 골드 카드 상태" data-modal-body="토리에게 쥐여준 블랙+골드 카드 포함 모든 한도 알림이 OFF 처리되어 있습니다.\n\n최근 승인 내역:\n- 켄트주 시골 철물점 (통강철 단조 대검 & 고양이 발바닥 각인 가죽 칼집)\n- 프랑스·영국 파티세리 결제 다수\n- 프리미엄 식자재 새벽 배송 정기 결제">
+ <div class="item-main">
+ <div class="item-name">카드 한도 및 승인 알림 설정</div>
+ <div class="item-preview">모든 결제 알림 OFF · 무제한 승인 유지</div>
+ </div>
+ <div class="item-meta">상세 ›</div>
+ </div>
+ <div class="list-card" data-modal-title="최근 게이트 정산 입금" data-modal-body="• 켄트주 왕립 폐유리온실 (C급 상위): +£42,000 및 고순도 수정 갑각 부산물 정산 완료\n• 서식스 카카오 창고 (D급): 정산 완료\n• 버밍엄 캔디 게이트 및 클라이드 현상금: 에드리언 신탁 관리 계좌 합산">
+ <div class="item-main">
+ <div class="item-name">STRAYS 유닛 정산금 내역</div>
+ <div class="item-preview">켄트주 온실 +£42,000 외 자동 예치됨</div>
+ </div>
+ <div class="item-meta">상세 ›</div>
+ </div>
+ </div>
+ </section>
+ <!-- 15. FRONTLINE LIVE APP -->
+ <section class="screen" id="screen-frontline">
+ <div class="app-header">
+ <button type="button" class="icon-nav-btn" data-nav="back">← 뒤로</button>
+ <div class="app-title">Frontline LIVE</div>
+ <div style="width:44px;"></div>
+ </div>
+ <div class="app-body" style="text-align:center; padding-top:28px;">
+ <div style="font-size:44px; margin-bottom:10px;">📺</div>
+ <div style="font-size:16px; font-weight:700; color:var(--accent-cream); margin-bottom:8px;">
+ 로그인조차 되어 있지 않습니다
+ </div>
+ <div style="font-size:12.5px; color:var(--text-sub); line-height:1.6; margin-bottom:18px;">
+ 에드리언이 "세상 돌아가는 꼴 좀 보라"며 강제로 깔아놓은 공식 중계 앱.<br>
+ 미확인 알림 배지가 <b>999+</b>로 터져 나가고 있으나 한 번도 열지 않았습니다.
+ </div>
+ <div class="list-card" style="text-align:left;" data-modal-title="프론트라인 계약 조건 메모" data-modal-body="엘리아스 빈터 등록 시 못 박은 조건:\n1. 토리 윤과 반드시 동반 진입할 것\n2. 단독 촬영 및 인터뷰 전면 금지\n3. 의상 스폰서는 방송 하단 '의상 제공' 한 줄 자막 외 화보 촬영 불가">
+ <div class="item-main">
+ <div class="item-name">인기 클립: [384만 뷰] STRAYS 첫 공식 출격</div>
+ <div class="item-preview">드론 카메라를 몸으로 가리고 초콜릿 까서 먹여주는 장면</div>
+ </div>
+ <div class="item-meta">비로그인</div>
+ </div>
+ </div>
+ </section>
+ <!-- 16. ANONYMOUS RAIDER FORUM VIEWER -->
+ <section class="screen" id="screen-forum">
+ <div class="app-header">
+ <button type="button" class="icon-nav-btn" data-nav="back">← 뒤로</button>
+ <div class="app-title">익명 레이더 포럼 뷰어</div>
+ <div style="width:44px;"></div>
+ </div>
+ <div class="app-body">
+ <div class="info-banner">
+ 마지막 접속 기록: <b>약 3개월 전</b><br>
+ 과거 고양이 스티커 셀카가 유출됐을 때 에드리언이 반응 확인용으로 깔아주었으나, 엘리아스가 "토리가 붙인 스티커가 귀여워서" 삭제를 거부한 뒤 그대로 방치된 앱입니다.
+ </div>
+ <div class="list-card" data-modal-title="보관된 당시 캐시 글 (석 달 전)" data-modal-body="[화제글] 엘리아스 빈터 유출 셀카 진위 논란ㅋㅋㅋ\n- 아니 30년 만에 생환한 전설 얼굴에 삼색 고양이 수염 스티커 붙인 간 큰 인간이 누구냐고\n- 본인이 삭제 요청 거부했다는데 실화냐?\n\n(엘리아스의 반응: 스티커 마음에 들어서 안 지우고 사진첩 즐겨찾기에 원본 저장함)">
+ <div class="item-main">
+ <div class="item-name">[캐시됨] 고양이 스티커 셀카 유출 스레드</div>
+ <div class="item-preview">석 달 전 읽음 · 이후 재접속 기록 없음</div>
+ </div>
+ <div class="item-meta">열람 ›</div>
+ </div>
+ </div>
+ </section>
+ <!-- 17. DEVICE SETTINGS & STORAGE -->
+ <section class="screen" id="screen-settings">
+ <div class="app-header">
+ <button type="button" class="icon-nav-btn" data-nav="back">← 뒤로</button>
+ <div class="app-title">기기 사양 및 설정</div>
+ <div style="width:44px;"></div>
+ </div>
+ <div class="app-body">
+ <div class="list-card" data-modal-title="방산 규격 커스텀 단말기" data-modal-body="모델명: ONYX BLACK (티타늄 프레임 + 사파이어 글래스)\n개통자: 에드리언 헤일 ('네 성질머리에 일반 강화유리는 일주일도 못 간다')\n외관 상태: 생폰(케이스·필름 없음). 칼은 맨날 잃어버려도 토리와 연락하는 단말기는 절대 떨어뜨리지 않아 흠집 하나 없이 깨끗함. 뒷면 하단에 반쯤 닳은 야광 삼색 고양이 스티커 부착.">
+ <div class="item-main">
+ <div class="item-name">모델: Onyx Black Custom</div>
+ <div class="item-preview">티타늄 프레임 · 사파이어 글래스 · 노케이스 무흠집</div>
+ </div>
+ <div class="item-meta">상세 ›</div>
+ </div>
+ <div class="list-card" data-modal-title="저장 공간 상세 (41GB / 1TB)" data-modal-body="전체 용량: 1,024 GB\n사용 중: 41 GB (약 4%)\n- 기본 OS 및 보안 모듈: 24 GB\n- 사진 314장 및 바디캠·일상 영상 6개: 16.8 GB\n- 게임 앱: 0 GB (현란한 화면 보면 두통 유발)">
+ <div class="item-main">
+ <div class="item-name">저장 공간: 41 GB / 1 TB 사용</div>
+ <div class="item-preview">시스템과 토리 사진·영상이 전부 (게임 0개)</div>
+ </div>
+ <div class="item-meta">4% ›</div>
+ </div>
+ <div class="list-card" data-modal-title="알림 및 방해 금지 설정" data-modal-body="전 세계 모든 앱 및 연락처: [무음 및 배너 숨김 / 방해 금지 상시 ON]\n\n유일한 무음 해제 예외 대상:\n• 토리 🐾 (긴급 진동 및 벨소리 최우선 허용)">
+ <div class="item-main">
+ <div class="item-name">방해 금지 모드: 상시 활성화</div>
+ <div class="item-preview">예외 허용: 오직 [토리 🐾] 1명</div>
+ </div>
+ <div class="item-meta">ON ›</div>
+ </div>
+ <div class="list-card" data-modal-title="화면 밝기 20% 고정" data-modal-body="눈이 부신 걸 싫어해서 밝기는 늘 20%로 고정되어 있습니다.\n\n유일하게 밝기를 올리는 순간: 토리 사진을 확대해서 볼 때. 다 보고 나면 다시 20%로 내립니다.\n\n(위쪽 '밝기 20%' 버튼으로 직접 켜고 끌 수 있어요)">
+ <div class="item-main">
+ <div class="item-name">디스플레이: 밝기 20% 고정 · 다크 모드</div>
+ <div class="item-preview">강한 빛 두통 방지 · 자동 밝기 OFF</div>
+ </div>
+ <div class="item-meta">20% ›</div>
+ </div>
+ <div class="list-card" data-modal-title="생체 인식 등록 현황" data-modal-body="지문: 엘리아스 (오른손 검지), 토리 (왼손 엄지) ← 토리가 자기 손가락도 등록해 달라고 해서 추가함\n홍채: 엘리아스\n\n비밀번호는 설정한 적이 없습니다. 토리 손가락이 열쇠입니다.">
+ <div class="item-main">
+ <div class="item-name">생체 인식: 지문 2 · 홍채 1</div>
+ <div class="item-preview">등록된 손가락 중 하나는 토리 것</div>
+ </div>
+ <div class="item-meta">상세 ›</div>
+ </div>
+ </div>
+ </section>
+ </div>
+ <!-- Modal Sheet -->
+ <div class="modal-backdrop" id="modal-backdrop">
+ <div class="modal-sheet">
+ <img class="modal-img" id="modal-img" alt="">
+ <div class="modal-title" id="modal-title">상세</div>
+ <div class="modal-body-text" id="modal-body"></div>
+ <button type="button" class="primary-action-btn" id="btn-modal-close" style="margin-top:16px;">닫기</button>
+ </div>
+ </div>
+ <!-- Toast -->
+ <div class="toast-msg" id="toast-msg"></div>
+ <!-- System Navigation Bar -->
+ <nav class="sys-navbar">
+ <button type="button" class="sys-btn" id="sys-back" title="뒤로">◁</button>
+ <button type="button" class="sys-btn" id="sys-home" title="홈">○</button>
+ <button type="button" class="sys-btn" id="sys-recent" title="최근 앱">▢</button>
+ </nav>
+ </div>
+ <!-- BACK FACE -->
+ <div class="phone-face phone-back">
+ <div>
+ <div class="camera-module">
+ <span class="cam-lens"></span>
+ <span class="cam-lens"></span>
+ <span class="cam-lens"></span>
+ <span class="cam-sensor"></span>
+ </div>
+ <div class="titanium-spec">
+ ONYX BLACK · TITANIUM<br>
+ SAPPHIRE CRYSTAL · DEFENSE GRADE<br>
+ IGC-ST SECURE TERMINAL
+ </div>
+ </div>
+ <div class="back-bottom-area">
+ <div class="device-spec-card">
+ 개통자: Adrian H.<br>
+ 케이스·필름 없음 · 흠집 0<br>
+ 칼은 매번 잃어버려도 이건 한 번도 떨어뜨린 적 없음
+ </div>
+ <div class="cat-sticker" id="cat-sticker" title="야광 삼색 고양이 스티커">
+ <div style="font-size:30px; line-height:1; filter:drop-shadow(0 0 6px rgba(190,255,190,0.6));">🐈</div>
+ </div>
+ </div>
+ </div>
+ </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+ /* ==================== DATA ==================== */
+ const CALL_LOGS = [
+ { name: '펠릭스', badge: '📵', type: 'missed', meta: '부재중 9통 · 무음 차단', time: '어제 23:58', detail: '크라운 게이트 디렉터. 가봉실에서 토리를 코트에 둘둘 말아 데리고 나온 직후부터 직접 걸어 온 전화. 전원을 꺼 둔 사이 9통이 쌓였다. 디렉터든 뭐든 다시 걸 생각은 없다.' },
+ { name: 'IGC 제네바', badge: '📵', type: 'missed', meta: '부재중 5통 · 행정 회신 요청', time: '어제 23:40', detail: '공략 요청서 서명 독촉. 142건 미열람 행정 메일과 같은 내용.' },
+ { name: '에드리언', badge: '📵', type: 'missed', meta: '부재중 3통', time: '어제 23:31', detail: '"가봉실 직원들이 울면서 전화했다. 너 또 뭐 했냐." 다음 날 아침 문자로 대충 해명 예정.' },
+ { name: '토리 🐾', badge: '🐾', type: 'torri', meta: '수신 통화 · 47분 12초', time: '어제 19:05', detail: '가봉 대기 중 토리가 지루하다고 건 전화. 47분 내내 토리가 혼자 떠들고 엘리아스는 "응", "그래서", "계속 말해"만 반복했다. 끊자는 말은 하지 않았다.' },
+ { name: '토리 🐾', badge: '🐾', type: 'torri', meta: '발신 통화 · 8초', time: '어제 14:20', detail: '"어디야." / "문 앞." / "알았어." — 현관문을 열어 주러 가는 동안 끊지 않은 8초.' },
+ { name: '에드리언', badge: '↙️', type: 'in', meta: '수신 통화 · 1분 40초', time: '11.22 (일)', detail: '켄트주 온실 정산 건. 대부분 에드리언이 말하고 엘리아스는 "알아서 해"로 마무리.' }
+ ];
+
+ const CHATS = {
+ torri: { id: 'torri', name: '토리 🐾', avatar: '🐾', torri: true, pinned: true, date: '11:01', unread: 0,
+ preview: '[사진] 이불 밖으로 나온 발가락', status: '유일한 알림 예외',
+ messages: [
+ { day: '11월 24일 화요일' },
+ { from: 'them', text: '가봉 언제 끝나? 바늘 너무 많아. 무서워.', time: '19:02' },
+ { from: 'them', text: '저 사람 내 허리 자꾸 재. 세 번째야.', time: '19:03' },
+ { from: 'me', text: '움직이지 말고 있어. 들어간다.', time: '19:03' },
+ { from: 'them', text: '…코트로 말아서 나오는 건 너무했어. 나 김밥 같았어.', time: '23:40' },
+ { from: 'me', text: '따뜻했잖아.', time: '23:41' },
+ { from: 'them', text: 'Oui. 🍫', time: '23:41' },
+ { day: '11월 25일 수요일' },
+ { from: 'them', text: '일어났어? 나 아직 안 졸려.', time: '10:52' },
+ { from: 'me', text: '옆에 있잖아. 왜 문자를 해.', time: '10:53' },
+ { from: 'them', text: '이불 밖으로 나가기 싫어서. 손 꺼내면 추워.', time: '10:54' },
+ { from: 'me', text: '🐾', time: '10:54' },
+ { from: 'them', attach: '📷 [사진] 거위털 이불 아래로 발가락만 꼼지락거리는 사진', attachImg: 'img/toes.jpg', text: 'Donne-moi encore une tarte aux fraises.', time: '11:01' }
+ ] },
+ adrian: { id: 'adrian', name: '에드리언', avatar: '🦊', date: '08:12', unread: 1,
+ preview: '가봉실 직원들이 나한테 울면서 전화했다', status: '단말기 개통자',
+ messages: [
+ { day: '11월 25일 수요일' },
+ { from: 'them', text: '야. 가봉실 직원들이 나한테 울면서 전화했다. 크라운 게이트 쪽에서 의상 협찬 다시 생각해 보겠대.', time: '08:10' },
+ { from: 'them', text: '그리고 펠릭스 전화 좀 받아라. 나한테까지 걸어.', time: '08:12' }
+ ] },
+ felix: { id: 'felix', name: '펠릭스', avatar: '👑', date: '어제 23:59', unread: 23,
+ preview: '내일 10시, 가봉실은 제가 직접 지키겠습니다.', status: '크라운 게이트 디렉터 · 무음',
+ messages: [
+ { day: '11월 24일 화요일' },
+ { from: 'them', text: '빈터 씨, 크라운 게이트 펠릭스입니다. 가봉은 아직 30% 남아 있습니다.', time: '23:44' },
+ { from: 'them', text: '토리 씨를 코트째 안고 나가시면 시침핀이 그대로 꽂혀 있습니다. 협찬 계약서에 가봉 일정이 포함돼 있다는 것도 기억해 주시고요.', time: '23:45' },
+ { sys: '… 읽지 않은 메시지 20개 …' },
+ { from: 'them', text: '직원들은 바늘 근처에도 안 가게 하겠습니다. 내일 10시, 가봉실은 제가 직접 지키겠습니다.', time: '23:59' }
+ ] },
+ igc: { id: 'igc', name: 'IGC · STRAYS 유닛 공지', avatar: '🛡️', date: '어제', unread: 4,
+ preview: '[제네바] 공략 요청서 서명 기한 D-2', status: '공지 채널',
+ messages: [
+ { day: '11월 24일 화요일' },
+ { from: 'them', text: '[제네바 행정실] STRAYS 유닛 앞 미열람 공략 요청 142건이 누적되었습니다.', time: '09:00' },
+ { from: 'them', text: '[제네바 행정실] 공략 요청서 서명 기한 D-2', time: '18:00' }
+ ] },
+ smith: { id: 'smith', name: '켄트 철물점', avatar: '⚒️', date: '11.23', unread: 1,
+ preview: '칼집 발바닥 각인 시안 보내드립니다', status: '대장장이',
+ messages: [
+ { day: '11월 23일 월요일' },
+ { from: 'me', text: '토리 손에 맞게. 더 가볍게.', time: '15:20' },
+ { from: 'them', attach: '🖼️ [시안] 고양이 발바닥 각인 가죽 칼집', text: '칼집 발바닥 각인 시안 보내드립니다. 무게는 2할 줄였습니다.', time: '16:05' }
+ ] },
+ patis: { id: 'patis', name: 'Maison Fraise', avatar: '🍓', date: '11.22', unread: 0,
+ preview: '매주 수요일 딸기 타르트 정기 예약 확인되었습니다', status: '파티세리',
+ messages: [
+ { day: '11월 22일 일요일' },
+ { from: 'them', text: '매주 수요일 딸기 타르트 정기 예약 확인되었습니다. 오늘도 커피 없이 핫초코만 맞으시죠?', time: '10:00' },
+ { from: 'me', text: '응.', time: '10:31' }
+ ] },
+ frontline: { id: 'frontline', spam: true, name: 'Frontline 섭외팀', avatar: '📺', date: '11.20', unread: 0,
+ preview: '빈터 씨 단독 인터뷰 10분만…', status: '스팸',
+ messages: [{ from: 'them', text: '빈터 씨 단독 인터뷰 10분만 부탁드립니다. 토리 씨 동반도 환영합니다!', time: '11.20' }] },
+ silver: { id: 'silver', spam: true, name: '실버슬롯 스카우트', avatar: '🎰', date: '11.18', unread: 0,
+ preview: '이적 조건 백지수표로 드리겠습니다', status: '스팸',
+ messages: [{ from: 'them', text: '이적 조건 백지수표로 드리겠습니다. 토리 씨 숙소는 따로—', time: '11.18' }, { sys: '🚫 스팸으로 이동됨 (사유: 숙소 따로)' }] }
+ };
+ const TORRI_REPLIES = ['Merci. 🍫', '타르트 사러 갈 거야? 나도 갈래. …추워? 그럼 안 갈래.', '이불 안에 들어와. 손 차가워.', 'Je t\'attends.', '엘리아스 머리 빗겨 줄까? 아니 내 머리 빗겨 줘.'];
+
+ const GALLERY = {
+ recent: [
+ { emo: '🛌', img: 'img/wall.jpg', cap: '이불 고치 속 토리, 코만 빼꼼', badge: '오늘', detail: '현재 배경화면. 토리가 몰래 바꿔 놓은 그대로 쓰는 중.' },
+ { emo: '🦶', img: 'img/toes.jpg', cap: '이불 아래 발가락 (토리가 보낸 것)', badge: '오늘', detail: '옆에 누워 있으면서 굳이 문자로 보낸 사진. 바로 즐겨찾기.' },
+ { emo: '🧥', img: 'img/coat.jpg', cap: '코트에 김밥처럼 말린 토리', badge: '어제', detail: '크라운 게이트 가봉실 앞 복도. 시침핀이 아직 꽂혀 있다.' },
+ { emo: '📸', img: 'img/viewfinder.jpg', cap: '같은 구도 8장 (연사인 줄 몰랐음)', badge: '×8', detail: '셔터를 꾹 누르면 연사가 된다는 걸 몰라서 생긴 8장. 다 지우지 않았다.' },
+ { emo: '🍓', img: 'img/tart.jpg', cap: '딸기 타르트 앞에서 포크 든 토리', badge: '11.22', detail: '한 입 먹고 하나 더 달라고 한 날.' },
+ { emo: '🐈', img: 'img/cat.jpg', cap: '강변 데크의 삼색 고양이', badge: '11.20', detail: '토리 머리 색이랑 똑같다며 토리가 이름을 붙여 준 동네 고양이. 이름은 비밀.' }
+ ],
+ fav: [
+ { emo: '🌇', img: 'img/kodak95.jpg', cap: "'95 KODAK 인화 사진 재촬영본", badge: '♥', detail: '잠금화면 사진. 골든 주빌리 브리지 근처, 노을빛 템스강. 어깨에 기대 올려다보는 토리와, 카메라 대신 토리만 내려다보는 엘리아스. 초점이 흔들린 건 그래서.' },
+ { emo: '🐱', img: 'img/whisker.jpg', cap: '고양이 수염 스티커 셀카 (원본)', badge: '♥', detail: '포럼에 유출됐던 그 사진의 원본. 토리가 붙인 스티커가 귀여워서 삭제 거부.' },
+ { emo: '💤', img: 'img/selfie.jpg', cap: '토리 셀카 (옆에서 조는 나)', badge: '♥', detail: '토리가 내 폰으로 찍은 셀카. 옆에서 졸던 엘리아스는 얼굴이 반만 걸렸다. 토리가 "이거 즐겨찾기 해"라고 해서 했다.' }
+ ],
+ video: [
+ { emo: '🎥', img: 'img/bodycam.jpg', cap: '바디캠: 켄트 온실 진입 (토리 시점 아님)', badge: '04:12', detail: '정산 증빙용. 화면 대부분이 토리 뒤통수.' },
+ { emo: '🎥', img: 'img/dishes.jpg', cap: '토리가 프랑스어로 노래 흥얼거림', badge: '00:38', detail: '설거지하면서 부른 노래. 볼륨을 최대로 올려 놓고 듣는다. 밝기도 같이 올린다.' },
+ { emo: '🎥', img: 'img/snowdeck.jpg', cap: '눈 내리는 데크에서 토리', badge: '01:05', detail: '3초 만에 춥다고 들어온 영상.' }
+ ],
+ shot: [
+ { emo: '🗒️', cap: '포럼 캐시: 스티커 셀카 스레드', badge: 'PNG', detail: '에드리언이 보라고 보낸 캡처.' },
+ { emo: '🌡️', cap: '게이트 내부 기온 21°C 캡처', badge: 'PNG', detail: '보류함에 넣어 둔 게이트. 토리가 가자고 하면 간다.' }
+ ]
+ };
+
+ const SEARCHES = [
+ { q: '딸기 타르트 메이든헤드 아침 배달', t: '오늘 11:02' },
+ { q: '거위털 이불 더 무거운 거', t: '오늘 10:40' },
+ { q: '카페인 없는 핫초코', t: '어제' },
+ { q: 'je n\'ai pas encore sommeil 뜻', t: '어제' },
+ { q: '휴대폰 카메라 연사 끄는 법', t: '11.22' },
+ { q: '가봉실 시침핀 위험', t: '11.24' },
+ { q: '삼색 고양이 스티커 야광 리필', t: '11.20' },
+ { q: '서리 언제까지 메이든헤드', t: '11.19' },
+ { q: '1996년 이후 바뀐 것', t: '7월' }
+ ];
+ const TABS = [
+ { t: 'Maison Fraise — 딸기 타르트 예약', d: 'maisonfraise.co.uk' },
+ { t: '거위털 이불 2.4kg 윈터 에디션', d: 'royalcrown-concierge.com' },
+ { t: 'Met Office — Maidenhead 시간별 예보', d: 'metoffice.gov.uk' },
+ { t: '야광 스티커 리필 세트 (삼색 고양이)', d: 'stickerworks.co.uk' }
+ ];
+
+ const NOTES = [
+ { id: 'torri', title: '토리', date: '오늘', body: '• 딸기 타르트. 하나 더 달라고 하면 하나 더.\n• 쓴 거, 커피 안 됨. 핫초코는 우유로.\n• 무거운 이불. 2kg 넘는 걸로.\n• 혼자 두지 말 것. 나갈 땐 어디 가는지 말하고 갈 것.\n• 추운 날 밖에 내보내지 말 것.\n• 프랑스어로 말하면 대답은 한국어로 해도 된다고 함.\n• 머리 빗겨 달라고 하면 하던 거 멈출 것.' },
+ { id: 'adapt', title: '2026 적응', date: '7월', body: '• 휴대폰으로 다 된다. 은행도. 에드리언이 깔아 줌.\n• 꾹 누르면 연사. (알게 됨)\n• "프론트라인" = 게이트를 생중계한다. 왜.\n• 담배 — 끊음. 토리가 냄새 싫어함.\n• 30년. 물가 미쳤음. 상관없음.' }
+ ];
+
+ const TIMERS = [
+ { label: '핫초코 우유 데우기', sec: 390 },
+ { label: '타르트 오븐 데우기', sec: 720 },
+ { label: '토리 머리 말리기', sec: 300 },
+ { label: '반신욕 물 받기', sec: 900 }
+ ];
+
+ const CART = [
+ { emo: '🛏️', name: '거위털 이불 2.4kg 윈터 에디션 (킹)', price: '£ 2,400', note: '지금 것보다 400g 무거움' },
+ { emo: '🧣', name: '캐시미어 머플러 — 블랙 / 다크 그린', price: '£ 680 ×2', note: '토리용. 색은 토리가 고름' },
+ { emo: '🐈', name: '야광 삼색 고양이 스티커 리필 50매', price: '£ 12', note: '뒷면 스티커가 반쯤 닳아서' },
+ { emo: '🧤', name: '양털 안감 장갑 (XS)', price: '£ 210', note: '손 꺼내면 춥다고 해서' }
+ ];
+
+ const PATIS = [
+ { emo: '🍓', name: 'Maison Fraise · 켄징턴', stars: '★★★★★', note: '딸기 타르트 매주 수요일 정기 예약. 토리 1순위.' },
+ { emo: '🍫', name: 'Chocolaterie Noisette · 윈저', stars: '★★★★☆', note: '밀크 초콜릿만. 다크는 토리가 쓰다고 함.' },
+ { emo: '🥐', name: 'Boulangerie du Pont · 메이든헤드', stars: '★★★☆☆', note: '걸어서 7분. 추운 날은 배달.' }
+ ];
+
+ const GROCERY = [
+ { emo: '🥛', name: '유기농 전지우유 2L', freq: '주 3회' },
+ { emo: '🍓', name: '딸기 (겨울 하우스) 500g', freq: '주 2회' },
+ { emo: '🍫', name: '밀크 초콜릿 바 (카페인 소량 표기 X)', freq: '주 1회' },
+ { emo: '🧈', name: '무염 버터', freq: '주 1회' },
+ { emo: '🍯', name: '아카시아 꿀', freq: '격주' },
+ { emo: '🥚', name: '방목 달걀 12구', freq: '주 1회' }
+ ];
+
+ const GATES = [
+ { name: '스코틀랜드 하이랜드 빙하 게이트', grade: 'A급', temp: -8, hum: 70 },
+ { name: '콘월 해안 동굴 게이트', grade: 'B급', temp: 12, hum: 88 },
+ { name: '바스 로마 욕장 게이트', grade: 'C급 상위', temp: 21, hum: 55 },
+ { name: '요크 지하 묘지 게이트', grade: 'B급', temp: 9, hum: 60 },
+ { name: '서리 장미 정원 게이트', grade: 'D급', temp: 19, hum: 48 }
+ ];
+
+ /* ==================== HELPERS ==================== */
+ const $ = s => document.querySelector(s);
+ const screens = Array.from(document.querySelectorAll('.screen'));
+ const stack = [];
+ let current = 'screen-lock';
+ let currentChat = null;
+ let msgTab = 'main';
+ let galTab = 'recent';
+ let brwTab = 'search';
+ let photoCount = 314;
+ let toastT = null;
+
+ function toast(m) {
+ const t = $('#toast-msg'); t.textContent = m; t.classList.add('show');
+ clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200);
+ }
+ function modal(title, body, img) {
+ const mi = $('#modal-img');
+ if (img) { mi.src = img; mi.alt = title; mi.classList.add('show'); } else { mi.removeAttribute('src'); mi.classList.remove('show'); }
+ document.querySelector('.modal-sheet').scrollTop = 0;
+ $('#modal-title').textContent = title;
+ $('#modal-body').textContent = body;
+ $('#modal-backdrop').classList.add('open');
+ }
+ function closeModal() { $('#modal-backdrop').classList.remove('open'); }
+ function show(id) {
+ screens.forEach(s => s.classList.toggle('active', s.id === id));
+ current = id;
+ const b = document.getElementById(id).querySelector('.app-body');
+ if (b) b.scrollTop = 0;
+ }
+ function open(id) {
+ if (!document.getElementById(id) || id === current) return;
+ if (current === 'screen-lock') { stack.length = 0; stack.push('screen-home'); }
+ else stack.push(current);
+ if (id === 'screen-messenger') renderChats();
+ show(id);
+ }
+ function back() {
+ if (current === 'screen-lock') return;
+ closeModal();
+ let p = stack.pop();
+ if (!p || p === 'screen-lock') p = 'screen-home';
+ if (p === 'screen-messenger') renderChats();
+ show(p);
+ }
+ function home() { if (current === 'screen-lock') return; stack.length = 0; closeModal(); show('screen-home'); }
+ function lock() { stack.length = 0; closeModal(); show('screen-lock'); }
+ function unlock() { stack.length = 0; show('screen-home'); }
+
+ /* ==================== CLOCK ==================== */
+ const t0 = Date.now(), m0 = 11 * 60 + 2;
+ function tick() {
+ const m = (m0 + Math.floor((Date.now() - t0) / 60000)) % 1440;
+ const s = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+ $('#live-clock').textContent = s; $('#lock-clock').textContent = s;
+ }
+ tick(); setInterval(tick, 5000);
+ const nowStr = () => $('#live-clock').textContent;
+
+ /* ==================== PHONE ==================== */
+ $('#call-log-list').innerHTML = CALL_LOGS.map((c, i) => {
+ const col = c.type === 'missed' ? 'color:var(--accent-red);' : (c.type === 'torri' ? 'color:var(--accent-amber);' : '');
+ return `<div class="list-card" data-call="${i}"><div class="avatar-circle ${c.type === 'torri' ? 'avatar-torri' : ''}">${c.badge}</div><div class="item-main"><div class="item-name" style="${col}">${c.name}</div><div class="item-preview">${c.meta}</div></div><div class="item-meta">${c.time}</div></div>`;
+ }).join('');
+
+ /* ==================== MESSENGER ==================== */
+ function renderChats() {
+ document.querySelectorAll('[data-msg-tab]').forEach(b => b.classList.toggle('active', b.dataset.msgTab === msgTab));
+ const list = Object.values(CHATS).filter(c => msgTab === 'spam' ? c.spam : !c.spam);
+ const box = $('#chat-list-container');
+ box.innerHTML = list.map(c => `<div class="list-card" data-chat="${c.id}"><div class="avatar-circle ${c.torri ? 'avatar-torri' : ''}">${c.avatar}</div><div class="item-main"><div class="item-title-row"><span class="item-name">${c.name}</span>${c.pinned ? '<span style="font-size:10px;color:#88b8a3;">📌</span>' : ''}</div><div class="item-preview"></div></div><div class="item-meta">${c.date}${c.unread ? `<div style="margin-top:4px;"><span class="app-badge ${c.torri ? '' : 'muted-badge'}" style="position:static;display:inline-flex;">${c.unread}</span></div>` : ''}</div></div>`).join('');
+ box.querySelectorAll('.list-card').forEach((r, i) => { r.querySelector('.item-preview').textContent = list[i].preview; });
+ }
+ function renderRoom() {
+ const c = CHATS[currentChat];
+ const box = $('#chat-room-messages');
+ box.innerHTML = '';
+ c.messages.forEach(m => {
+ if (m.day) { const d = document.createElement('div'); d.className = 'chat-date-chip'; d.textContent = m.day; box.appendChild(d); return; }
+ if (m.sys) { const d = document.createElement('div'); d.className = 'chat-date-chip'; d.textContent = m.sys; box.appendChild(d); return; }
+ const row = document.createElement('div'); row.className = 'bubble-row ' + m.from;
+ if (m.from === 'them') { const s = document.createElement('div'); s.className = 'bubble-sender'; s.textContent = c.name; row.appendChild(s); }
+ const b = document.createElement('div'); b.className = 'bubble-box';
+ if (m.text) b.appendChild(document.createTextNode(m.text));
+ if (m.attach) { const a = document.createElement('div'); a.className = 'chat-attachment'; a.dataset.attach = m.attach; if (m.attachImg) { a.dataset.attachImg = m.attachImg; a.style.padding = '4px'; const im = document.createElement('img'); im.src = m.attachImg; im.alt = m.attach; im.style.cssText = 'display:block;width:180px;max-width:100%;height:220px;object-fit:cover;border-radius:8px;'; a.appendChild(im); } else a.textContent = m.attach; b.appendChild(a); }
+ row.appendChild(b);
+ const t = document.createElement('div'); t.className = 'bubble-time'; t.textContent = m.time || ''; row.appendChild(t);
+ box.appendChild(row);
+ });
+ requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
+ }
+ function openChat(id) {
+ currentChat = id;
+ const c = CHATS[id];
+ c.unread = 0;
+ $('#chat-room-title').textContent = c.name;
+ $('#chat-input-field').value = '';
+ renderRoom();
+ open('screen-chat-room');
+ }
+ function send() {
+ const inp = $('#chat-input-field');
+ const text = inp.value.trim();
+ if (!text || !currentChat) return;
+ const c = CHATS[currentChat];
+ if (c.spam) { toast('스팸 보관함 대화에는 답장하지 않습니다'); return; }
+ c.messages.push({ from: 'me', text, time: nowStr() });
+ c.preview = text; c.date = nowStr();
+ inp.value = '';
+ renderRoom();
+ let r = null;
+ if (currentChat === 'torri') r = TORRI_REPLIES[Math.floor(Math.random() * TORRI_REPLIES.length)];
+ else if (currentChat === 'adrian') r = '…네가 문자를? 내일 해 서쪽에서 뜨겠네.';
+ else if (currentChat === 'felix') r = '…답장을 다 주시네요. 내일 10시, 토리 씨 줄자는 제가 직접 잡겠습니다. 빈터 씨는 옆에 앉아 계셔도 됩니다.';
+ if (r) {
+ const id = currentChat;
+ setTimeout(() => {
+ CHATS[id].messages.push({ from: 'them', text: r, time: nowStr() });
+ CHATS[id].preview = r;
+ if (currentChat === id && current === 'screen-chat-room') renderRoom(); else toast(CHATS[id].name + ': ' + r);
+ }, 1300);
+ }
+ }
+
+ /* ==================== GALLERY ==================== */
+ function renderGallery() {
+ document.querySelectorAll('[data-gal-tab]').forEach(b => b.classList.toggle('active', b.dataset.galTab === galTab));
+ const tones = ['#2d2926', '#26302b', '#2c2523', '#232a32'];
+ $('#gallery-grid-container').innerHTML = GALLERY[galTab].map((p, i) =>
+ `<div class="photo-thumb" data-photo="${i}">${p.img ? `<div class="thumb-art has-img" style="background-image:url('${p.img}')">` : `<div class="thumb-art" style="background:radial-gradient(circle at 50% 45%, ${tones[i % 4]}, #111317 85%);">${p.emo}`}<span class="thumb-badge">${p.badge}</span></div><div class="thumb-caption">${p.cap}</div></div>`).join('');
+ }
+ renderGallery();
+ function updateCount() {
+ document.querySelector('#screen-gallery .app-title').textContent = `사진첩 (${photoCount}장 · 영상 6)`;
+ }
+
+ /* ==================== BROWSER ==================== */
+ function renderBrowser() {
+ document.querySelectorAll('[data-brw-tab]').forEach(b => b.classList.toggle('active', b.dataset.brwTab === brwTab));
+ const box = $('#browser-content-container');
+ if (brwTab === 'search') {
+ box.innerHTML = '<div class="info-banner">시크릿 모드가 있는 줄 모릅니다. 검색어가 전부 남아 있습니다.</div>' +
+ SEARCHES.map((s, i) => `<div class="list-card" data-search="${i}"><div class="item-main"><div class="item-name" style="font-weight:500;">🔍 ${s.q}</div></div><div class="item-meta">${s.t}</div></div>`).join('');
+ } else {
+ box.innerHTML = '<div class="info-banner">탭 닫는 법을 몰라서 17개가 쌓여 있습니다. 대부분 토리가 보던 페이지.</div>' +
+ TABS.map(t => `<div class="list-card" data-toast="탭을 닫지 않고 그대로 둡니다"><div class="item-main"><div class="item-name">${t.t}</div><div class="item-preview">${t.d}</div></div><div class="item-meta">›</div></div>`).join('') +
+ '<div style="text-align:center;font-size:11.5px;color:var(--text-muted);padding:8px;">외 13개의 탭</div>';
+ }
+ }
+ renderBrowser();
+
+ /* ==================== NOTES ==================== */
+ $('#notes-list-container').innerHTML = NOTES.map(n =>
+ `<div class="list-card" data-note="${n.id}"><div class="item-main"><div class="item-name">📝 ${n.title}</div><div class="item-preview">${n.body.split('\n')[0]}</div></div><div class="item-meta">${n.date}</div></div>`).join('');
+ function openNote(id) {
+ const n = NOTES.find(x => x.id === id);
+ $('#note-detail-title').textContent = n.title;
+ $('#note-detail-body').textContent = n.body;
+ open('screen-note-detail');
+ }
+
+ /* ==================== TIMER ==================== */
+ let tSel = TIMERS[0], tLeft = TIMERS[0].sec, tRun = null;
+ const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+ function renderTimer() { $('#timer-readout').textContent = fmt(tLeft); }
+ $('#timer-presets-container').innerHTML = TIMERS.map((t, i) =>
+ `<div class="list-card" data-timer="${i}"><div class="item-main"><div class="item-name">${t.label}</div><div class="item-preview">무음 진동 · 화면 표시만</div></div><div class="item-meta" style="font-size:14px;color:var(--accent-cream);">${fmt(t.sec)}</div></div>`).join('');
+ function stopTimer() { clearInterval(tRun); tRun = null; }
+ function toggleTimer() {
+ if (tRun) { stopTimer(); $('#timer-active-label').textContent = tSel.label + ' · 일시정지'; return; }
+ if (tLeft <= 0) tLeft = tSel.sec;
+ $('#timer-active-label').textContent = tSel.label + ' · 진행 중';
+ tRun = setInterval(() => {
+ tLeft--; renderTimer();
+ if (tLeft <= 0) { stopTimer(); $('#timer-active-label').textContent = tSel.label + ' · 완료'; toast('⏱️ ' + tSel.label + ' 완료 (소리 없이 진동만)'); }
+ }, 1000);
+ }
+ renderTimer();
+
+ /* ==================== CART / SHOPS ==================== */
+ $('#cart-items-container').innerHTML = CART.map(c =>
+ `<div class="list-card" data-toast="${c.note}"><div class="avatar-circle">${c.emo}</div><div class="item-main"><div class="item-name">${c.name}</div><div class="item-preview">${c.note}</div></div><div class="item-meta" style="color:var(--accent-cream);">${c.price}</div></div>`).join('');
+ $('#patisserie-container').innerHTML = '<div class="info-banner">즐겨찾기 3곳 · 리뷰를 쓴 적은 없고 별점만 매김 (기준: 토리가 하나 더 달라고 했는가)</div>' + PATIS.map(p =>
+ `<div class="list-card" data-modal-title="${p.emo} ${p.name}" data-modal-body="${p.stars}\n\n${p.note}"><div class="avatar-circle">${p.emo}</div><div class="item-main"><div class="item-name">${p.name}</div><div class="item-preview" style="color:var(--accent-amber);">${p.stars}</div></div><div class="item-meta">›</div></div>`).join('');
+ $('#grocery-list-container').innerHTML = GROCERY.map(g =>
+ `<div class="list-card" data-toast="${g.name} · 다음 새벽 배송에 추가"><div class="avatar-circle">${g.emo}</div><div class="item-main"><div class="item-name">${g.name}</div><div class="item-preview">정기 배송 · ${g.freq}</div></div><div class="item-meta">+ 담기</div></div>`).join('');
+
+ /* ==================== BLUEPASS ==================== */
+ $('#gate-list-container').innerHTML = GATES.map((g, i) => {
+ const v = g.temp < 15 ? ['거절', 'var(--accent-red)'] : (g.temp <= 23 ? ['보류', 'var(--accent-amber)'] : ['거절', 'var(--accent-red)']);
+ return `<div class="list-card" data-gate="${i}"><div class="item-main"><div class="item-name">${g.name}</div><div class="item-preview">${g.grade} · 내부 ${g.temp}°C · 습도 ${g.hum}%</div></div><div class="item-meta" style="color:${v[1]};font-weight:700;">${v[0]}</div></div>`;
+ }).join('');
+
+ /* ==================== BANK ==================== */
+ let balShown = false;
+
+ /* ==================== JAZZ ==================== */
+ let jazz = false;
+
+ /* ==================== EVENTS ==================== */
+ document.addEventListener('click', e => {
+ const t = e.target; let n;
+ if ((n = t.closest('[data-open-app]'))) { open(n.dataset.openApp); return; }
+ if ((n = t.closest('[data-nav="back"]'))) { back(); return; }
+ if ((n = t.closest('[data-chat]'))) { openChat(n.dataset.chat); return; }
+ if ((n = t.closest('[data-msg-tab]'))) { msgTab = n.dataset.msgTab; renderChats(); return; }
+ if ((n = t.closest('[data-gal-tab]'))) { galTab = n.dataset.galTab; renderGallery(); return; }
+ if ((n = t.closest('[data-brw-tab]'))) { brwTab = n.dataset.brwTab; renderBrowser(); return; }
+ if ((n = t.closest('[data-insert-emoji]'))) { const i = $('#chat-input-field'); i.value += n.dataset.insertEmoji; i.focus(); return; }
+ if ((n = t.closest('[data-attach]'))) { (n.dataset.attachImg ? modal('토리가 보낸 사진', n.dataset.attach.replace('📷 [사진] ', ''), n.dataset.attachImg) : modal('첨부', n.dataset.attach)); return; }
+ if ((n = t.closest('[data-call]'))) { const c = CALL_LOGS[+n.dataset.call]; modal(c.name + ' · ' + c.time, c.meta + '\n\n' + c.detail); return; }
+ if ((n = t.closest('[data-photo]'))) { const p = GALLERY[galTab][+n.dataset.photo]; modal(p.emo + ' ' + p.cap, p.detail, p.img); return; }
+ if ((n = t.closest('[data-search]'))) { const s = SEARCHES[+n.dataset.search]; toast('🔍 ' + s.q); return; }
+ if ((n = t.closest('[data-note]'))) { openNote(n.dataset.note); return; }
+ if ((n = t.closest('[data-timer]'))) { stopTimer(); tSel = TIMERS[+n.dataset.timer]; tLeft = tSel.sec; renderTimer(); $('#timer-active-label').textContent = tSel.label; return; }
+ if ((n = t.closest('[data-gate]'))) {
+ const g = GATES[+n.dataset.gate];
+ modal(g.name, `${g.grade} · 내부 평균 기온 ${g.temp}°C · 습도 ${g.hum}%\n\n엘리아스의 판단: ${g.temp < 15 ? '추움. 거절.' : '20도 안팎. 보류. 토리가 가자고 하면 간다.'}\n\n(나머지 공략 정보는 열어 보지 않음)`); return;
+ }
+ if ((n = t.closest('[data-modal-title]'))) { modal(n.dataset.modalTitle, (n.dataset.modalBody || '').replace(/\\n/g, '\n')); return; }
+ if ((n = t.closest('[data-toast]'))) { toast(n.dataset.toast); return; }
+ });
+
+ $('#btn-unlock').addEventListener('click', unlock);
+ $('#lock-torri-shortcut').addEventListener('click', () => { unlock(); openChat('torri'); });
+ $('#btn-page-1').addEventListener('click', () => setPage(1));
+ $('#btn-page-2').addEventListener('click', () => setPage(2));
+ function setPage(p) {
+ $('#home-page-1').classList.toggle('active-page', p === 1);
+ $('#home-page-2').classList.toggle('active-page', p === 2);
+ $('#btn-page-1').classList.toggle('current', p === 1);
+ $('#btn-page-2').classList.toggle('current', p === 2);
+ }
+ $('#widget-weather').addEventListener('click', () => modal('📍 메이든헤드 · 2°C', '서리 · 한파주의 · 체감 -1°C\n강수확률 10%\n\n오늘의 판단: 외출 금지. 딸기 타르트는 배달.\n토리가 데크에 나가고 싶다고 하면 머플러, 장갑, 이불 순서로 두르고 3분.'));
+ $('#status-bar-trigger').addEventListener('click', () => modal('기기 상태', '배터리 34% (충전기 꽂는 걸 자주 잊음)\n밝기 20% 고정 · 방해금지 상시 ON\n무음 차단된 알림 171개\n\n알림 예외: 토리 🐾 단 1명'));
+ $('#btn-my-profile').addEventListener('click', () => modal('내 프로필', '이름: Elias\n상태메시지: (없음)\n프로필 사진: 토리가 찍은 엘리아스 뒷모습 — 토리가 설정함'));
+ $('#btn-send-chat').addEventListener('click', send);
+ $('#chat-input-field').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); send(); } });
+ $('#btn-shutter-single').addEventListener('click', () => { photoCount += 1; updateCount(); toast('📸 무음 촬영 · 토리'); });
+ $('#btn-shutter-burst').addEventListener('click', () => { photoCount += 8; updateCount(); toast('📸 …8장 찍힘. 또 연사였다. 지우지는 않음'); });
+ $('#btn-timer-toggle').addEventListener('click', toggleTimer);
+ $('#btn-timer-reset').addEventListener('click', () => { stopTimer(); tLeft = tSel.sec; renderTimer(); $('#timer-active-label').textContent = tSel.label; });
+ $('#btn-checkout-cart').addEventListener('click', () => toast('💳 결제 요청 완료 · 한도 알림 OFF라 아무 일도 일어나지 않음'));
+ $('#btn-reveal-balance').addEventListener('click', () => {
+ balShown = !balShown;
+ $('#bank-balance-text').textContent = balShown ? '£ 18,402,316.70' : '£ ••,•••,•••.•• (스크롤 조회 안 함)';
+ if (balShown) toast('…관심 없음');
+ });
+ $('#btn-toggle-jazz').addEventListener('click', () => {
+ jazz = !jazz;
+ $('#jazz-eq').classList.toggle('playing', jazz);
+ $('#jazz-status-text').textContent = jazz ? '재생 중 · 볼륨 12%' : '정지됨';
+ $('#btn-toggle-jazz').textContent = jazz ? '⏸ 끄기 (토리 숨소리가 안 들림)' : '▶ 거실 스피커로 아주 작게 틀기';
+ });
+ $('#btn-modal-close').addEventListener('click', closeModal);
+ $('#modal-backdrop').addEventListener('click', e => { if (e.target.id === 'modal-backdrop') closeModal(); });
+ $('#sys-back').addEventListener('click', back);
+ $('#sys-home').addEventListener('click', home);
+ $('#sys-recent').addEventListener('click', () => toast(current === 'screen-lock' ? '잠금 상태' : '최근 앱 정리 안 함 (방법 모름)'));
+
+ $('#btn-flip-device').addEventListener('click', () => {
+ const f = $('#phone-flipper'); f.classList.toggle('flipped');
+ $('#btn-flip-device').textContent = f.classList.contains('flipped') ? '🔄 화면 앞면 보기' : '🔄 기기 뒷면 보기 (고양이 스티커)';
+ });
+ $('#btn-toggle-dim').addEventListener('click', () => {
+ const d = $('#dimmer-overlay'); d.classList.toggle('bright');
+ toast(d.classList.contains('bright') ? '밝기 해제 — 토리 사진 볼 때만' : '밝기 20%로 복귀');
+ });
+ $('#btn-lock-toggle').addEventListener('click', () => { if (current === 'screen-lock') unlock(); else lock(); });
+ $('#cat-sticker').addEventListener('click', () => modal('반쯤 닳은 야광 삼색 고양이 스티커', '토리가 "엘리아스 폰은 너무 까매"라며 붙인 스티커. 토리 머리 색이랑 같은 삼색.\n\n밤에 불 끄면 은은하게 빛난다. 반쯤 닳았지만 떼지 않는다. 리필 50매를 장바구니에 담아 두기만 하고 아직 바꾸지 않았다.'));
+});
+</script>
+</body>
+</html>

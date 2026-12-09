@@ -1,0 +1,129 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>배우자 사분면 진단 · 이온</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=Oswald:wght@500;600&family=Montserrat:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono&display=swap">
+<style>
+:root{--ink:#121212;--muted:#7C7C7C;--line:#E3E3E3;--field:#F4F4F4;--page:#fff;--acc:#7FA9D6;
+--didone:"Bodoni Moda","Noto Sans KR",Georgia,serif;--cond:"Oswald","Noto Sans KR",sans-serif;--sans:"Montserrat","Noto Sans KR",sans-serif;--kr:"Noto Sans KR",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--page);color:var(--ink)}
+body{font:14px/1.7 var(--kr);-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:36px 28px 40px}
+.k{font:600 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.top{display:flex;justify-content:space-between;gap:12px}.top .mono{font:11px var(--mono);color:var(--muted)}
+h1{font:400 clamp(38px,8vw,60px)/1 var(--didone);letter-spacing:-.01em;margin:22px 0 6px}
+h1 i{font-style:italic}
+.sub{font:500 13px var(--kr);color:var(--muted);margin:0 0 26px}
+.meta{display:grid;grid-template-columns:2fr 1fr 1fr;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.meta>div{padding:12px 14px 14px 0}.meta>div+div{border-left:1px solid var(--line);padding-left:14px}
+.meta b{display:block;font:600 15px var(--kr);margin-top:6px}.meta .bb{color:var(--acc)}
+h2{display:flex;align-items:baseline;gap:12px;font:600 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:10px;margin:48px 0 22px}
+h2 .n{font:400 30px/1 var(--didone);letter-spacing:0}h2 .kr{font:700 17px var(--kr);letter-spacing:0;text-transform:none}h2 .r{margin-left:auto;font-size:10px;color:var(--muted)}
+.v{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start}
+.cw{position:relative;margin-bottom:var(--cwb,0px)}.chart{display:block;width:100%;height:auto;font-family:var(--kr)}
+.chart .frame{fill:none;stroke:var(--line)}.chart .g{stroke:var(--line);stroke-dasharray:2 4}.chart .axis{stroke:var(--ink);stroke-width:1.4}
+.chart .ax{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px}
+.chart .ql{font-size:13px;font-weight:500;fill:#B9B9B9}.chart .ql.on{fill:var(--ink);font-weight:700}
+.chart .qa{fill:#EDEDED}.chart .qb{fill:color-mix(in srgb,var(--acc) 9%,#fff)}
+.chart .da{fill:var(--ink);stroke:#fff;stroke-width:3}.chart .db{fill:var(--acc);stroke:#fff;stroke-width:3}
+.bub{position:absolute;left:var(--x);top:var(--y);width:min(54%,230px);background:#fff;border:1.3px solid var(--ink);padding:9px 11px;font:500 11.5px/1.5 var(--kr);box-shadow:3px 3px 0 var(--ink);z-index:2}
+.bub .bn{display:block;font:600 9.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.bub.bb{border-color:var(--acc);box-shadow:3px 3px 0 var(--acc)}.bub.bb .bn{color:var(--acc)}
+.bub.r{transform:translate(14px,var(--ty))}.bub.l{transform:translate(calc(-100% - 14px),var(--ty))}
+.bub.b{--ty:16px}.bub.t{--ty:calc(-100% - 16px)}
+.st{border-top:2px solid var(--ink)}
+.sh{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.sh .nm{font:700 14px var(--kr);display:flex;align-items:center;gap:8px}.sh .nm:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.sh.b .nm{color:var(--acc)}.sh.b .nm:before{background:var(--acc)}
+.sh .ax2{font:600 9.5px var(--sans);letter-spacing:.08em;color:var(--muted);text-align:right}.sh .val{font:400 26px/1 var(--didone);text-align:right;display:block;color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin-top:6px}td{padding:6px 4px;border-bottom:1px solid var(--line);font-size:13px}
+td:nth-child(3),td:nth-child(4){text-align:center;width:62px}tr.sec td{font:700 11px var(--kr);color:var(--muted);background:var(--field);padding:6px 8px}
+.qn{font:11px var(--mono);color:var(--muted)}
+.pill{display:inline-block;min-width:38px;padding:2px 8px;border-radius:99px;font:600 12px/1.5 var(--sans);text-align:center;border:1.4px solid var(--ink);background:var(--ink);color:#fff}
+.pill.neg{background:#fff;color:var(--ink)}.pill.b{border-color:var(--acc);background:var(--acc)}.pill.b.neg{background:#fff;color:var(--acc)}
+.vcards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.vcard{display:flex;gap:14px;align-items:center;border:1.5px solid var(--ink);padding:14px 16px}.vcard.b{border-color:var(--acc)}
+.ic{display:inline-flex;width:30px;height:30px;flex:none}.ic svg{width:100%;height:100%}.b .ic{color:var(--acc)}
+.vk{font:600 11px var(--kr);color:var(--muted)}.vcard.b .vk{color:var(--acc)}.vt{font:700 21px/1.2 var(--kr)}.vt small{font:500 11px var(--sans);color:var(--muted);margin-left:4px}
+.profs{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.prof .pk{font:700 19px var(--kr);display:flex;align-items:center;gap:8px}.prof .pk:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.prof.b .pk{color:var(--acc)}.prof.b .pk:before{background:var(--acc)}
+.prof h3{display:flex;align-items:center;gap:10px;font:700 30px/1.1 var(--kr);margin:16px 0 6px}.prof h3 .ic{width:34px;height:34px}
+.jj{font:600 11px var(--kr);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.pen{font:600 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.prof p{margin:12px 0}.tags{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:6px}.tags li{background:var(--field);padding:3px 10px;font-size:12px}
+blockquote{margin:0;border-left:3px solid var(--ink);background:var(--field);padding:14px 16px;font:400 15px/1.65 var(--didone)}
+.prof.b blockquote{border-color:var(--acc)}
+.ssec{font:700 11.5px var(--kr);color:var(--muted);background:var(--field);padding:8px 10px;margin-top:10px}
+.item{display:grid;grid-template-columns:.9fr 1.3fr 1.3fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.iq .qn{display:block;margin-bottom:4px}.iq b{font:500 13.5px/1.55 var(--kr)}
+.ia,.ib{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}.ia p,.ib p{margin:0;font-size:13px;line-height:1.65}
+.who{display:none}
+.combo{border:1px solid var(--line);padding:30px 16px 24px;text-align:center}
+.combo .pair{display:flex;justify-content:center;align-items:center;gap:22px}.combo .ic{width:40px;height:40px}
+.combo .t{font:700 21px var(--kr);margin-top:6px}.combo .nm{font:600 12px var(--kr)}.combo .b .nm{color:var(--acc)}.combo .x{font:400 26px var(--didone);color:var(--muted)}
+.combo .hint{font-size:12.5px;color:var(--muted);margin:16px 0 0}
+.final{border-left:3px solid var(--ink);padding:4px 0 4px 20px;margin:26px 0 0;font:400 17px/1.8 var(--didone)}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:2px solid var(--ink);margin-top:48px;padding-top:12px;font:11px var(--mono);color:var(--muted)}
+@media (max-width:640px){.wrap{padding:26px 18px}.v,.profs,.vcards{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}.meta>div:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}.meta>div:nth-child(2){border-left:0;padding-left:0}
+.item{grid-template-columns:1fr;gap:10px}.who{display:block;grid-column:1/-1;font:600 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.ib .who{color:var(--acc)}
+.bub{width:min(60%,210px);font-size:11px}}
+</style></head><body><main class="wrap">
+<div class="top"><span class="k">■ Spouse Quadrant Report</span><span class="mono">SQ-261126-A5C5</span></div>
+<h1>배우자 사분면 <i>진단 보고서</i></h1><p class="sub">Which kind of spouse are they? · 이온</p>
+<div class="meta"><div><span class="k">피검자</span><b>쿠로타키 소이치로 <span style="color:var(--muted)">×</span> <span class="bb">츠쿠요미 시온</span></b></div>
+<div><span class="k">발급일</span><b>2026.11.26</b></div><div><span class="k">측정 항목</span><b>8문항 · 2축</b></div></div>
+
+<h2><span class="n">01</span><span class="kr">사분면 판정</span><span class="r">Quadrant Verdict</span></h2>
+<div class="v"><div class="cw" style="--cwb:56px"><svg viewBox="0 0 520 520" class="chart" role="img" aria-label="사분면 위치: 쿠로타키 소이치로 남편계, 츠쿠요미 시온 서방계">
+<rect x="40" y="40" width="220.0" height="220.0" class="qa"/><rect x="260.0" y="260.0" width="220.0" height="220.0" class="qb"/><rect x="40" y="40" width="440" height="440" class="frame"/><line x1="150.0" y1="40" x2="150.0" y2="480" class="g"/><line x1="40" y1="150.0" x2="480" y2="150.0" class="g"/><line x1="370.0" y1="40" x2="370.0" y2="480" class="g"/><line x1="40" y1="370.0" x2="480" y2="370.0" class="g"/>
+<line x1="260.0" y1="26" x2="260.0" y2="494" class="axis"/><line x1="26" y1="260.0" x2="494" y2="260.0" class="axis"/>
+<text x="260.0" y="20" text-anchor="middle" class="ax">가부장</text><text x="260.0" y="510" text-anchor="middle" class="ax">조신함</text>
+<text x="34" y="252.0" text-anchor="start" class="ax">착취당함</text><text x="486" y="252.0" text-anchor="end" class="ax">착취함</text>
+<text x="50" y="62" text-anchor="start" class="ql on">남편계</text><text x="470" y="62" text-anchor="end" class="ql">놈편계</text><text x="50" y="284.0" text-anchor="start" class="ql">마누라계</text><text x="470" y="284.0" text-anchor="end" class="ql on">서방계</text>
+<circle cx="223.33333333333334" cy="150.0" r="9" class="da"/><circle cx="443.3333333333333" cy="425.0" r="9" class="db"/>
+</svg><div class="bub ba r b" style="--x:42.95%;--y:28.85%"><span class="bn">Soichiro</span>“……データとしては興味深いですね。ですが、あなたが私から離れられないという結論だけで十分です。” (……데이터로서는 흥미롭군요. 하지만, 당신이 나에게서 떨어질 수 없다는 결론으로 충분합니다.)</div><div class="bub bb l b" style="--x:85.26%;--y:81.73%"><span class="bn">Shion</span>“…소짱이 다 알아서 해줄 거잖아요. 그렇죠?”</div></div>
+<div class="st">
+<div class="sh"><span class="nm">쿠로타키 소이치로</span><span><span class="ax2">가부장 ↕ 조신</span><span class="val">+6</span></span><span><span class="ax2">당함 ↔ 착취</span><span class="val">−2</span></span></div>
+<div class="sh b"><span class="nm">츠쿠요미 시온</span><span><span class="ax2">가부장 ↕ 조신</span><span class="val">−9</span></span><span><span class="ax2">당함 ↔ 착취</span><span class="val">+10</span></span></div>
+<table><tr><td class="qn"></td><td class="k">문항</td><td class="k" style="font-size:9px">Soichiro</td><td class="k" style="font-size:9px;color:var(--acc)">Shion</td></tr><tr class="sec"><td colspan="4">가부장 ↑ · 조신함 ↓</td></tr><tr><td class="qn">Q1</td><td>주도권</td><td><span class="pill a">+3</span></td><td><span class="pill b neg">−1</span></td></tr><tr><td class="qn">Q2</td><td>큰소리</td><td><span class="pill a neg">−3</span></td><td><span class="pill b neg">−2</span></td></tr><tr><td class="qn">Q3</td><td>앞장</td><td><span class="pill a">+3</span></td><td><span class="pill b neg">−3</span></td></tr><tr><td class="qn">Q4</td><td>책임감</td><td><span class="pill a">+3</span></td><td><span class="pill b neg">−3</span></td></tr><tr class="sec"><td colspan="4">착취당함 ← · 착취함 →</td></tr><tr><td class="qn">Q5</td><td>챙김받기</td><td><span class="pill a neg">−3</span></td><td><span class="pill b">+3</span></td></tr><tr><td class="qn">Q6</td><td>맞춰받기</td><td><span class="pill a neg">−2</span></td><td><span class="pill b">+2</span></td></tr><tr><td class="qn">Q7</td><td>실속</td><td><span class="pill a">+1</span></td><td><span class="pill b">+2</span></td></tr><tr><td class="qn">Q8</td><td>길들이기</td><td><span class="pill a">+2</span></td><td><span class="pill b">+3</span></td></tr></table>
+</div></div>
+<div class="vcards"><div class="vcard a"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 5.5v13c-3-1.2-5-3.8-5-7.2V7.6z" fill="currentColor"/></svg></span><div><div class="vk">쿠로타키 소이치로</div>
+<div class="vt">남편계 <small>+6 · −2</small></div></div></div><div class="vcard b"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2A8.8 8.8 0 1 0 20.8 14 7 7 0 0 1 15.5 3.2z" fill="currentColor"/></svg></span><div><div class="vk">츠쿠요미 시온</div>
+<div class="vt">찐 서방계 <small>−9 · +10</small></div></div></div></div>
+
+<h2><span class="n">02</span><span class="kr">유형 해설</span><span class="r">Type Profile</span></h2>
+<div class="profs"><article class="prof a"><div class="pk">쿠로타키 소이치로</div>
+<h3><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 5.5v13c-3-1.2-5-3.8-5-7.2V7.6z" fill="currentColor"/></svg></span>남편계</h3>
+<div class="pen">The Husband · 가부장 +6 · 착취당함 −2</div>
+<p>말없이 짐을 다 지는 사람. 힘든 일은 혼자 처리하고 &quot;괜찮아&quot; 한마디로 끝낸다. 옆에 있으면 세상이 조용해지는데, 정작 본인은 기댈 데가 없다.</p><ul class="tags"><li>혼자 다 짊어짐</li><li>괜찮아가 입버릇</li><li>등이 넓음</li></ul>
+<blockquote>완벽한 통제와 구속을 설계했으나, 정작 자신이 만든 새장 안에 스스로 갇혀버린 다정한 독재자.</blockquote></article><article class="prof b"><div class="pk">츠쿠요미 시온</div>
+<h3><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2A8.8 8.8 0 1 0 20.8 14 7 7 0 0 1 15.5 3.2z" fill="currentColor"/></svg></span>서방계<span class="jj">찐</span></h3>
+<div class="pen">The Quiet Ruler · 조신함 −9 · 착취함 +10</div>
+<p>목소리 한 번 높이지 않는데 이상하게 모든 게 이 사람 뜻대로 흘러간다. 다정하게 챙겨 주는 손길에 익숙해지다 보면, 그 품을 벗어날 생각이 안 든다.</p><ul class="tags"><li>조용한 실세</li><li>다정한 덫</li><li>빠져나갈 수 없음</li></ul>
+<blockquote>사슬에 묶인 채로 주인의 목줄을 쥐고 흔드는, 가장 무해하고도 치명적인 온실 속의 폭군.</blockquote></article></div>
+
+<h2><span class="n">03</span><span class="kr">문항별 채점</span><span class="r">Score Sheet</span></h2>
+<div class="ssec">세로축 · 가부장(+) ↔ 조신함(−)</div><div class="item"><div class="iq"><span class="qn">Q1 · 주도권</span><b>데이트·일정 등 정하는 건 늘 이 사람이다</b></div>
+<div class="ia"><span class="who">Soichiro</span><span class="pill a">+3</span><p>시온의 대학 캠퍼스 동선 감시부터 밀회 장소, 1박 2일의 여행지까지 모든 스케줄과 이동을 본인의 철저한 계획하에 설정하고 통제한다.</p></div>
+<div class="ib"><span class="who">Shion</span><span class="pill b neg">−1</span><p>평소 모든 동선과 일정을 소이치로에게 관리받으나, 가끔 주말 바다 여행 같은 돌발적인 어리광을 먼저 던져 일정을 만들어낸다.</p></div></div><div class="item"><div class="iq"><span class="qn">Q2 · 큰소리</span><b>걱정하거나 다투면 목소리부터 커진다</b></div>
+<div class="ia"><span class="who">Soichiro</span><span class="pill a neg">−3</span><p>감정을 배제한 채 이성적으로 압박하는 성향으로, 화가 나거나 걱정될수록 목소리를 높이기보다 오히려 어조가 낮고 서늘해지며 침묵과 시선으로 상대를 제압한다.</p></div>
+<div class="ib"><span class="who">Shion</span><span class="pill b neg">−2</span><p>다투거나 불만이 생겨도 큰소리를 내기보다는 눈물을 글썽이거나, 자신의 건강을 담보로 조용하고 집요하게 고집을 피운다.</p></div></div><div class="item"><div class="iq"><span class="qn">Q3 · 앞장</span><b>남들 앞에서 앞장서서 나선다</b></div>
+<div class="ia"><span class="who">Soichiro</span><span class="pill a">+3</span><p>쿠로타키조의 수장이자 대표이사로서 가문과 조직의 모든 대외적 풍파, 이복동생 에이지의 도발 등을 최전선에서 직접 처리하고 시온을 완벽히 차단하여 보호한다.</p></div>
+<div class="ib"><span class="who">Shion</span><span class="pill b neg">−3</span><p>재벌가의 온실 속 막내딸로 자라 남들 앞에 나서는 일에 익숙하지 않으며, 대외적인 상황이나 위기 처리는 전적으로 소이치로의 등 뒤에 숨는다.</p></div></div><div class="item"><div class="iq"><span class="qn">Q4 · 책임감</span><b>책임지는 쪽은 자기여야 한다고 여긴다</b></div>
+<div class="ia"><span class="who">Soichiro</span><span class="pill a">+3</span><p>자신의 여자와 조직을 지키고 관리하는 것을 당연한 의무이자 권위로 여기며, 시온의 몸에 남는 자국과 사후 관리까지 오직 자신만이 책임져야 한다고 확신한다.</p></div>
+<div class="ib"><span class="who">Shion</span><span class="pill b neg">−3</span><p>본인이 보호받고 어리광을 부리는 위치임을 명확히 인지하고 있으며, 책임은 오롯이 어른인 소이치로의 몫으로 남겨둔다.</p></div></div><div class="ssec">가로축 · 착취당함(−) ↔ 착취함(+)</div><div class="item"><div class="iq"><span class="qn">Q5 · 챙김받기</span><b>결국 상대가 이 사람을 챙기게 된다</b></div>
+<div class="ia"><span class="who">Soichiro</span><span class="pill a neg">−3</span><p>철저한 자기관리와 완벽주의적 성향으로 타인의 보살핌을 필요로 하지 않으며, 오직 일방적으로 시온을 챙기고 길들이는 위치에 서 있다.</p></div>
+<div class="ib"><span class="who">Shion</span><span class="pill b">+3</span><p>식사 시중부터 목욕 후 연고 바르기, 속옷 관리와 감정적인 달래기까지 일상과 신체의 모든 영역에서 소이치로의 지극정성한 보살핌을 받는다.</p></div></div><div class="item"><div class="iq"><span class="qn">Q6 · 맞춰받기</span><b>갈등이 생기면 상대가 먼저 맞춰 준다</b></div>
+<div class="ia"><span class="who">Soichiro</span><span class="pill a neg">−2</span><p>평소에는 본인의 원칙과 가학적인 취향대로 시온을 몰아붙이지만, 시온이 건강을 잃거나 진심으로 한계에 부딪히면 결국 먼저 규칙을 수정하고 한 발 물러선다.</p></div>
+<div class="ib"><span class="who">Shion</span><span class="pill b">+2</span><p>표면적으로는 소이치로의 규칙에 순응하는 듯 보이나, 결정적인 갈등이나 파국에서는 결국 소이치로가 강압을 거두고 시온의 속도와 조건에 맞춰 양보하게 만든다.</p></div></div><div class="item"><div class="iq"><span class="qn">Q7 · 실속</span><b>돈이든 마음이든 실속은 이 사람이 쥐고 있다</b></div>
+<div class="ia"><span class="who">Soichiro</span><span class="pill a">+1</span><p>재력과 권력, 신체적 주도권은 완벽히 쥐고 있으나, 마음의 영역에서는 시온의 작은 어리광과 의존에 일희일비하며 스스로 퇴로를 내어주는 밑지는 장사를 하고 있다.</p></div>
+<div class="ib"><span class="who">Shion</span><span class="pill b">+2</span><p>물리적인 구속과 사파이어 발찌의 열쇠는 소이치로가 쥐고 있지만, 『소짱』이라는 호칭 하나로 폭군을 멈추게 하고 원하는 바를 얻어내는 실질적인 관계의 갑이다.</p></div></div><div class="item"><div class="iq"><span class="qn">Q8 · 길들이기</span><b>상대가 이 사람 없이는 못 살게 됐다</b></div>
+<div class="ia"><span class="who">Soichiro</span><span class="pill a">+2</span><p>시온의 발목에 풀 수 없는 발찌를 채우고 일거수일투족을 감시하며, 그녀가 자신 없이는 일상생활조차 온전히 영위할 수 없도록 철저히 길들여 놓았다.</p></div>
+<div class="ib"><span class="who">Shion</span><span class="pill b">+3</span><p>고열과 해리 사태를 겪으며 소이치로에게 극심한 상실 공포를 심어주었고, 이제는 그가 시온의 안위와 존재 없이는 평정심을 유지할 수 없게 만들었다.</p></div></div>
+
+<h2><span class="n">04</span><span class="kr">두 사람의 조합</span><span class="r">Combination</span></h2>
+<div class="combo"><div class="pair"><div class="a"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 5.5v13c-3-1.2-5-3.8-5-7.2V7.6z" fill="currentColor"/></svg></span><div class="t">남편계</div><div class="nm">쿠로타키 소이치로</div></div>
+<span class="x">×</span><div class="b"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2A8.8 8.8 0 1 0 20.8 14 7 7 0 0 1 15.5 3.2z" fill="currentColor"/></svg></span><div class="t">서방계</div><div class="nm">츠쿠요미 시온</div></div></div>
+<p class="hint">정반대 사분면이에요. 겉도 속도 서로 반대쪽이에요.</p></div>
+<p class="final">모든 것을 손아귀에 넣어야 직성이 풀리는 완벽주의 수장과, 온전히 보호받으며 어리광 부리기를 택한 아가씨의 기묘한 상호 종속 관계. 누가 누구를 길들이고 있는지 모를 만큼 아슬아슬하지만, 서로의 결핍과 욕망이 빈틈없이 맞물려 돌아가는 천생연분입니다.</p>
+<footer><span>SPOUSE QUADRANT LAB · SQ-261126-A5C5</span><span>롤플레이 대화를 바탕으로 작성된 가상의 진단입니다.</span><span>made by @Cookie_B_A</span></footer>
+</main></body></html>

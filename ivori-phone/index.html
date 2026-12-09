@@ -1,0 +1,2553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>YVAN STADEL — iPhone 17 Pro (1TB)</title>
+<style>
+ :root {
+ --bg-body: #0a0c0e;
+ --case-carbon: #141619;
+ --screen-bg: #111315;
+ --surface-1: #1a1d21;
+ --surface-2: #23282e;
+ --surface-3: #2d333b;
+ --atlas-green: #2c4a43;
+ --atlas-accent: #46786c;
+ --silver: #d4dce2;
+ --text-main: #f0f3f6;
+ --text-sub: #8b949e;
+ --text-muted: #586069;
+ --pink-auri: #f3c1cc;
+ --danger: #e5534b;
+ --success: #3fb950;
+ --warning: #d29922;
+ --glass: rgba(24, 27, 32, 0.76);
+ --border: rgba(255, 255, 255, 0.08);
+ }
+ * {
+ box-sizing: border-box;
+ margin: 0;
+ padding: 0;
+ -webkit-tap-highlight-color: transparent;
+ user-select: none;
+ }
+ html, body {
+ width: 100%;
+ height: 100%;
+ background: radial-gradient(circle at 50% 20%, #1c2426 0%, #070809 75%);
+ font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+ color: var(--text-main);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ overflow: hidden;
+ }
+ /* Aramid Carbon Fiber Case Frame */
+ .device-wrapper {
+ position: relative;
+ width: 392px;
+ height: 836px;
+ max-width: 100vw;
+ max-height: 100dvh;
+ border-radius: 52px;
+ padding: 11px;
+ background:
+ repeating-linear-gradient(45deg, #15171a 0px, #15171a 3px, #1b1e22 3px, #1b1e22 6px);
+ box-shadow:
+ 0 28px 70px rgba(0, 0, 0, 0.85),
+ inset 0 0 0 2px rgba(255, 255, 255, 0.09),
+ inset 0 0 12px rgba(0, 0, 0, 0.9);
+ display: flex;
+ flex-direction: column;
+ }
+ @media (max-width: 430px) {
+ .device-wrapper {
+ width: 100vw;
+ height: 100dvh;
+ border-radius: 0;
+ padding: 0;
+ box-shadow: none;
+ }
+ .viewport {
+ border-radius: 0 !important;
+ }
+ }
+ /* Privacy Glass Screen */
+ .viewport {
+ position: relative;
+ flex: 1;
+ width: 100%;
+ height: 100%;
+ border-radius: 42px;
+ background: var(--screen-bg);
+ overflow: hidden;
+ display: flex;
+ flex-direction: column;
+ }
+ .privacy-sheen {
+ position: absolute;
+ inset: 0;
+ background: linear-gradient(115deg, rgba(255,255,255,0.025) 0%, transparent 35%, transparent 65%, rgba(0,0,0,0.25) 100%);
+ pointer-events: none;
+ z-index: 90;
+ }
+ /* Status Bar & Dynamic Island */
+ .status-bar {
+ position: relative;
+ height: 46px;
+ padding: 12px 24px 0;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ font-size: 13px;
+ font-weight: 600;
+ letter-spacing: -0.2px;
+ z-index: 80;
+ flex-shrink: 0;
+ }
+ .status-left {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ }
+ .dnd-pill {
+ font-size: 11px;
+ color: #a371f7;
+ background: rgba(163, 113, 247, 0.14);
+ padding: 1px 5px;
+ border-radius: 6px;
+ font-weight: 700;
+ }
+ .dynamic-island {
+ position: absolute;
+ left: 50%;
+ top: 10px;
+ transform: translateX(-50%);
+ width: 112px;
+ height: 28px;
+ background: #000;
+ border-radius: 20px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ padding: 0 10px;
+ box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+ cursor: pointer;
+ touch-action: manipulation;
+ transition: transform 0.2s ease, width 0.25s ease;
+ }
+ .dynamic-island:active {
+ transform: translateX(-50%) scale(0.96);
+ }
+ .island-dot {
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ background: #1a2433;
+ box-shadow: inset 0 0 3px #395b8c;
+ }
+ .island-wave {
+ font-size: 10px;
+ color: var(--atlas-accent);
+ font-weight: 700;
+ letter-spacing: 0.5px;
+ }
+ .status-right {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ font-size: 12px;
+ }
+ .battery-box {
+ display: inline-flex;
+ align-items: center;
+ gap: 3px;
+ }
+ .battery-icon {
+ width: 22px;
+ height: 11px;
+ border: 1.5px solid rgba(255,255,255,0.65);
+ border-radius: 3px;
+ padding: 1px;
+ position: relative;
+ }
+ .battery-icon::after {
+ content: "";
+ position: absolute;
+ right: -3.5px;
+ top: 2.5px;
+ width: 2px;
+ height: 4px;
+ background: rgba(255,255,255,0.65);
+ border-radius: 0 1px 1px 0;
+ }
+ .battery-fill {
+ width: 84%;
+ height: 100%;
+ background: var(--text-main);
+ border-radius: 1px;
+ }
+ /* Screen Container */
+ .screens-stage {
+ position: relative;
+ flex: 1;
+ width: 100%;
+ overflow: hidden;
+ }
+ .screen {
+ position: absolute;
+ inset: 0;
+ width: 100%;
+ height: 100%;
+ display: flex;
+ flex-direction: column;
+ background: var(--screen-bg);
+ opacity: 0;
+ visibility: hidden;
+ pointer-events: none;
+ transform: scale(0.97) translateY(8px);
+ transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+ z-index: 10;
+ }
+ .screen.active {
+ opacity: 1;
+ visibility: visible;
+ pointer-events: auto;
+ transform: scale(1) translateY(0);
+ z-index: 20;
+ }
+ /* Clickable Utility */
+ .tap {
+ cursor: pointer;
+ touch-action: manipulation;
+ -webkit-tap-highlight-color: transparent;
+ transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+ }
+ .tap:active {
+ transform: scale(0.96);
+ opacity: 0.88;
+ }
+ /* ================= LOCK SCREEN ================= */
+ #screen-lock {
+ background:
+ linear-gradient(180deg, rgba(10,14,12,0.55) 0%, rgba(10,14,12,0.35) 40%, rgba(10,14,12,0.78) 62%, rgba(10,14,12,0.9) 100%),
+ #1b1d20 url("wallpaper.jpg") 52% 62% / cover no-repeat;
+ justify-content: space-between;
+ padding: 24px 24px 28px;
+ z-index: 50;
+ }
+ #screen-lock.active {
+ z-index: 60;
+ }
+ .lock-top {
+ text-align: center;
+ margin-top: 8px;
+ }
+ .lock-status-pill {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ font-size: 11px;
+ color: var(--text-sub);
+ background: rgba(255,255,255,0.05);
+ padding: 5px 12px;
+ border-radius: 20px;
+ border: 1px solid var(--border);
+ margin-bottom: 14px;
+ }
+ .lock-date {
+ font-size: 14px;
+ font-weight: 500;
+ color: var(--silver);
+ letter-spacing: 0.3px;
+ margin-bottom: 6px;
+ }
+ .iwc-clock {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 4px;
+ }
+ .iwc-time {
+ font-size: 64px;
+ font-weight: 300;
+ letter-spacing: -2px;
+ line-height: 1;
+ color: #ffffff;
+ font-variant-numeric: tabular-nums;
+ }
+ .iwc-sub {
+ font-size: 10px;
+ letter-spacing: 2.5px;
+ color: var(--text-sub);
+ text-transform: uppercase;
+ }
+ .lock-widget-brno {
+ background: rgba(0, 0, 0, 0.28);
+ border: 1px solid var(--border);
+ border-radius: 18px;
+ padding: 12px 16px;
+ margin-top: 18px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ text-align: left;
+ }
+ .brno-left {
+ display: flex;
+ flex-direction: column;
+ gap: 3px;
+ }
+ .brno-tag {
+ font-size: 10px;
+ font-weight: 700;
+ color: var(--atlas-accent);
+ letter-spacing: 0.8px;
+ }
+ .brno-title {
+ font-size: 13px;
+ font-weight: 600;
+ }
+ .brno-desc {
+ font-size: 11px;
+ color: var(--text-sub);
+ }
+ .brno-temp {
+ font-size: 22px;
+ font-weight: 500;
+ color: var(--silver);
+ }
+ /* Passcode Pad */
+ .passcode-area {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 14px;
+ }
+ .passcode-label {
+ font-size: 12px;
+ color: var(--text-sub);
+ }
+ .passcode-hint {
+ font-size: 11px;
+ color: var(--pink-auri);
+ opacity: 0.85;
+ }
+ .dots-row {
+ display: flex;
+ gap: 14px;
+ margin: 2px 0 6px;
+ }
+ .pin-dot {
+ width: 11px;
+ height: 11px;
+ border-radius: 50%;
+ border: 1.5px solid rgba(255,255,255,0.5);
+ transition: background-color 0.15s ease, transform 0.15s ease;
+ }
+ .pin-dot.filled {
+ background: #fff;
+ border-color: #fff;
+ transform: scale(1.1);
+ }
+ .pin-dot.error {
+ border-color: var(--danger);
+ background: var(--danger);
+ }
+ .keypad {
+ display: grid;
+ grid-template-columns: repeat(3, 66px);
+ gap: 12px 20px;
+ justify-content: center;
+ }
+ .key-btn {
+ width: 66px;
+ height: 66px;
+ border-radius: 50%;
+ border: 1px solid rgba(255,255,255,0.1);
+ background: rgba(255,255,255,0.06);
+ color: #fff;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ font-size: 24px;
+ font-weight: 400;
+ }
+ .key-btn span {
+ font-size: 8px;
+ letter-spacing: 1.5px;
+ color: var(--text-sub);
+ margin-top: -2px;
+ }
+ .key-btn.action-key {
+ background: transparent;
+ border-color: transparent;
+ font-size: 12px;
+ font-weight: 600;
+ color: var(--silver);
+ }
+ /* ================= HOME SCREEN ================= */
+ #screen-home {
+ background:
+ linear-gradient(180deg, rgba(8,14,11,0.62) 0%, rgba(8,14,11,0.28) 34%, rgba(8,14,11,0.05) 55%, rgba(8,14,11,0.10) 82%, rgba(8,14,11,0.45) 100%),
+ #0b1310 url("wallpaper.jpg") 52% 62% / cover no-repeat;
+ padding: 14px 18px 10px;
+ justify-content: space-between;
+ overflow: hidden;
+ }
+ /* Subtle Kyoto Bamboo + Yukata Sleeve Graphic */
+ .kyoto-wallpaper-art {
+ position: absolute;
+ inset: 0;
+ pointer-events: none;
+ overflow: hidden;
+ z-index: 0;
+ }
+ .bamboo-stalk {
+ position: absolute;
+ top: -20px;
+ bottom: -20px;
+ width: 14px;
+ background: linear-gradient(90deg, rgba(25,45,35,0.35), rgba(45,78,62,0.18), rgba(15,28,22,0.4));
+ border-left: 1px solid rgba(110, 155, 130, 0.08);
+ transform: rotate(-4deg);
+ }
+ .bamboo-stalk, .yukata-corner { display: none; }
+ .bamboo-1 { left: 14%; width: 18px; }
+ .bamboo-2 { left: 26%; width: 11px; transform: rotate(-2deg); opacity: 0.7; }
+ .bamboo-3 { left: 68%; width: 16px; transform: rotate(3deg); opacity: 0.6; }
+ .yukata-corner {
+ position: absolute;
+ right: -12px;
+ bottom: 88px;
+ width: 130px;
+ height: 110px;
+ border-radius: 60px 20px 0 40px;
+ background: radial-gradient(circle at 35% 40%, rgba(255, 240, 243, 0.22) 0%, rgba(243, 193, 204, 0.11) 48%, transparent 75%);
+ filter: blur(1px);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ }
+ .yukata-caption {
+ position: absolute;
+ right: 22px;
+ bottom: 98px;
+ font-size: 10px;
+ color: rgba(243, 193, 204, 0.7);
+ text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+ letter-spacing: 0.4px;
+ pointer-events: none;
+ }
+ .home-content {
+ position: relative;
+ z-index: 2;
+ display: flex;
+ flex-direction: column;
+ gap: 16px;
+ flex: 1;
+ }
+ /* Home Top Widgets */
+ .widgets-row {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 12px;
+ }
+ .widget-card {
+ background: rgba(18, 22, 24, 0.72);
+ backdrop-filter: blur(16px);
+ -webkit-backdrop-filter: blur(16px);
+ border: 1px solid rgba(255,255,255,0.09);
+ border-radius: 20px;
+ padding: 13px;
+ min-height: 122px;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ }
+ .w-header {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ font-size: 10px;
+ font-weight: 700;
+ letter-spacing: 0.7px;
+ color: var(--text-sub);
+ text-transform: uppercase;
+ }
+ .w-main-val {
+ font-size: 24px;
+ font-weight: 700;
+ color: var(--text-main);
+ letter-spacing: -0.5px;
+ }
+ .w-sub-text {
+ font-size: 11px;
+ color: var(--silver);
+ line-height: 1.35;
+ }
+ .dnd-badge-mini {
+ color: var(--pink-auri);
+ font-size: 10px;
+ font-weight: 600;
+ }
+ /* App & Folder Grid */
+ .app-grid {
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ gap: 16px 10px;
+ margin-top: 4px;
+ }
+ .app-item {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 6px;
+ min-height: 74px;
+ justify-content: flex-start;
+ }
+ .app-icon {
+ width: 58px;
+ height: 58px;
+ border-radius: 15px;
+ background: var(--surface-2);
+ border: 1px solid rgba(255,255,255,0.1);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 24px;
+ position: relative;
+ box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+ }
+ /* Folder 2x2 Mini Preview */
+ .folder-icon {
+ background: rgba(34, 40, 46, 0.78);
+ backdrop-filter: blur(12px);
+ padding: 7px;
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 4px;
+ }
+ .mini-tile {
+ width: 100%;
+ height: 100%;
+ border-radius: 5px;
+ background: rgba(255,255,255,0.12);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 10px;
+ }
+ .app-label {
+ font-size: 11px;
+ font-weight: 500;
+ color: #e6edf3;
+ text-align: center;
+ letter-spacing: -0.2px;
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ max-width: 76px;
+ text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+ }
+ /* Specific Icon Styles */
+ .ico-photos { background: linear-gradient(145deg, #252930, #16181d); }
+ .ico-safari { background: linear-gradient(145deg, #1f3a52, #122130); }
+ .ico-notes { background: linear-gradient(145deg, #3a3528, #211e17); }
+ .ico-clock { background: #0e1012; border-color: rgba(255,255,255,0.16); }
+ .ico-device { background: linear-gradient(145deg, #2b3137, #171a1e); }
+ .ico-cart { background: linear-gradient(145deg, #2c4a43, #182925); }
+ .ico-phone { background: linear-gradient(145deg, #234d36, #152e20); }
+ .ico-imsg { background: linear-gradient(145deg, #2b5843, #193628); }
+ .ico-whats { background: linear-gradient(145deg, #1f4235, #122920); }
+ .ico-cam { background: linear-gradient(145deg, #2c3036, #141619); }
+ /* Home Dock */
+ .dock-bar {
+ position: relative;
+ z-index: 2;
+ background: rgba(22, 26, 30, 0.78);
+ backdrop-filter: blur(20px);
+ -webkit-backdrop-filter: blur(20px);
+ border: 1px solid rgba(255,255,255,0.09);
+ border-radius: 28px;
+ padding: 11px 14px;
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ gap: 10px;
+ justify-items: center;
+ margin-bottom: 2px;
+ }
+ .dock-bar .app-icon {
+ width: 56px;
+ height: 56px;
+ }
+ /* Folder Modal Overlay */
+ .folder-modal {
+ position: absolute;
+ inset: 0;
+ background: rgba(8, 10, 12, 0.82);
+ backdrop-filter: blur(18px);
+ -webkit-backdrop-filter: blur(18px);
+ z-index: 45;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ padding: 24px;
+ opacity: 0;
+ visibility: hidden;
+ pointer-events: none;
+ transition: opacity 0.2s ease, visibility 0.2s;
+ }
+ .folder-modal.active {
+ opacity: 1;
+ visibility: visible;
+ pointer-events: auto;
+ }
+ .folder-box {
+ width: 100%;
+ max-width: 320px;
+ background: rgba(30, 35, 42, 0.9);
+ border: 1px solid rgba(255,255,255,0.12);
+ border-radius: 30px;
+ padding: 22px 18px 24px;
+ box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+ }
+ .folder-title {
+ font-size: 18px;
+ font-weight: 700;
+ letter-spacing: 1.5px;
+ text-align: center;
+ margin-bottom: 6px;
+ color: var(--silver);
+ }
+ .folder-sub {
+ font-size: 11px;
+ color: var(--text-sub);
+ text-align: center;
+ margin-bottom: 18px;
+ }
+ .folder-apps-grid {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 14px;
+ }
+ .folder-app-btn {
+ background: rgba(255,255,255,0.05);
+ border: 1px solid var(--border);
+ border-radius: 18px;
+ padding: 12px 10px;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 7px;
+ min-height: 84px;
+ justify-content: center;
+ text-align: center;
+ }
+ .folder-app-btn .f-emo {
+ font-size: 24px;
+ }
+ .folder-app-btn .f-name {
+ font-size: 12px;
+ font-weight: 600;
+ color: var(--text-main);
+ line-height: 1.2;
+ }
+ .folder-close-hint {
+ margin-top: 18px;
+ font-size: 12px;
+ color: var(--text-sub);
+ padding: 10px 20px;
+ border-radius: 20px;
+ background: rgba(255,255,255,0.06);
+ }
+ /* ================= COMMON APP HEADER & BODY ================= */
+ .app-header {
+ min-height: 52px;
+ padding: 8px 14px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ background: rgba(20, 23, 27, 0.92);
+ backdrop-filter: blur(12px);
+ border-bottom: 1px solid var(--border);
+ flex-shrink: 0;
+ }
+ .back-btn {
+ min-width: 64px;
+ min-height: 44px;
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ font-size: 14px;
+ font-weight: 600;
+ color: var(--atlas-accent);
+ background: transparent;
+ border: none;
+ padding: 0 4px;
+ }
+ .header-title {
+ font-size: 15px;
+ font-weight: 700;
+ color: var(--text-main);
+ text-align: center;
+ flex: 1;
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ }
+ .header-right {
+ min-width: 64px;
+ min-height: 44px;
+ display: flex;
+ align-items: center;
+ justify-content: flex-end;
+ font-size: 11px;
+ color: var(--text-sub);
+ }
+ .app-body {
+ flex: 1;
+ overflow-y: auto;
+ padding: 14px 16px 24px;
+ -webkit-overflow-scrolling: touch;
+ }
+ .app-body::-webkit-scrollbar {
+ width: 3px;
+ }
+ .app-body::-webkit-scrollbar-thumb {
+ background: rgba(255,255,255,0.15);
+ border-radius: 3px;
+ }
+ .section-label {
+ font-size: 11px;
+ font-weight: 700;
+ letter-spacing: 0.8px;
+ color: var(--text-sub);
+ text-transform: uppercase;
+ margin: 14px 0 8px;
+ }
+ .section-label:first-child {
+ margin-top: 2px;
+ }
+ .card-list {
+ background: var(--surface-1);
+ border: 1px solid var(--border);
+ border-radius: 16px;
+ overflow: hidden;
+ }
+ .list-row {
+ padding: 13px 14px;
+ border-bottom: 1px solid var(--border);
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+ min-height: 54px;
+ }
+ .list-row:last-child {
+ border-bottom: none;
+ }
+ /* ================= PHONE / CALL LOGS ================= */
+ .call-item {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ padding: 13px 14px;
+ border-bottom: 1px solid var(--border);
+ min-height: 62px;
+ }
+ .call-item:last-child { border-bottom: none; }
+ .call-left {
+ display: flex;
+ align-items: center;
+ gap: 11px;
+ flex: 1;
+ min-width: 0;
+ }
+ .call-badge {
+ width: 36px;
+ height: 36px;
+ border-radius: 50%;
+ background: var(--surface-2);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 15px;
+ flex-shrink: 0;
+ }
+ .call-name {
+ font-size: 14px;
+ font-weight: 600;
+ color: var(--text-main);
+ }
+ .call-name.missed {
+ color: var(--danger);
+ }
+ .call-name.auri-highlight {
+ color: var(--pink-auri);
+ }
+ .call-meta {
+ font-size: 12px;
+ color: var(--text-sub);
+ margin-top: 2px;
+ }
+ .call-time {
+ font-size: 11px;
+ color: var(--text-sub);
+ text-align: right;
+ flex-shrink: 0;
+ }
+ /* ================= MESSENGER (WhatsApp & iMessage) ================= */
+ .chat-row {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ padding: 13px 14px;
+ border-bottom: 1px solid var(--border);
+ min-height: 68px;
+ }
+ .chat-row:last-child { border-bottom: none; }
+ .avatar {
+ width: 46px;
+ height: 46px;
+ border-radius: 50%;
+ background: var(--surface-2);
+ border: 1px solid rgba(255,255,255,0.12);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 20px;
+ flex-shrink: 0;
+ position: relative;
+ }
+ .pin-tag {
+ position: absolute;
+ right: -2px;
+ bottom: -2px;
+ width: 18px;
+ height: 18px;
+ border-radius: 50%;
+ background: var(--atlas-green);
+ font-size: 10px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ border: 1.5px solid var(--surface-1);
+ }
+ .chat-info {
+ flex: 1;
+ min-width: 0;
+ }
+ .chat-top-line {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 6px;
+ margin-bottom: 4px;
+ }
+ .chat-title {
+ font-size: 14px;
+ font-weight: 700;
+ color: var(--text-main);
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ }
+ .chat-date {
+ font-size: 11px;
+ color: var(--text-sub);
+ flex-shrink: 0;
+ }
+ .chat-preview-line {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 8px;
+ }
+ .chat-preview {
+ font-size: 12.5px;
+ color: var(--text-sub);
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ }
+ .unread-muted {
+ background: var(--surface-3);
+ color: var(--silver);
+ font-size: 10px;
+ font-weight: 700;
+ padding: 2px 7px;
+ border-radius: 10px;
+ flex-shrink: 0;
+ }
+ /* Chat Room Bubbles */
+ .chat-room-body {
+ display: flex;
+ flex-direction: column;
+ gap: 10px;
+ padding-bottom: 16px;
+ }
+ .chat-day-divider {
+ align-self: center;
+ font-size: 11px;
+ color: var(--text-sub);
+ background: rgba(255,255,255,0.05);
+ padding: 4px 12px;
+ border-radius: 12px;
+ margin: 6px 0;
+ }
+ .sys-call-pill {
+ align-self: center;
+ font-size: 11.5px;
+ color: var(--pink-auri);
+ background: rgba(243, 193, 204, 0.1);
+ border: 1px solid rgba(243, 193, 204, 0.22);
+ padding: 6px 14px;
+ border-radius: 14px;
+ margin: 4px 0;
+ text-align: center;
+ }
+ .bubble-wrap {
+ display: flex;
+ flex-direction: column;
+ max-width: 82%;
+ }
+ .bubble-wrap.them {
+ align-self: flex-start;
+ }
+ .bubble-wrap.me {
+ align-self: flex-end;
+ align-items: flex-end;
+ }
+ .sender-name {
+ font-size: 11px;
+ color: var(--text-sub);
+ margin: 0 0 3px 6px;
+ }
+ .bubble {
+ padding: 10px 13px;
+ border-radius: 18px;
+ font-size: 13.5px;
+ line-height: 1.45;
+ word-break: keep-all;
+ }
+ .bubble-wrap.them .bubble {
+ background: var(--surface-2);
+ color: var(--text-main);
+ border-bottom-left-radius: 4px;
+ }
+ .bubble-wrap.me .bubble {
+ background: var(--atlas-green);
+ color: #fff;
+ border-bottom-right-radius: 4px;
+ }
+ .bubble-photo-card {
+ background: rgba(0,0,0,0.3);
+ border: 1px solid rgba(255,255,255,0.12);
+ border-radius: 12px;
+ padding: 12px;
+ margin-bottom: 6px;
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ }
+ .bubble-photo-card:last-child {
+ margin-bottom: 0;
+ }
+ .bp-ico {
+ font-size: 24px;
+ }
+ .bp-desc {
+ font-size: 12px;
+ color: var(--pink-auri);
+ line-height: 1.35;
+ }
+ .bubble-meta {
+ font-size: 10px;
+ color: var(--text-muted);
+ margin-top: 3px;
+ padding: 0 4px;
+ }
+ .chat-input-bar {
+ padding: 10px 12px;
+ background: var(--surface-1);
+ border-top: 1px solid var(--border);
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ flex-shrink: 0;
+ }
+ .emoji-btn {
+ width: 44px;
+ height: 44px;
+ border-radius: 50%;
+ background: var(--surface-2);
+ border: 1px solid var(--border);
+ color: var(--text-main);
+ font-size: 18px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ flex-shrink: 0;
+ }
+ .fake-input {
+ flex: 1;
+ height: 40px;
+ background: var(--screen-bg);
+ border: 1px solid var(--border);
+ border-radius: 20px;
+ padding: 0 14px;
+ color: var(--text-main);
+ font-size: 13px;
+ outline: none;
+ }
+ .send-btn {
+ width: 44px;
+ height: 44px;
+ border-radius: 50%;
+ background: var(--atlas-accent);
+ border: none;
+ color: #fff;
+ font-weight: 700;
+ font-size: 14px;
+ flex-shrink: 0;
+ }
+ /* Emoji Popover */
+ .emoji-popover {
+ background: var(--surface-2);
+ border: 1px solid rgba(255,255,255,0.14);
+ border-radius: 14px;
+ padding: 12px 14px;
+ margin: 0 12px 8px;
+ display: none;
+ font-size: 12px;
+ color: var(--text-sub);
+ }
+ .emoji-popover.show {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ }
+ .only-thumb {
+ font-size: 22px;
+ background: rgba(255,255,255,0.08);
+ padding: 6px 12px;
+ border-radius: 10px;
+ }
+ /* ================= PHOTOS / GALLERY ================= */
+ .gallery-summary {
+ background: var(--surface-1);
+ border: 1px solid var(--border);
+ border-radius: 16px;
+ padding: 14px;
+ margin-bottom: 14px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ }
+ .album-card {
+ background: var(--surface-1);
+ border: 1px solid var(--border);
+ border-radius: 16px;
+ padding: 14px;
+ margin-bottom: 10px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+ min-height: 68px;
+ }
+ .album-card.hidden-album {
+ border-color: rgba(243, 193, 204, 0.28);
+ background: linear-gradient(135deg, #1b1d22 0%, #241c21 100%);
+ }
+ .photo-grid {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 10px;
+ }
+ .photo-tile {
+ background: var(--surface-1);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 12px;
+ min-height: 124px;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ position: relative;
+ }
+ .photo-tile .pt-emo {
+ font-size: 28px;
+ }
+ .photo-tile .pt-title {
+ font-size: 12.5px;
+ font-weight: 600;
+ line-height: 1.35;
+ margin-top: 8px;
+ }
+ .photo-tile .pt-tag {
+ font-size: 10px;
+ color: var(--text-sub);
+ margin-top: 4px;
+ }
+ .fav-heart {
+ position: absolute;
+ top: 10px;
+ right: 10px;
+ font-size: 13px;
+ color: var(--pink-auri);
+ z-index: 2;
+ text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+ }
+ .photo-tile.has-img {
+ padding: 0;
+ min-height: 0;
+ aspect-ratio: 832 / 1216;
+ overflow: hidden;
+ justify-content: flex-end;
+ background-color: #0d0f11;
+ background-size: cover;
+ background-position: center;
+ }
+ .photo-tile.has-img .pt-cap {
+ padding: 28px 10px 9px;
+ background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.78) 100%);
+ }
+ .photo-tile.has-img .pt-title { margin-top: 0; font-size: 11.5px; text-shadow: 0 1px 3px rgba(0,0,0,0.9); }
+ .photo-tile.has-img .pt-tag { color: rgba(255,255,255,0.65); }
+ .sheet-img {
+ display: none;
+ width: 100%;
+ border-radius: 14px;
+ margin-bottom: 14px;
+ border: 1px solid var(--border);
+ }
+ .sheet-img.show { display: block; }
+ /* ================= SAFARI ================= */
+ .safari-url-bar {
+ background: var(--surface-2);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 10px 12px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ font-size: 12px;
+ color: var(--silver);
+ margin-bottom: 14px;
+ }
+ .tab-card {
+ background: var(--surface-1);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 13px;
+ margin-bottom: 10px;
+ }
+ .tab-domain {
+ font-size: 10px;
+ color: var(--atlas-accent);
+ font-weight: 700;
+ margin-bottom: 4px;
+ text-transform: uppercase;
+ }
+ .tab-title {
+ font-size: 13.5px;
+ font-weight: 600;
+ line-height: 1.4;
+ margin-bottom: 4px;
+ }
+ .tab-sub {
+ font-size: 12px;
+ color: var(--text-sub);
+ line-height: 1.4;
+ }
+ /* ================= NOTES / ALARMS / CART ================= */
+ .note-paper {
+ background: #181b1f;
+ border: 1px solid var(--border);
+ border-radius: 16px;
+ padding: 16px;
+ line-height: 1.65;
+ font-size: 13.5px;
+ color: var(--silver);
+ }
+ .note-paper h3 {
+ color: var(--text-main);
+ font-size: 16px;
+ margin-bottom: 10px;
+ }
+ .note-bullet {
+ margin-bottom: 10px;
+ padding-left: 12px;
+ border-left: 2px solid var(--atlas-accent);
+ }
+ /* Toggle Switch */
+ .switch {
+ width: 48px;
+ height: 28px;
+ border-radius: 16px;
+ background: var(--surface-3);
+ padding: 3px;
+ display: flex;
+ align-items: center;
+ transition: background-color 0.2s ease;
+ flex-shrink: 0;
+ }
+ .switch.on {
+ background: var(--atlas-accent);
+ }
+ .switch-knob {
+ width: 22px;
+ height: 22px;
+ border-radius: 50%;
+ background: #fff;
+ transition: transform 0.2s ease;
+ }
+ .switch.on .switch-knob {
+ transform: translateX(20px);
+ }
+ .alarm-time {
+ font-size: 26px;
+ font-weight: 500;
+ letter-spacing: -0.5px;
+ }
+ .alarm-off .alarm-time {
+ color: var(--text-muted);
+ }
+ /* Bottom Home Indicator */
+ .bottom-nav {
+ height: 30px;
+ background: rgba(12, 14, 16, 0.94);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ z-index: 80;
+ flex-shrink: 0;
+ }
+ .home-bar-btn {
+ width: 138px;
+ height: 24px;
+ background: transparent;
+ border: none;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ cursor: pointer;
+ touch-action: manipulation;
+ }
+ .home-bar-pill {
+ width: 124px;
+ height: 5px;
+ border-radius: 4px;
+ background: rgba(255, 255, 255, 0.45);
+ transition: background-color 0.15s ease, transform 0.15s ease;
+ }
+ .home-bar-btn:active .home-bar-pill {
+ background: #fff;
+ transform: scaleX(1.08);
+ }
+ /* Detail Sheet Modal */
+ .detail-modal {
+ position: absolute;
+ inset: 0;
+ background: rgba(5, 7, 9, 0.84);
+ backdrop-filter: blur(14px);
+ -webkit-backdrop-filter: blur(14px);
+ z-index: 75;
+ display: flex;
+ align-items: flex-end;
+ opacity: 0;
+ visibility: hidden;
+ pointer-events: none;
+ transition: opacity 0.2s ease, visibility 0.2s;
+ }
+ .detail-modal.active {
+ opacity: 1;
+ visibility: visible;
+ pointer-events: auto;
+ }
+ .detail-sheet {
+ width: 100%;
+ max-height: 82%;
+ background: var(--surface-1);
+ border-top: 1px solid rgba(255,255,255,0.14);
+ border-radius: 26px 26px 0 0;
+ padding: 18px 20px 28px;
+ overflow-y: auto;
+ transform: translateY(20px);
+ transition: transform 0.22s ease;
+ }
+ .detail-modal.active .detail-sheet {
+ transform: translateY(0);
+ }
+ .sheet-handle {
+ width: 40px;
+ height: 4px;
+ border-radius: 2px;
+ background: rgba(255,255,255,0.2);
+ margin: 0 auto 14px;
+ }
+ .sheet-tag {
+ font-size: 11px;
+ font-weight: 700;
+ color: var(--atlas-accent);
+ text-transform: uppercase;
+ letter-spacing: 0.7px;
+ margin-bottom: 4px;
+ }
+ .sheet-title {
+ font-size: 17px;
+ font-weight: 700;
+ margin-bottom: 10px;
+ color: var(--text-main);
+ }
+ .sheet-body {
+ font-size: 13.5px;
+ line-height: 1.6;
+ color: var(--silver);
+ white-space: pre-line;
+ }
+ .sheet-close-btn {
+ margin-top: 18px;
+ width: 100%;
+ min-height: 46px;
+ border-radius: 14px;
+ border: 1px solid var(--border);
+ background: var(--surface-2);
+ color: var(--text-main);
+ font-size: 14px;
+ font-weight: 600;
+ }
+ /* Toast Banner */
+ .toast {
+ position: absolute;
+ top: 54px;
+ left: 18px;
+ right: 18px;
+ background: rgba(28, 34, 40, 0.96);
+ border: 1px solid rgba(255,255,255,0.14);
+ border-radius: 16px;
+ padding: 11px 14px;
+ font-size: 12.5px;
+ color: var(--text-main);
+ box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+ z-index: 85;
+ opacity: 0;
+ transform: translateY(-12px);
+ pointer-events: none;
+ transition: opacity 0.22s ease, transform 0.22s ease;
+ text-align: center;
+ }
+ .toast.show {
+ opacity: 1;
+ transform: translateY(0);
+ }
+ .pill-btn {
+ padding: 8px 14px;
+ min-height: 44px;
+ border-radius: 12px;
+ border: 1px solid var(--border);
+ background: var(--surface-2);
+ color: var(--text-main);
+ font-size: 12px;
+ font-weight: 600;
+ }
+</style>
+</head>
+<body>
+<div class="device-wrapper">
+ <div class="viewport">
+ <div class="privacy-sheen"></div>
+ <!-- Top Status Bar -->
+ <header class="status-bar">
+ <div class="status-left">
+ <span id="status-time">21:30</span>
+ <span class="dnd-pill" title="방해 금지 상시 활성화">🌙 DND</span>
+ <span title="365일 진동 모드" style="font-size:11px;color:var(--text-sub);">🔕</span>
+ </div>
+ <div class="dynamic-island tap" id="dynamic-island" title="재생 중인 음악 / 기기 상태">
+ <div class="island-dot"></div>
+ <div class="island-wave" id="island-label">♯02</div>
+ </div>
+ <div class="status-right">
+ <span>5G</span>
+ <div class="battery-box">
+ <span>84%</span>
+ <div class="battery-icon"><div class="battery-fill"></div></div>
+ </div>
+ </div>
+ </header>
+ <!-- Toast Notification -->
+ <div class="toast" id="toast-banner"></div>
+ <!-- Screens Stage -->
+ <main class="screens-stage">
+ <!-- 1. LOCK SCREEN -->
+ <section class="screen active" id="screen-lock">
+ <div class="lock-top">
+ <div class="lock-status-pill tap" id="lock-info-pill">
+ <span>🔒 Privacy Glass · Aramid Carbon</span>
+ </div>
+ <div class="lock-date">2026년 8월 12일 수요일 · Le Mans</div>
+ <div class="iwc-clock">
+ <div class="iwc-time" id="lock-clock">21:30</div>
+ <div class="iwc-sub">IWC SCHAFFHAUSEN · CHRONOGRAPH</div>
+ </div>
+ <div class="lock-widget-brno tap" id="lock-brno-widget">
+ <div class="brno-left">
+ <span class="brno-tag">NEXT ROUND · R11 CZECH GP</span>
+ <span class="brno-title">Brno Automotodrom</span>
+ <span class="brno-desc">금요일 오후 강수 65% · 아침 숲 기온 서늘함</span>
+ </div>
+ <div class="brno-temp">18°C</div>
+ </div>
+ </div>
+ <div class="passcode-area">
+ <div class="passcode-label" id="passcode-msg">Face ID 또는 암호 입력</div>
+ <div class="passcode-hint">암호 힌트: 오렐리의 생년월일 6자리 (060501)</div>
+ <div class="dots-row" id="pin-dots">
+ <div class="pin-dot"></div>
+ <div class="pin-dot"></div>
+ <div class="pin-dot"></div>
+ <div class="pin-dot"></div>
+ <div class="pin-dot"></div>
+ <div class="pin-dot"></div>
+ </div>
+ <div class="keypad" id="lock-keypad">
+ <button class="key-btn tap" data-digit="1">1<span>&nbsp;</span></button>
+ <button class="key-btn tap" data-digit="2">2<span>ABC</span></button>
+ <button class="key-btn tap" data-digit="3">3<span>DEF</span></button>
+ <button class="key-btn tap" data-digit="4">4<span>GHI</span></button>
+ <button class="key-btn tap" data-digit="5">5<span>JKL</span></button>
+ <button class="key-btn tap" data-digit="6">6<span>MNO</span></button>
+ <button class="key-btn tap" data-digit="7">7<span>PQRS</span></button>
+ <button class="key-btn tap" data-digit="8">8<span>TUV</span></button>
+ <button class="key-btn tap" data-digit="9">9<span>WXYZ</span></button>
+ <button class="key-btn action-key tap" data-action="faceid">Face ID</button>
+ <button class="key-btn tap" data-digit="0">0<span>+</span></button>
+ <button class="key-btn action-key tap" data-action="del">삭제</button>
+ </div>
+ </div>
+ </section>
+ <!-- 2. HOME SCREEN (Single Page) -->
+ <section class="screen" id="screen-home">
+ <div class="kyoto-wallpaper-art">
+ <div class="bamboo-stalk bamboo-1"></div>
+ <div class="bamboo-stalk bamboo-2"></div>
+ <div class="bamboo-stalk bamboo-3"></div>
+ <div class="yukata-corner"></div>
+ <div class="yukata-caption">Kyoto, Jul · 소매 끝 손가락</div>
+ </div>
+ <div class="home-content">
+ <!-- Top Widgets -->
+ <div class="widgets-row">
+ <div class="widget-card tap" data-open="screen-clock">
+ <div class="w-header">
+ <span>IWC · LE MANS</span>
+ <span>08.12</span>
+ </div>
+ <div class="w-main-val" id="home-widget-time">21:30</div>
+ <div class="w-sub-text">
+ 09:30 카레 재료 손질<br>
+ <span class="dnd-badge-mini">예외 1순위: Aurélie</span>
+ </div>
+ </div>
+ <div class="widget-card tap" data-folder="WORK">
+ <div class="w-header">
+ <span>R11 BRNO</span>
+ <span style="color:var(--atlas-accent);">#02 P1</span>
+ </div>
+ <div class="w-main-val">299 pt</div>
+ <div class="w-sub-text">
+ 금 오후 비 65% · 18°C<br>
+ 전용기 출발 내일 15:00
+ </div>
+ </div>
+ </div>
+ <!-- 4 Folders + Essential System Apps (Clean 1-Page Layout, Zero Red Badges) -->
+ <div class="app-grid" id="home-grid">
+ <!-- 4 Canonical Folders -->
+ <div class="app-item tap" data-folder="WORK">
+ <div class="app-icon folder-icon">
+ <div class="mini-tile">📈</div>
+ <div class="mini-tile">⏱️</div>
+ <div class="mini-tile">🌧️</div>
+ <div class="mini-tile">⌚</div>
+ </div>
+ <span class="app-label">WORK</span>
+ </div>
+ <div class="app-item tap" data-folder="PRIVATE">
+ <div class="app-icon folder-icon">
+ <div class="mini-tile">💳</div>
+ <div class="mini-tile">✈️</div>
+ <div class="mini-tile">📍</div>
+ <div class="mini-tile">🏠</div>
+ </div>
+ <span class="app-label">PRIVATE</span>
+ </div>
+ <div class="app-item tap" data-folder="MEDIA">
+ <div class="app-icon folder-icon">
+ <div class="mini-tile">♟️</div>
+ <div class="mini-tile">👁️</div>
+ <div class="mini-tile">🎵</div>
+ <div class="mini-tile">▶️</div>
+ </div>
+ <span class="app-label">MEDIA</span>
+ </div>
+ <div class="app-item tap" data-folder="UTILITY">
+ <div class="app-icon folder-icon">
+ <div class="mini-tile">🦜</div>
+ <div class="mini-tile">🌐</div>
+ <div class="mini-tile">🍷</div>
+ <div class="mini-tile">⭐</div>
+ </div>
+ <span class="app-label">UTILITY</span>
+ </div>
+ <!-- Core Built-in Apps -->
+ <div class="app-item tap" data-open="screen-photos">
+ <div class="app-icon ico-photos">🖼️</div>
+ <span class="app-label">사진첩</span>
+ </div>
+ <div class="app-item tap" data-open="screen-safari">
+ <div class="app-icon ico-safari">🧭</div>
+ <span class="app-label">Safari</span>
+ </div>
+ <div class="app-item tap" data-open="screen-notes">
+ <div class="app-icon ico-notes">📝</div>
+ <span class="app-label">메모장</span>
+ </div>
+ <div class="app-item tap" data-open="screen-clock">
+ <div class="app-icon ico-clock">⏰</div>
+ <span class="app-label">알람</span>
+ </div>
+ <div class="app-item tap" data-open="screen-cart">
+ <div class="app-icon ico-cart">💍</div>
+ <span class="app-label">장바구니</span>
+ </div>
+ <div class="app-item tap" data-open="screen-device">
+ <div class="app-icon ico-device">⚙️</div>
+ <span class="app-label">기기 정보</span>
+ </div>
+ <div class="app-item tap" data-action="wallpaper-inspect">
+ <div class="app-icon" style="background:rgba(243,193,204,0.12);border-color:rgba(243,193,204,0.25);">🎋</div>
+ <span class="app-label">배경 상세</span>
+ </div>
+ <div class="app-item tap" data-action="lock-now">
+ <div class="app-icon" style="background:rgba(255,255,255,0.05);; color: #000000">🔒</div>
+ <span class="app-label">화면 잠금</span>
+ </div>
+ </div>
+ </div>
+ <!-- Bottom Dock (4 Fixed Items: 전화, 메시지, WhatsApp, 카메라) -->
+ <div class="dock-bar" id="home-dock">
+ <div class="tap" data-open="screen-phone" title="전화">
+ <div class="app-icon ico-phone">📞</div>
+ </div>
+ <div class="tap" data-open="screen-messenger" data-filter="imessage" title="메시지">
+ <div class="app-icon ico-imsg">💬</div>
+ </div>
+ <div class="tap" data-open="screen-messenger" data-filter="all" title="WhatsApp">
+ <div class="app-icon ico-whats">🟢</div>
+ </div>
+ <div class="tap" data-open="screen-camera" title="카메라">
+ <div class="app-icon ico-cam">📷</div>
+ </div>
+ </div>
+ <!-- Folder Overlay Modal -->
+ <div class="folder-modal" id="folder-modal">
+ <div class="folder-box">
+ <div class="folder-title" id="folder-modal-title">WORK</div>
+ <div class="folder-sub" id="folder-modal-sub">레이싱 & 텔레메트리 데이터</div>
+ <div class="folder-apps-grid" id="folder-modal-grid"></div>
+ </div>
+ <div class="folder-close-hint tap" id="folder-close-btn">바깥 영역 또는 여기를 눌러 닫기</div>
+ </div>
+ </section>
+ <!-- 3. PHONE / CALL LOGS -->
+ <section class="screen" id="screen-phone">
+ <div class="app-header">
+ <button class="back-btn tap" data-nav="back">‹ 홈</button>
+ <div class="header-title">최근 통화 기록</div>
+ <div class="header-right">예외 4인</div>
+ </div>
+ <div class="app-body">
+ <div class="section-label">통화 목록 (용건 전달형 · 오렐리만 장시간)</div>
+ <div class="card-list" id="call-log-list"></div>
+ </div>
+ </section>
+ <!-- 4. MESSENGER LIST -->
+ <section class="screen" id="screen-messenger">
+ <div class="app-header">
+ <button class="back-btn tap" data-nav="back">‹ 홈</button>
+ <div class="header-title" id="messenger-header-title">WhatsApp & iMessage</div>
+ <div class="header-right">배지 OFF</div>
+ </div>
+ <div class="app-body">
+ <div class="section-label">📌 상단 고정 채팅방 (단 1개)</div>
+ <div class="card-list" id="pinned-chat-list"></div>
+ <div class="section-label">일반 채팅 목록</div>
+ <div class="card-list" id="regular-chat-list"></div>
+ <div class="section-label">🗄️ 아카이브 보관함 (영구 음소거)</div>
+ <div class="card-list" id="archived-chat-list"></div>
+ </div>
+ </section>
+ <!-- 5. CHAT ROOM DETAIL -->
+ <section class="screen" id="screen-chatroom">
+ <div class="app-header">
+ <button class="back-btn tap" data-nav="back">‹ 목록</button>
+ <div class="header-title" id="chatroom-title">Aurélie</div>
+ <div class="header-right" id="chatroom-status">허용 1순위</div>
+ </div>
+ <div class="app-body" id="chatroom-scroll">
+ <div class="chat-room-body" id="chatroom-messages"></div>
+ </div>
+ <div class="emoji-popover" id="emoji-popover">
+ <span>자주 쓰는 이모티콘 (평생 쓴 게 단 1개뿐)</span>
+ <span class="only-thumb tap" id="insert-thumb-btn">👍</span>
+ </div>
+ <div class="chat-input-bar">
+ <button class="emoji-btn tap" id="toggle-emoji-btn" title="최근 이모티콘">👍</button>
+ <input type="text" class="fake-input" id="chat-input" placeholder="메시지 보내기..." autocomplete="off">
+ <button class="send-btn tap" id="chat-send-btn">전송</button>
+ </div>
+ </section>
+ <!-- 6. PHOTOS / GALLERY -->
+ <section class="screen" id="screen-photos">
+ <div class="app-header">
+ <button class="back-btn tap" data-nav="back">‹ 홈</button>
+ <div class="header-title">사진첩 (ProRAW)</div>
+ <div class="header-right">총 894장</div>
+ </div>
+ <div class="app-body">
+ <div class="gallery-summary">
+ <div>
+ <div style="font-size:14px;font-weight:700;">전체 보관함 · 894장</div>
+ <div style="font-size:11.5px;color:var(--text-sub);margin-top:3px;">풍경 감성 사진 0장 · 본인 셀카 0장</div>
+ </div>
+ <div style="font-size:11px;color:var(--atlas-accent);font-weight:700;">142GB / 1TB</div>
+ </div>
+ <div class="section-label">직접 분류한 앨범 (3)</div>
+ <div id="albums-container"></div>
+ <div class="section-label">지우지 않은 기묘한 캡처 (1)</div>
+ <div class="card-list">
+ <div class="list-row tap" id="weird-usagi-row">
+ <div style="display:flex;align-items:center;gap:12px;">
+ <span style="font-size:26px;">🐰</span>
+ <div>
+ <div style="font-size:13.5px;font-weight:600;">치이카와 우사기 야광봉 괴성 짤방</div>
+ <div style="font-size:11.5px;color:var(--text-sub);">일요일 밤 캡처 · 연구하듯 째려보느라 미삭제</div>
+ </div>
+ </div>
+ <span style="color:var(--text-sub);">›</span>
+ </div>
+ </div>
+ </div>
+ </section>
+ <!-- 7. ALBUM DETAIL -->
+ <section class="screen" id="screen-album-detail">
+ <div class="app-header">
+ <button class="back-btn tap" data-nav="back">‹ 앨범</button>
+ <div class="header-title" id="album-detail-title">앨범</div>
+ <div class="header-right" id="album-detail-count"></div>
+ </div>
+ <div class="app-body">
+ <div id="album-detail-desc" style="font-size:12px;color:var(--text-sub);margin-bottom:12px;line-height:1.45;"></div>
+ <div class="photo-grid" id="album-photo-grid"></div>
+ </div>
+ </section>
+ <!-- 8. SAFARI (Tabs, Bookmarks, Search History) -->
+ <section class="screen" id="screen-safari">
+ <div class="app-header">
+ <button class="back-btn tap" data-nav="back">‹ 홈</button>
+ <div class="header-title">Safari</div>
+ <div class="header-right">일반 탭 3</div>
+ </div>
+ <div class="app-body">
+ <div class="safari-url-bar tap" id="safari-bar-tap">
+ <span>🔍 검색 또는 웹사이트 이름 입력</span>
+ <span style="font-size:10px;color:var(--text-sub);">시크릿 해제됨</span>
+ </div>
+ <div class="section-label">열려 있는 탭 (3개)</div>
+ <div id="safari-tabs-list"></div>
+ <div class="section-label">최근 검색어 (시간 역순 · 클릭해 사연 보기)</div>
+ <div class="card-list" id="safari-history-list"></div>
+ <div class="section-label">즐겨찾기 북마크</div>
+ <div class="card-list" id="safari-bookmarks-list"></div>
+ </div>
+ </section>
+ <!-- 9. NOTES (Locked) -->
+ <section class="screen" id="screen-notes">
+ <div class="app-header">
+ <button class="back-btn tap" data-nav="back">‹ 홈</button>
+ <div class="header-title">메모장 🔒</div>
+ <div class="header-right">Face ID</div>
+ </div>
+ <div class="app-body">
+ <div class="section-label">잠금 설정된 개인 메모 (2)</div>
+ <div class="card-list" id="notes-list"></div>
+ <div style="margin-top:14px;" id="note-viewer"></div>
+ </div>
+ </section>
+ <!-- 10. CLOCK / ALARMS -->
+ <section class="screen" id="screen-clock">
+ <div class="app-header">
+ <button class="back-btn tap" data-nav="back">‹ 홈</button>
+ <div class="header-title">알람</div>
+ <div class="header-right">무음 진동</div>
+ </div>
+ <div class="app-body">
+ <div class="section-label">설정된 알람 (스위치 터치 가능)</div>
+ <div class="card-list" id="alarms-list"></div>
+ </div>
+ </section>
+ <!-- 11. PRIVATE CART -->
+ <section class="screen" id="screen-cart">
+ <div class="app-header">
+ <button class="back-btn tap" data-nav="back">‹ 홈</button>
+ <div class="header-title">프라이빗 오더 & 장바구니</div>
+ <div class="header-right">미결제 2건</div>
+ </div>
+ <div class="app-body">
+ <div class="section-label">결제 대기 중인 극비 목록</div>
+ <div id="cart-items-list"></div>
+ </div>
+ </section>
+ <!-- 12. DEVICE SETTINGS & SPECS -->
+ <section class="screen" id="screen-device">
+ <div class="app-header">
+ <button class="back-btn tap" data-nav="back">‹ 홈</button>
+ <div class="header-title">기기 정보 & 보안 설정</div>
+ <div class="header-right">iOS Pro</div>
+ </div>
+ <div class="app-body" id="device-specs-body"></div>
+ </section>
+ <!-- 13. DEDICATED SUB-APP VIEWER (Folder Apps & Camera) -->
+ <section class="screen" id="screen-subapp">
+ <div class="app-header">
+ <button class="back-btn tap" data-nav="back">‹ 뒤로</button>
+ <div class="header-title" id="subapp-title">앱</div>
+ <div class="header-right" id="subapp-badge"></div>
+ </div>
+ <div class="app-body" id="subapp-body"></div>
+ </section>
+ <!-- 14. SILENT PRO CAMERA -->
+ <section class="screen" id="screen-camera">
+ <div class="app-header">
+ <button class="back-btn tap" data-nav="back">‹ 홈</button>
+ <div class="header-title">ProRAW 무음 카메라</div>
+ <div class="header-right">4K · 0dB</div>
+ </div>
+ <div class="app-body" style="display:flex;flex-direction:column;justify-content:space-between;">
+ <div style="flex:1;background:#090b0d;border:1px solid var(--border);border-radius:20px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;position:relative;; color: #ffffff">
+ <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--warning);font-weight:700;">
+ <span>RAW MAX · SHUTTER MUTE</span>
+ <span>AF LOCK: AURÉLIE</span>
+ </div>
+ <div style="text-align:center;color:var(--text-sub);font-size:13px;line-height:1.6;">
+ <div style="font-size:36px;margin-bottom:8px;">🌙🐰🐰🐰</div>
+ 마스터 침실 어둠 속 저조도 초점 고정됨<br>
+ <span style="font-size:11px;color:var(--pink-auri);">(오렐리가 깨지 않도록 무음 연사 모드 활성화)</span>
+ </div>
+ <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-sub);">
+ <span>ISO 400 · 24mm f/1.78</span>
+ <span id="cam-counter">저장소: Hidden Album 직행</span>
+ </div>
+ </div>
+ <div style="padding-top:16px;display:flex;align-items:center;justify-content:space-around;">
+ <button class="pill-btn tap" data-open="screen-photos">사진첩 열기</button>
+ <button class="tap" id="shutter-btn" style="width:66px;height:66px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,0.2);"></button>
+ <button class="pill-btn tap" id="cam-burst-btn">30장 연사</button>
+ </div>
+ </div>
+ </section>
+ </main>
+ <!-- Detail Bottom Sheet Modal -->
+ <div class="detail-modal" id="detail-modal">
+ <div class="detail-sheet">
+ <div class="sheet-handle"></div>
+ <img class="sheet-img" id="sheet-img" alt="">
+ <div class="sheet-tag" id="sheet-tag">DETAIL</div>
+ <div class="sheet-title" id="sheet-title">제목</div>
+ <div class="sheet-body" id="sheet-body">내용</div>
+ <button class="sheet-close-btn tap" id="sheet-close-btn">확인</button>
+ </div>
+ </div>
+ <!-- Bottom Home Indicator -->
+ <nav class="bottom-nav">
+ <button class="home-bar-btn" id="home-indicator-btn" title="홈 화면으로 이동">
+ <div class="home-bar-pill"></div>
+ </button>
+ </nav>
+ </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+ /* ==================== ARCHIVE DATA ==================== */
+ const FOLDERS_DATA = {
+ WORK: {
+ sub: '레이싱 & 텔레메트리 데이터',
+ apps: [
+ { id: 'telemetry', emo: '📈', name: 'ATLAS Telemetry Pro', badge: '사용시간 1위',
+ summary: '아틀라스 팩토리 내부 보안 앱 (#02 프로토타입)',
+ content: '• 최근 열람: R10 오스트리아 본선 28랩 전 구간 브레이킹 포인트 & 코너 탈출 트랙션 비교\n• R11 브르노 사전 노트: Turn 3 범프 구간 리어 채터링 데이터 로드 완료, 프론트 포크 리바운드 -2 클릭 지시됨.\n• 슬릭 타이어 마모도 시뮬레이션 및 웨트 트랙 안정성 맵핑 확인 완료.' },
+ { id: 'mo1timing', emo: '⏱️', name: 'MO1 Official Timing', badge: '알림 OFF',
+ summary: '실시간 섹터 타임 & 라이벌 기록 분석',
+ content: '• 2026 월드 챔피언십 스탠딩: 1위 YVAN STADEL (299 pt / 시즌 6승)\n• R10 오스트리아 Q2 서킷 올타임 랩 레코드: 1:27.6 경신\n• 라이벌 분석 필터: #07 테오 칼데론 브레이킹 진입 궤적 집중 마크 중.' },
+ { id: 'windy', emo: '🌧️', name: 'Windy / RainViewer', badge: '기상 레이더',
+ summary: '유럽 서킷별 시간당 강수·풍속·노면 온도 예측',
+ content: '• 즐겨찾기 핀: Automotodrom Brno (체코) / Le Mans Bugatti / Mugello\n• 브르노 금요일 오후 Pre-Q 시간대 강수 확률 65% 포착.\n• 아침 숲 구역 체감 기온 14~16°C 예상 → 오렐리 캐시미어 스웨터 및 방풍 재킷 필수 지참 근거.' },
+ { id: 'garmin', emo: '⌚', name: 'Garmin Connect', badge: '수면 92점',
+ summary: '심박수 · 수면 패턴 · 훈련 부하 리포트',
+ content: '• 안정 시 심박수: 44 bpm (최상위 엘리트 수준)\n• 좌측 어깨 회전근개·인대 회복 체크: 테이핑 유지 및 고중량 프레스 일시 제한\n• [특이 지표] 만성 불면증으로 50점대에 머물던 수면 점수가 최근 한 달간 오렐리를 품에 안고 자기 시작하면서 평균 92점으로 수직 상승함.' }
+ ]
+ },
+ PRIVATE: {
+ sub: '금융 · 전용기 · 위치 추적 · 스마트홈',
+ apps: [
+ { id: 'ubs', emo: '💳', name: 'UBS & Centurion', badge: '블랙카드',
+ summary: '스위스 프라이빗 뱅킹 & 아멕스 센츄리온 블랙',
+ content: '• 슈타델 가문 본가 신탁 계좌와 완전히 분리된 이반 개인 자산 운용 계좌.\n• 잔액 조회는 거의 하지 않으며 한도 승인 알림 확인용으로만 사용.\n• 최근 승인 내역:\n - 파리 8구 회원제 프라이빗 시네마 라운지 전체 대관\n - 마레 지구 치이카와 공식 팝업 스토어 단독 대관 & 신상품 6박스 싹쓸이 (회사 경비 미처리, 개인 카드 결제).' },
+ { id: 'netjets', emo: '✈️', name: 'NetJets', badge: '전용기 호출',
+ summary: '유럽 라운드 이동 & 극비 휴가 스케줄 제어',
+ content: '• 내일 일정: 2026.08.13 (목) 15:00 Le Mans → Brno (체코) 직항 세팅 완료.\n• 특별 기내식 오더: 레몬 타르트, 유기농 복숭아 주스, 담요 추가 비치 (줄리앙에게 재차 강조함).\n• 지난 기록: 7월 중순 교토 극비 왕복 전세기 / 오스트리아 스필버그 귀환 편.' },
+ { id: 'findmy', emo: '📍', name: 'Find My (나의 찾기)', badge: '일 15회 열람',
+ summary: '오렐리 실시간 위치 & 비밀 에어태그 연동',
+ content: '• [실시간 감지 중 1] Aurélie의 iPhone — 현재 위치: 르망 펜트하우스 마스터 침실 (이반 옆 0m)\n• [실시간 감지 중 2] A. Bag AirTag (오렐리 가방 안감 깊숙이 몰래 넣어 둔 태그) — 르망 펜트하우스 드레스룸\n• 지오펜싱 알림: 본인이 서킷에 나가 있을 때 오렐리가 숙소 반경 10m 밖으로 반 발짝이라도 이동하면 즉시 최고 경보가 울리도록 설정됨.' },
+ { id: 'smarthome', emo: '🏠', name: 'Smart Home (Le Mans)', badge: '23.5°C 고정',
+ summary: '르망 펜트하우스 보안 및 환경 통합 제어',
+ content: '• 현관 및 전용 엘리베이터 홀 이중 도어락: LOCKED (외부인 출입 전면 차단)\n• 현관·복도 보안 CCTV: 24시간 녹화 중\n• 마스터 침실 전동 암막 커튼: 100% 닫힘\n• 실내 항온 시스템: 오렐리 손발이 차가워지지 않도록 연중 23.5°C로 칼같이 고정 (직접 바람 금지 모드).' }
+ ]
+ },
+ MEDIA: {
+ sub: '체스 · 비공개 감시 계정 · 음악 · 영상',
+ apps: [
+ { id: 'chess', emo: '♟️', name: 'Chess.com', badge: 'Blitz 2080',
+ summary: '유일한 개인 취미 · 계정명 YS_02',
+ content: '• 블리츠(3분 초속기) 현재 레이팅: 2080점 (상위 0.5% 고수)\n• 기풍 분석: 타협 없는 극단적 공격형, 상대 킹사이드를 집요하게 부수는 스타일.\n• 최근 대국: 전용기 대기 중 익명 그랜드마스터 후보생 상대로 21수 만에 체크메이트 승.' },
+ { id: 'insta', emo: '👁️', name: 'Instagram (가계정)', badge: '감시 전용',
+ summary: '팔로잉 0 · 게시물 0 비공개 염탐용 계정',
+ content: '• 공식 계정(@yvanstadel, 팔로워 380만)은 홍보팀장 마르크와 매니저 줄리앙이 대행 관리.\n• 이반 본인 폰에는 오직 감시 목적의 유령 계정만 로그인되어 있음.\n• 최근 검색 태그: #YvanStadel #AtlasFactory #RedBullRing — 패독 파파라치 사진 구석에 볼캡과 재킷으로 가린 오렐리의 머리카락 한 올이라도 찍혀 올라오지 않았는지 매일 검열함.' },
+ { id: 'music', emo: '🎵', name: 'Apple Music', badge: '무광고 구독',
+ summary: '드라이빙 록 & 오렐리 수면용 플레이리스트',
+ content: '• [최근 재생 1위] Claude Debussy — Clair de Lune (오렐리 차에 태우거나 재울 때 반복 재생)\n• [최근 재생 2위] Cigarettes After Sex — Sweet / Apocalypse\n• [개인 훈련·운전용] Arctic Monkeys — Baby I\'m Yours, R U Mine? / The Strokes — Someday / Gesaffelstein — Pursuit.' },
+ { id: 'youtube', emo: '▶️', name: 'YouTube Premium', badge: '알고리즘 청정',
+ summary: '온보드 캠 & 프랑스 정통 요리 레시피 전용',
+ content: '• 시청 기록 1: 2026 MO1 R10 Austria GP #02 Onboard Full Lap\n• 시청 기록 2: 브르노 마사리크 서킷 웨트 컨디션 레코드 라인 분석\n• 시청 기록 3: 미슐랭 셰프의 비프 부르기뇽 & 매운맛 잡는 사과 퓨레 카레 베이스 조리법.' }
+ ]
+ },
+ UTILITY: {
+ sub: '번역 · 와인 · 프라이빗 다이닝 (배달앱 미설치)',
+ apps: [
+ { id: 'papago', emo: '🦜', name: 'Papago & DeepL', badge: '신규 설치',
+ summary: '오렐리의 낯선 단어·외국어 즉시 판독용',
+ content: '• 최근 오렐리가 못 알아듣는 외국어나 엉뚱한 표현을 중얼거릴 때 즉시 음성/텍스트로 번역해 확인하기 위해 첫 줄에 배치.\n• 언어 즐겨찾기: 프랑스어 ↔ 영어 외에 한국어 번역 쌍이 슬그머니 상단 고정되어 있음.\n• 기계 번역 결과를 그대로 믿지 않고 반드시 오렐리 본인에게 직접 추궁해 뜻을 재확인함.' },
+ { id: 'michelin', emo: '⭐', name: 'Michelin & Vivino', badge: '전체 대관용',
+ summary: '스폰서 와인 검증 & 독채 레스토랑 물색',
+ content: '• Vivino: 스폰서 만찬용 샴페인·와인 빈티지 체크용 (정작 본인은 주량이 극도로 약해 입만 축임).\n• Michelin Guide: 일반 손님과 동선이 절대 겹치지 않는 프라이빗 룸 또는 통대관 가능 레스토랑 북마크.\n• [참고] Uber Eats 등 배달 앱은 남이 대충 만든 음식의 위생과 온도를 극도로 불신해 아예 설치조차 하지 않음.' }
+ ]
+ }
+ };
+ const CALL_LOGS = [
+ { name: 'Teo Calderón', type: 'missed', badge: '🚫', meta: '차단된 발신자 · 부재중 1건 (벨 울리지 않음)', time: '오늘 20:46',
+ detail: '문자 경고장("브르노 반경 10m 내 접근해 입 털면 아더 머플러에 처박아주겠다")을 받은 테오가 어이없어서 곧장 걸어온 전화. 이반이 직전에 칼같이 차단해 버려 무음 로그만 남았다.' },
+ { name: 'Julien (Manager)', type: 'out', badge: '↗️', meta: '발신 통화 · 42초', time: '어제 16:15',
+ detail: '파리 마레 지구 치이카와 팝업 스토어에서 우사기 신상품 재고를 박스째로 싹쓸이해 르망 펜트하우스로 배송시키라고 지시한 용건 통화.' },
+ { name: 'Aurélie', type: 'auri', badge: '💗', meta: '발신 통화 · 14분 12초 (예외 벨소리 1순위)', time: '08.09 (일) 11:20',
+ detail: '오스트리아 결승 브리핑 도중 오렐리가 슬립+가디건 차림 손키스 셀카를 보내오자 즉시 복도로 나가 걸었던 단속 전화. 옷 여미라는 잔소리는 3분 만에 끝났으나, 통화 말미에 오렐리의 숨소리를 가만히 듣느라 14분을 넘겼다.' },
+ { name: 'Oscar', type: 'missed', badge: '✖️', meta: '수신 거절 (1초 컷)', time: '08.08 (토) 17:04',
+ detail: '오스트리아 스튜어드 조사실 출석 직전, 오렐리에게 폰을 맡기던 순간 걸려온 친형 오스카 슈타델의 전화. 보자마자 1초 만에 거절 버튼을 눌러 끊고 방해금지를 걸었다.' },
+ { name: 'Estelle Stadel', type: 'in', badge: '↙️', meta: '수신 통화 · 3분 05초', time: '08.05 (수) 19:30',
+ detail: '어머니 에스텔의 안부 전화. "오렐리는 내 옆에서 잘 먹고 잘 지내니까 에페르네 본가로 부를 생각 마세요."라고 철벽 치고 마무리함.' },
+ { name: 'Laurent (ATLAS)', type: 'in', badge: '🔧', meta: '수신 통화 · 1분 18초', time: '08.05 (수) 14:10',
+ detail: '크루 치프 로랑의 오스트리아 및 체코 브르노 기어비 세팅 사전 보고.' }
+ ];
+ const CHATS = {
+ aurelie: {
+ id: 'aurelie',
+ pinned: true,
+ name: 'Aurélie',
+ avatar: '💮',
+ profileDesc: '프로필 사진: 오렐리가 찍어 둔 르망 펜트하우스 테라스의 흰 수국 화분',
+ status: '고정됨 · 알림 1순위',
+ date: '화 14:40',
+ preview: '스크린 속 노란 토끼 그만 쳐다보고 뒤돌아봐. 3초 준다.',
+ unread: 0,
+ messages: [
+ { day: '2026년 8월 9일 일요일 (오스트리아 GP 결승 당일)' },
+ { from: 'them', photo: '📸 [사진 1장] 어깨가 살짝 드러난 슬립 위에 가디건을 걸치고 손키스를 날리는 오렐리의 셀카', text: '', time: '일 11:19' },
+ { sys: '📞 음성통화 발신 연결 · 14분 12초 통화 종료' },
+ { from: 'me', text: '옷 단추 끝까지 잠갔는지 다시 찍어서 보내.', time: '일 11:35 · 읽음' },
+ { from: 'them', photo: '📸 [사진 1장] 하얀 오리털 이불을 코밑까지 폭 뒤집어쓰고 연하늘색 눈만 내민 사진', text: '숨었어요.', time: '일 11:36' },
+ { from: 'me', text: '착하네. 냉장고 중간 칸에 수프 데워 먹고 TV 틀어 놔. 2시에 보자.', time: '일 11:37 · 읽음' },
+ { from: 'them', text: '다치지 말고 와요. 기다릴게요.', time: '일 11:38' },
+ { day: '2026년 8월 11일 화요일 (파리 8구 프라이빗 시네마 무릎 위)' },
+ { from: 'me', text: '스크린 속 노란 토끼 그만 쳐다보고 뒤돌아봐. 3초 준다.', time: '화 14:40 · 읽음' }
+ ]
+ },
+ julien: {
+ id: 'julien',
+ pinned: false,
+ name: 'Julien (Manager)',
+ avatar: '🕴️',
+ profileDesc: '상태메시지: Available 24/7',
+ status: 'Available 24/7',
+ date: '수 14:25',
+ preview: '내 블랙카드로 긁었으니까 회사 경비 올리지 말고 입 다물어.',
+ unread: 0,
+ messages: [
+ { day: '2026년 8월 11일 화요일' },
+ { from: 'me', text: '트렁크에 안심 최상급 600g, 일본 고형 카레(제일 순한 맛 2통, 매운맛 1통), 플레인 요거트, 생망고 4개 실어 놔. 유기농으로.', time: '화 15:12 · 읽음' },
+ { day: '2026년 8월 12일 수요일' },
+ { from: 'them', text: '...카레요? 이반, 해킹당한 거 아니죠? 일단 파리 봉마르셰 식품관 털어서 아이스박스에 실어 뒀습니다. 그리고 마레 지구 팝업 스토어 재고 박스 6개는 오늘 오후 르망에 도착합니다. 영수증 처리 항목을 도저히 못 적겠는데 ‘개인 훈련 장비’로 올릴까요?', time: '수 14:20' },
+ { from: 'me', text: '내 블랙카드로 긁었으니까 회사 경비 올리지 말고 입 다물어.', time: '수 14:25 · 읽음' }
+ ]
+ },
+ laurent: {
+ id: 'laurent',
+ pinned: false,
+ name: 'Laurent (ATLAS Crew)',
+ avatar: '🔧',
+ profileDesc: '상태메시지: Torque before talk.',
+ status: '크루 치프',
+ date: '수 10:02',
+ preview: '👍',
+ unread: 0,
+ messages: [
+ { day: '2026년 8월 12일 수요일' },
+ { from: 'them', text: '브르노 기어비 시트 올렸다. 2단 살짝 짧게, 6단은 오스트리아보다 한 톱니 길게. 프론트 포크 리바운드 -2 클릭도 반영 완료.', time: '수 09:58' },
+ { from: 'them', text: '확인했으면 평소처럼 👍만 보내라. 문장 기대 안 한다.', time: '수 09:59' },
+ { from: 'me', text: '👍', time: '수 10:02 · 읽음' }
+ ]
+ },
+ marc: {
+ id: 'marc',
+ pinned: false,
+ name: 'Marc (PR)',
+ avatar: '📣',
+ profileDesc: '상태메시지: 380만 팔로워의 노예',
+ status: '홍보팀장',
+ date: '월 18:30',
+ preview: '싫어.',
+ unread: 0,
+ messages: [
+ { day: '2026년 8월 10일 월요일' },
+ { from: 'them', text: '이반, 오스트리아 우승 기념 스토리 딱 하나만요. 셀카 아니어도 돼요. 헬멧이라도. 손이라도.', time: '월 18:12' },
+ { from: 'them', text: '그리고 어제 패독에서 같이 있던 볼캡 쓴 분… 누구냐고 DM이 200개 넘게 와 있어요.', time: '월 18:14' },
+ { from: 'me', text: '싫어.', time: '월 18:30 · 읽음' },
+ { from: 'me', text: '그 사진 올린 계정 전부 리스트로 뽑아서 보내. 법무팀 cc.', time: '월 18:31 · 읽음' }
+ ]
+ },
+ estelle: {
+ id: 'estelle',
+ pinned: false,
+ name: 'Maman',
+ avatar: '🥂',
+ profileDesc: '프로필 사진: 에페르네 본가 포도밭',
+ status: '에스텔 슈타델',
+ date: '08.05',
+ preview: '시즌 끝나고.',
+ unread: 0,
+ messages: [
+ { day: '2026년 8월 5일 수요일' },
+ { from: 'them', text: '전화로 말한 거 다시 적어 둔다. 오렐리 데리고 에페르네 한 번 와. 빈티지 셀러 정리했어.', time: '수 19:40' },
+ { from: 'them', text: '걔 좋아하는 복숭아 타르트도 할 줄 알아, 엄마도.', time: '수 19:41' },
+ { from: 'me', text: '시즌 끝나고.', time: '수 20:02 · 읽음' }
+ ]
+ },
+ oscar: {
+ id: 'oscar',
+ pinned: false,
+ archived: true,
+ name: 'Oscar Stadel',
+ avatar: '🎩',
+ profileDesc: '친형 · 슈타델 그룹 부사장',
+ status: '영구 음소거',
+ date: '08.08',
+ preview: '아버지가 이번 주말 에페르네에서 보자신다. 그 애도 데려오라고.',
+ unread: 3,
+ messages: [
+ { day: '2026년 8월 8일 토요일' },
+ { from: 'them', text: '전화 왜 끊어.', time: '토 17:05' },
+ { from: 'them', text: '조사실 들어간다며. 또 사고 쳤냐.', time: '토 17:06' },
+ { from: 'them', text: '아버지가 이번 주말 에페르네에서 보자신다. 그 애도 데려오라고.', time: '토 17:20' }
+ ]
+ },
+ paddock: {
+ id: 'paddock',
+ pinned: false,
+ archived: true,
+ name: 'MO1 Riders Paddock (24)',
+ avatar: '🏍️',
+ profileDesc: '라이더 단톡방 · 강제 초대됨',
+ status: '영구 음소거',
+ date: '오늘 21:02',
+ preview: 'Teo: 슈타델 문자 캡처 떴다 ㅋㅋㅋㅋ 아더 머플러래',
+ unread: '999+',
+ messages: [
+ { day: '2026년 8월 12일 수요일' },
+ { from: 'them', sender: 'Teo Calderón', text: '슈타델 문자 캡처 떴다 ㅋㅋㅋㅋ 아더 머플러래', time: '수 21:02' },
+ { from: 'them', sender: 'Marco Bellini', text: '이반 이 방 읽긴 하냐?', time: '수 21:03' },
+ { from: 'them', sender: 'Kenji Arai', text: '안 읽어. 3년째 1 안 사라짐.', time: '수 21:03' }
+ ]
+ },
+ teo: {
+ id: 'teo',
+ pinned: false,
+ archived: true,
+ blocked: true,
+ name: 'Teo Calderón',
+ avatar: '🚫',
+ profileDesc: '#07 · 차단됨',
+ status: '차단됨',
+ date: '오늘 20:41',
+ preview: '브르노 반경 10m 내 접근해 입 털면 아더 머플러에 처박아주겠다.',
+ unread: 0,
+ messages: [
+ { day: '2026년 8월 12일 수요일' },
+ { from: 'them', text: '오스트리아 패독에서 봤다? 네 옆에 볼캡. 인사 좀 시켜주지 그래, 챔피언.', time: '수 20:38' },
+ { from: 'me', text: '브르노 반경 10m 내 접근해 입 털면 아더 머플러에 처박아주겠다.', time: '수 20:41 · 읽음' },
+ { sys: '🚫 이 연락처를 차단했습니다' }
+ ]
+ }
+ };
+ CHATS.aurelie.app = 'imessage';
+ CHATS.julien.app = 'whatsapp';
+ CHATS.laurent.app = 'whatsapp';
+ CHATS.marc.app = 'whatsapp';
+ CHATS.estelle.app = 'imessage';
+ CHATS.oscar.app = 'imessage';
+ CHATS.paddock.app = 'whatsapp';
+ CHATS.teo.app = 'imessage';
+
+ const AURELIE_REPLIES = [
+ '돌아봤어요. 이제 뭐요?',
+ '3초 지났는데요… 💮',
+ '토끼보다 이반이 더 시끄러워요.',
+ '알았어요, 알았어요. 스웨터 챙겼어요.',
+ '카레 순한 맛 맞죠? 매운 거 넣으면 안 먹을 거예요.',
+ '일찍 와요. 기다릴게요.'
+ ];
+
+ const ALBUMS = [
+ { id: 'hidden', hidden: true, emo: '🔒', name: '숨겨진 앨범 · A.', count: 612,
+ desc: 'Face ID 이중 잠금 · iCloud 공유/동기화 전부 OFF · 무음 셔터 사진 전용. 본인이 찍힌 사진은 0장.',
+ photos: [
+ { emo: '🐰', img: 'photos/sleep.jpg', title: '우사기 인형 끌어안고 잠든 옆모습', tag: '르망 · 새벽 02:14 · 무음', fav: true, detail: '불면증 때문에 깨어 있다가 찍은 사진. 인형 귀가 오렐리 턱 밑에 눌려 있다. 같은 구도로 47장 연사, 한 장도 안 지움.' },
+ { emo: '🎋', img: 'wallpaper.jpg', title: '대나무숲, 유카타 소매 끝으로 내 손가락을 잡은 손', tag: 'Kyoto · 7월 · 잠금화면 원본', fav: true, detail: '홈 화면 배경의 원본. 얼굴 대신 소매와 손가락만 남기고 크롭했다. 원본은 여기에만 있다.' },
+ { emo: '🍋', img: 'photos/tart.jpg', title: '레몬 타르트 첫 입에 눈 동그래진 순간', tag: '전용기 기내 · 7월', fav: false, detail: '이후 기내식 오더에 레몬 타르트가 고정됐다. 줄리앙에게 세 번 강조함.' },
+ { emo: '🧣', img: 'photos/sweater.jpg', title: '캐시미어 스웨터 소매가 손등까지 덮인 손', tag: '르망 테라스', fav: false, detail: '본인 스웨터를 입혀 놓고 찍은 사진. 사이즈가 맞지 않아 소매가 손등까지 덮인 게 포인트.\n\n손만 찍으려다 렌즈를 눈치챈 오렐리가 머그 너머로 빤히 쳐다보는 바람에 얼굴까지 들어갔다. 지우지 않았다.' },
+ { emo: '💮', img: 'photos/hydrangea.jpg', title: '테라스 흰 수국에 물 주다 돌아본 순간', tag: '르망 펜트하우스', fav: true, detail: '오렐리 프로필 사진 속 그 수국. 이반은 이 화분 위치를 옮긴 적이 없다.\n\n뒷모습만 찍으려 했는데 셔터 직전에 바람이 불었고, 머리카락을 넘기며 어깨 너머로 돌아봤다.' },
+ { emo: '🎬', img: 'photos/cinema.jpg', title: '스크린 대신 노란 토끼만 보는 얼굴', tag: '파리 8구 · 08.11', fav: false, detail: '프라이빗 시네마 전체 대관 당일. "3초 준다" 메시지 직전에 찍힘.' }
+ ] },
+ { id: 'track', emo: '🏁', name: 'Track Data', count: 241,
+ desc: '브레이킹 마커 · 노면 · 타이어 마모 · 연석 상태. 감성 0%.',
+ photos: [
+ { emo: '🛞', title: '리어 슬릭 마모 패턴 (R10 28랩 후)', tag: 'Spielberg · 08.09', detail: '좌측 숄더 그레이닝. 로랑에게 바로 전송.' },
+ { emo: '🚧', title: 'Brno Turn 3 범프 구간 노면', tag: '2025 시즌 아카이브', detail: '리어 채터링 원인 구간. 올해 재포장 여부 확인 필요.' },
+ { emo: '🏁', title: '브레이킹 마커 150m 보드 위치', tag: 'Mugello', detail: '마커 기준 7m 늦게 브레이크. 기록용.' },
+ { emo: '🌧️', title: '웨트 레이스 라인 물 고임', tag: 'Le Mans Bugatti', detail: '빗물이 빠지지 않는 에이펙스 안쪽 위치 표시.' }
+ ] },
+ { id: 'docs', emo: '🧾', name: '서류 · 영수증', count: 41,
+ desc: '스튜어드 출석 통지, 의료 체크, 영수증. 줄리앙에게 보내고 바로 잊는 용도.',
+ photos: [
+ { emo: '📄', title: '오스트리아 스튜어드 조사실 출석 통지', tag: '08.08 · 경고 처분', detail: '결과: 경고 1회. 그랑프리 결과에는 영향 없음.' },
+ { emo: '🩺', title: '좌측 어깨 회전근개 MRI 소견서', tag: '07.28', detail: '테이핑 유지, 고중량 프레스 일시 제한.' },
+ { emo: '🧾', title: '치이카와 팝업 스토어 영수증 (6박스)', tag: '파리 마레 · 08.11', detail: '개인 카드 결제. 회사 경비 처리 금지 지시 완료.' },
+ { emo: '🎟️', title: '프라이빗 시네마 전체 대관 확인서', tag: '파리 8구 · 08.11', detail: '상영작: 노란 토끼가 나오는 애니메이션 극장판. 선택권은 이반에게 없었다.' }
+ ] }
+ ];
+
+ const SAFARI_TABS = [
+ { domain: 'rainviewer.com', title: 'Brno 금요일 시간별 강수 레이더', sub: '14:00–17:00 강수 65% · 숲 구역 체감 14°C', detail: '15분마다 새로고침. Pre-Q 세션과 오렐리 패독 이동 시간이 겹치는지 확인하는 용도.' },
+ { domain: 'cuisine.fr', title: '처음 만드는 일본식 카레 — 순한 맛 고르는 법', sub: '사과 퓨레 · 꿀 · 요거트로 매운맛 잡기', detail: '내일 09:30 재료 손질 알람과 연결된 탭. "매운맛 1통"은 본인용, 오렐리 접시에는 절대 섞지 않을 것.' },
+ { domain: 'ryokan-kyoto.jp', title: '아라시야마 프라이빗 독채 료칸 — 시즌 종료 후 예약', sub: '11월 단풍 · 전 객실 통대관 문의', detail: '7월 교토 극비 여행 재방문 계획. 날짜는 시즌 최종전 다음 날로 비워 둠.' }
+ ];
+ const SAFARI_HISTORY = [
+ { q: '카레 순한맛 매운맛 섞으면', time: '오늘 21:12', detail: '결론: 섞지 않는다. 냄비를 두 개 쓴다.' },
+ { q: '우사기 야광봉 소리 왜 지르는지', time: '일 23:48', detail: '오렐리가 화면 보고 따라 웃길래 검색. 이해는 실패했지만 짤방은 저장함.' },
+ { q: '캐시미어 스웨터 여성 XS 방풍', time: '토 09:10', detail: '브르노 아침 숲 기온 대비. 같은 디자인 3색 주문.' },
+ { q: '연하늘색 눈 햇빛 민감 선글라스', time: '08.06', detail: '패독 햇빛이 강하다고 오렐리가 눈을 찡그려서 검색.' },
+ { q: '방돔 광장 맞춤 반지 제작 기간', time: '08.03', detail: '평균 6–8주. 장바구니 미결제 항목과 연결됨.' }
+ ];
+ const SAFARI_BOOKMARKS = [
+ { emo: '🏍️', name: 'MO1 Live Timing', detail: '세션 중에는 앱 대신 브라우저로 섹터 타임 확인.' },
+ { emo: '♟️', name: 'Lichess 퍼즐 · 매일 1문제', detail: '전용기 이륙 전 루틴.' },
+ { emo: '🍳', name: '르 코르동 블루 기초 레시피', detail: '오렐리와 지내기 시작한 뒤 추가된 유일한 요리 북마크.' }
+ ];
+
+ const NOTES = [
+ { id: 'a-manual', emo: '💮', title: 'A. — 절대 잊지 말 것', date: '08.11 수정',
+ lines: [
+ '매운 거 못 먹음. 카레는 제일 순한 맛, 사과 퓨레 추가.',
+ '손발이 금방 차가워짐 → 실내 23.5°C, 직접 바람 금지.',
+ '좋아하는 것: 레몬 타르트, 유기농 복숭아 주스, 흰 수국, 노란 토끼.',
+ '잘 때 Clair de Lune 틀어 주면 10분 안에 잠듦.',
+ '모르는 단어 중얼거리면 번역기 돌리지 말고 직접 물어볼 것.',
+ '사진 찍힐 때 볼캡 꼭 씌우기. 패독 카메라 위치 확인.'
+ ] },
+ { id: 'brno-pack', emo: '🧳', title: 'R11 Brno — 짐 리스트', date: '오늘 20:30',
+ lines: [
+ '오렐리: 캐시미어 스웨터 3, 방풍 재킷, 담요, 볼캡, 선글라스.',
+ '기내: 레몬 타르트, 복숭아 주스, 담요 추가 (줄리앙 확인 완료).',
+ '본인: 어깨 테이핑, 레인 바이저, 헬멧 2.',
+ '우사기 인형 — 오렐리 몰래 캐리어에 넣었음. 들키면 부정할 것.'
+ ] }
+ ];
+
+ const ALARMS = [
+ { time: '06:00', label: '아침 훈련 · 코어 & 심폐', on: true },
+ { time: '09:30', label: '카레 재료 손질 (오렐리 깨기 전)', on: true },
+ { time: '13:30', label: '르망 출발 준비 · 전용기 15:00', on: true },
+ { time: '23:00', label: '오렐리 취침 · Clair de Lune', on: true },
+ { time: '07:00', label: '(구) 불면증 수면 측정', on: false }
+ ];
+
+ const CART = [
+ { emo: '💍', name: '맞춤 반지 — 내측 각인 “A.”', price: '가격 문의 (비공개)', meta: '파리 방돔 광장 하이주얼리 아틀리에 · 제작 6–8주',
+ detail: '사이즈는 오렐리가 잠든 사이 실로 재서 기록함. 결제 버튼까지 눌렀다가 7번 취소. 시즌 최종전 이후로 미뤄 둔 상태.' },
+ { emo: '🐰', name: '우사기 대형 인형 (한정판) + 야광봉 세트', price: '€ 189', meta: '치이카와 공식 온라인 · 재입고 알림 대기',
+ detail: '팝업 스토어에서 유일하게 품절이었던 품목. 재입고 알림 3개 기기에 설정.' }
+ ];
+
+ const DEVICE_SECTIONS = [
+ { label: '기기', rows: [
+ ['모델', 'iPhone 17 Pro · 딥 그레이'], ['저장 공간', '142GB 사용 / 1TB'], ['케이스', '아라미드 카본 파이버'],
+ ['화면', '프라이버시 글래스 (측면 시야 차단)'], ['배터리 성능', '최대 용량 100%']
+ ] },
+ { label: '보안', toggles: [
+ ['Face ID 잠금', true], ['메모·숨겨진 앨범 이중 잠금', true], ['잠금 화면 알림 미리보기', false],
+ ['iCloud 사진 공유', false], ['위치 공유 (오렐리에게만)', true]
+ ] },
+ { label: '방해 금지 예외 (4인)', rows: [
+ ['1순위 · 벨소리', 'Aurélie'], ['2순위', 'Julien (Manager)'], ['3순위', 'Laurent (ATLAS)'], ['4순위', 'Maman']
+ ] },
+ { label: '알림', rows: [
+ ['빨간 배지', '전 앱 OFF'], ['사운드', '365일 진동'], ['방해 금지', '상시 ON']
+ ] }
+ ];
+
+ /* ==================== HELPERS ==================== */
+ const $ = (s) => document.querySelector(s);
+ const screens = Array.from(document.querySelectorAll('.screen'));
+ const stack = [];
+ let current = 'screen-lock';
+ let pin = '';
+ let secureUnlocked = false;
+ let currentChat = null;
+ let currentFilter = 'all';
+ let toastTimer = null;
+
+ function toast(msg) {
+ const t = $('#toast-banner');
+ t.textContent = msg;
+ t.classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+ }
+ function openSheet(tag, title, body, img) {
+ const si = $('#sheet-img');
+ if (img) { si.src = img; si.alt = title; si.classList.add('show'); }
+ else { si.removeAttribute('src'); si.classList.remove('show'); }
+ $('.detail-sheet').scrollTop = 0;
+ $('#sheet-tag').textContent = tag;
+ $('#sheet-title').textContent = title;
+ $('#sheet-body').textContent = body;
+ $('#detail-modal').classList.add('active');
+ }
+ function closeSheet() { $('#detail-modal').classList.remove('active'); }
+ function show(id) {
+ screens.forEach(s => s.classList.toggle('active', s.id === id));
+ current = id;
+ const body = document.getElementById(id).querySelector('.app-body');
+ if (body && id !== 'screen-chatroom') body.scrollTop = 0;
+ }
+ function openScreen(id, opts) {
+ if (!document.getElementById(id) || id === current) return;
+ if (id === 'screen-messenger') renderMessenger((opts && opts.filter) || 'all');
+ closeFolder();
+ stack.push(current);
+ show(id);
+ }
+ function back() {
+ let prev = stack.pop();
+ if (!prev || prev === 'screen-lock') prev = 'screen-home';
+ if (prev === 'screen-messenger') renderMessenger(currentFilter);
+ show(prev);
+ }
+ function goHome() {
+ if (current === 'screen-lock') return;
+ stack.length = 0;
+ closeFolder();
+ closeSheet();
+ show('screen-home');
+ }
+ function lockNow() {
+ stack.length = 0;
+ secureUnlocked = false;
+ closeFolder();
+ closeSheet();
+ resetPin();
+ $('#passcode-msg').textContent = 'Face ID 또는 암호 입력';
+ show('screen-lock');
+ }
+
+ /* ==================== CLOCK ==================== */
+ const startReal = Date.now();
+ const startMin = 21 * 60 + 30;
+ function tick() {
+ const m = (startMin + Math.floor((Date.now() - startReal) / 60000)) % 1440;
+ const s = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+ ['#status-time', '#lock-clock', '#home-widget-time'].forEach(q => { $(q).textContent = s; });
+ }
+ tick();
+ setInterval(tick, 5000);
+
+ /* ==================== LOCK SCREEN ==================== */
+ const dots = Array.from(document.querySelectorAll('#pin-dots .pin-dot'));
+ function renderDots(err) {
+ dots.forEach((d, i) => {
+ d.classList.toggle('filled', !err && i < pin.length);
+ d.classList.toggle('error', !!err);
+ });
+ }
+ function resetPin() { pin = ''; renderDots(); }
+ function unlock() {
+ $('#passcode-msg').textContent = '잠금 해제됨';
+ setTimeout(() => { resetPin(); stack.length = 0; show('screen-home'); }, 180);
+ }
+ function pressDigit(d) {
+ if (pin.length >= 6) return;
+ pin += d;
+ renderDots();
+ if (pin.length === 6) {
+ if (pin === '060501') {
+ unlock();
+ } else {
+ renderDots(true);
+ $('#passcode-msg').textContent = '암호가 틀렸습니다';
+ $('#pin-dots').animate([
+ { transform: 'translateX(0)' }, { transform: 'translateX(-10px)' }, { transform: 'translateX(10px)' },
+ { transform: 'translateX(-6px)' }, { transform: 'translateX(0)' }
+ ], { duration: 360 });
+ setTimeout(() => { resetPin(); $('#passcode-msg').textContent = 'Face ID 또는 암호 입력'; }, 700);
+ }
+ }
+ }
+ function faceId() {
+ $('#passcode-msg').textContent = 'Face ID 스캔 중…';
+ setTimeout(unlock, 650);
+ }
+
+ /* ==================== FOLDERS ==================== */
+ function openFolder(key) {
+ const f = FOLDERS_DATA[key];
+ if (!f) return;
+ $('#folder-modal-title').textContent = key;
+ $('#folder-modal-sub').textContent = f.sub;
+ $('#folder-modal-grid').innerHTML = f.apps.map(a =>
+ `<div class="folder-app-btn tap" data-subapp="${key}:${a.id}"><span class="f-emo">${a.emo}</span><span class="f-name">${a.name}</span></div>`
+ ).join('');
+ $('#folder-modal').classList.add('active');
+ }
+ function closeFolder() { $('#folder-modal').classList.remove('active'); }
+ function openSubapp(ref) {
+ const [key, id] = ref.split(':');
+ const a = FOLDERS_DATA[key].apps.find(x => x.id === id);
+ if (!a) return;
+ $('#subapp-title').textContent = a.name;
+ $('#subapp-badge').textContent = a.badge || '';
+ const lines = a.content.split('\n').map(l => {
+ if (/^\s+-/.test(l)) return `<div class="note-bullet" style="margin-left:14px;border-left-color:var(--pink-auri);">${l.replace(/^\s+-\s*/, '')}</div>`;
+ return `<div class="note-bullet">${l.replace(/^•\s*/, '')}</div>`;
+ }).join('');
+ $('#subapp-body').innerHTML =
+ `<div class="gallery-summary"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:30px;">${a.emo}</span><div><div style="font-size:14px;font-weight:700;">${a.name}</div><div style="font-size:11.5px;color:var(--text-sub);margin-top:3px;">${a.summary}</div></div></div></div>
+ <div class="section-label">최근 기록</div><div class="note-paper">${lines}</div>`;
+ openScreen('screen-subapp');
+ }
+
+ /* ==================== PHONE ==================== */
+ $('#call-log-list').innerHTML = CALL_LOGS.map((c, i) => {
+ const cls = c.type === 'missed' ? 'missed' : (c.type === 'auri' ? 'auri-highlight' : '');
+ return `<div class="call-item tap" data-call="${i}"><div class="call-left"><div class="call-badge">${c.badge}</div><div style="min-width:0;"><div class="call-name ${cls}">${c.name}</div><div class="call-meta">${c.meta}</div></div></div><div class="call-time">${c.time}</div></div>`;
+ }).join('');
+
+ /* ==================== MESSENGER ==================== */
+ function chatRow(c) {
+ return `<div class="chat-row tap" data-chat="${c.id}"><div class="avatar">${c.avatar}${c.pinned ? '<span class="pin-tag">📌</span>' : ''}</div><div class="chat-info"><div class="chat-top-line"><span class="chat-title">${c.name}</span><span class="chat-date">${c.date}</span></div><div class="chat-preview-line"><span class="chat-preview"></span>${c.unread ? `<span class="unread-muted">${c.unread}</span>` : ''}</div></div></div>`;
+ }
+ function fillList(sel, list) {
+ const box = $(sel);
+ if (!list.length) { box.innerHTML = '<div class="list-row" style="font-size:12px;color:var(--text-sub);">대화 없음</div>'; return; }
+ box.innerHTML = list.map(chatRow).join('');
+ box.querySelectorAll('.chat-row').forEach((row, i) => { row.querySelector('.chat-preview').textContent = list[i].preview; });
+ }
+ function renderMessenger(filter) {
+ currentFilter = filter;
+ const all = Object.values(CHATS).filter(c => filter === 'all' || c.app === filter);
+ $('#messenger-header-title').textContent = filter === 'imessage' ? '메시지 (iMessage)' : 'WhatsApp & iMessage';
+ fillList('#pinned-chat-list', all.filter(c => c.pinned));
+ fillList('#regular-chat-list', all.filter(c => !c.pinned && !c.archived));
+ fillList('#archived-chat-list', all.filter(c => c.archived));
+ }
+ function renderChat() {
+ const c = CHATS[currentChat];
+ const box = $('#chatroom-messages');
+ box.innerHTML = '';
+ const profile = document.createElement('div');
+ profile.className = 'chat-day-divider';
+ profile.textContent = c.profileDesc;
+ box.appendChild(profile);
+ c.messages.forEach(m => {
+ if (m.day) {
+ const d = document.createElement('div'); d.className = 'chat-day-divider'; d.textContent = m.day; box.appendChild(d); return;
+ }
+ if (m.sys) {
+ const s = document.createElement('div'); s.className = 'sys-call-pill'; s.textContent = m.sys; box.appendChild(s); return;
+ }
+ const wrap = document.createElement('div');
+ wrap.className = 'bubble-wrap ' + m.from;
+ if (m.from === 'them') {
+ const n = document.createElement('div'); n.className = 'sender-name'; n.textContent = m.sender || c.name; wrap.appendChild(n);
+ }
+ const b = document.createElement('div');
+ b.className = 'bubble';
+ if (m.photo) {
+ const card = document.createElement('div');
+ card.className = 'bubble-photo-card';
+ card.innerHTML = '<span class="bp-ico">🖼️</span><span class="bp-desc"></span>';
+ card.querySelector('.bp-desc').textContent = m.photo;
+ b.appendChild(card);
+ }
+ if (m.text) b.appendChild(document.createTextNode(m.text));
+ wrap.appendChild(b);
+ const meta = document.createElement('div'); meta.className = 'bubble-meta'; meta.textContent = m.time || ''; wrap.appendChild(meta);
+ box.appendChild(wrap);
+ });
+ const sc = $('#chatroom-scroll');
+ requestAnimationFrame(() => { sc.scrollTop = sc.scrollHeight; });
+ }
+ function openChat(id) {
+ currentChat = id;
+ const c = CHATS[id];
+ $('#chatroom-title').textContent = c.name;
+ $('#chatroom-status').textContent = c.status;
+ $('#chat-input').value = '';
+ $('#emoji-popover').classList.remove('show');
+ renderChat();
+ openScreen('screen-chatroom');
+ }
+ function nowLabel() { return $('#status-time').textContent; }
+ function sendMessage() {
+ const input = $('#chat-input');
+ const text = input.value.trim();
+ if (!text || !currentChat) return;
+ const c = CHATS[currentChat];
+ if (c.blocked) { toast('🚫 차단된 연락처입니다. 차단을 해제할 생각은 없습니다.'); return; }
+ c.messages.push({ from: 'me', text, time: '방금 ' + nowLabel() + ' · 전송됨' });
+ c.preview = text; c.date = nowLabel(); c.unread = 0;
+ input.value = '';
+ $('#emoji-popover').classList.remove('show');
+ renderChat();
+ let reply = null;
+ if (currentChat === 'aurelie') reply = AURELIE_REPLIES[Math.floor(Math.random() * AURELIE_REPLIES.length)];
+ else if (currentChat === 'julien') reply = '알겠습니다. (또 뭐 사셨어요?)';
+ else if (currentChat === 'laurent') reply = '…웬일로 문장이냐.';
+ else if (currentChat === 'marc') reply = '!!! 이반이 답장을?? 캡처해 둘게요.';
+ else if (currentChat === 'estelle') reply = '그래, 오렐리한테 안부 전해.';
+ if (reply) {
+ const target = currentChat;
+ setTimeout(() => {
+ CHATS[target].messages.push({ from: 'them', text: reply, time: '방금 ' + nowLabel() });
+ CHATS[target].preview = reply;
+ if (currentChat === target && current === 'screen-chatroom') renderChat();
+ else toast(CHATS[target].name + ': ' + reply);
+ }, 1400);
+ }
+ }
+
+ /* ==================== PHOTOS ==================== */
+ function renderAlbums() {
+ $('#albums-container').innerHTML = ALBUMS.map(a =>
+ `<div class="album-card tap ${a.hidden ? 'hidden-album' : ''}" data-album="${a.id}"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:26px;">${a.emo}</span><div><div style="font-size:14px;font-weight:700;${a.hidden ? 'color:var(--pink-auri);' : ''}">${a.name}</div><div style="font-size:11.5px;color:var(--text-sub);margin-top:2px;">${a.count}장${a.hidden ? ' · Face ID' : ''}</div></div></div><span style="color:var(--text-sub);">›</span></div>`
+ ).join('');
+ }
+ renderAlbums();
+ let currentAlbum = null;
+ function openAlbum(id) {
+ const a = ALBUMS.find(x => x.id === id);
+ if (!a) return;
+ const go = () => {
+ currentAlbum = a;
+ $('#album-detail-title').textContent = a.name;
+ $('#album-detail-count').textContent = a.count + '장';
+ $('#album-detail-desc').textContent = a.desc;
+ $('#album-photo-grid').innerHTML = a.photos.map((p, i) => p.img
+ ? `<div class="photo-tile has-img tap" data-photo="${i}" style="background-image:url('${p.img}')">${p.fav ? '<span class="fav-heart">♥</span>' : ''}<div class="pt-cap"><div class="pt-title">${p.title}</div><div class="pt-tag">${p.tag}</div></div></div>`
+ : `<div class="photo-tile tap" data-photo="${i}">${p.fav ? '<span class="fav-heart">♥</span>' : ''}<div class="pt-emo">${p.emo}</div><div><div class="pt-title">${p.title}</div><div class="pt-tag">${p.tag}</div></div></div>`
+ ).join('');
+ openScreen('screen-album-detail');
+ };
+ if (a.hidden && !secureUnlocked) {
+ toast('Face ID 인증 중…');
+ setTimeout(() => { secureUnlocked = true; toast('🔓 인증됨 · 숨겨진 앨범'); go(); }, 700);
+ } else go();
+ }
+
+ /* ==================== SAFARI ==================== */
+ $('#safari-tabs-list').innerHTML = SAFARI_TABS.map((t, i) =>
+ `<div class="tab-card tap" data-tab="${i}"><div class="tab-domain">${t.domain}</div><div class="tab-title">${t.title}</div><div class="tab-sub">${t.sub}</div></div>`
+ ).join('');
+ $('#safari-history-list').innerHTML = SAFARI_HISTORY.map((h, i) =>
+ `<div class="list-row tap" data-history="${i}"><span style="font-size:13px;">🔍 ${h.q}</span><span style="font-size:11px;color:var(--text-sub);flex-shrink:0;">${h.time}</span></div>`
+ ).join('');
+ $('#safari-bookmarks-list').innerHTML = SAFARI_BOOKMARKS.map((b, i) =>
+ `<div class="list-row tap" data-bookmark="${i}"><span style="font-size:13px;">${b.emo} ${b.name}</span><span style="color:var(--text-sub);">›</span></div>`
+ ).join('');
+
+ /* ==================== NOTES ==================== */
+ $('#notes-list').innerHTML = NOTES.map(n =>
+ `<div class="list-row tap" data-note="${n.id}"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:22px;">${n.emo}</span><div><div style="font-size:13.5px;font-weight:600;">${n.title}</div><div style="font-size:11.5px;color:var(--text-sub);">${n.date} · 🔒 잠김</div></div></div><span style="color:var(--text-sub);">›</span></div>`
+ ).join('');
+ function openNote(id) {
+ const n = NOTES.find(x => x.id === id);
+ const render = () => {
+ $('#note-viewer').innerHTML = `<div class="note-paper"><h3>${n.emo} ${n.title}</h3>${n.lines.map(l => `<div class="note-bullet">${l}</div>`).join('')}</div>`;
+ };
+ if (!secureUnlocked) {
+ toast('Face ID 인증 중…');
+ setTimeout(() => { secureUnlocked = true; toast('🔓 메모 잠금 해제됨'); render(); }, 700);
+ } else render();
+ }
+
+ /* ==================== ALARMS ==================== */
+ function renderAlarms() {
+ $('#alarms-list').innerHTML = ALARMS.map((a, i) =>
+ `<div class="list-row ${a.on ? '' : 'alarm-off'}"><div><div class="alarm-time">${a.time}</div><div style="font-size:12px;color:var(--text-sub);margin-top:2px;">${a.label}</div></div><div class="switch tap ${a.on ? 'on' : ''}" data-alarm="${i}"><div class="switch-knob"></div></div></div>`
+ ).join('');
+ }
+ renderAlarms();
+
+ /* ==================== CART ==================== */
+ $('#cart-items-list').innerHTML = CART.map((c, i) =>
+ `<div class="album-card" style="flex-direction:column;align-items:stretch;"><div class="tap" data-cart="${i}" style="display:flex;gap:12px;align-items:center;"><span style="font-size:30px;">${c.emo}</span><div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:700;">${c.name}</div><div style="font-size:11.5px;color:var(--text-sub);margin-top:3px;">${c.meta}</div><div style="font-size:12.5px;color:var(--atlas-accent);font-weight:700;margin-top:5px;">${c.price}</div></div></div><div style="display:flex;gap:8px;margin-top:12px;"><button class="pill-btn tap" style="flex:1;" data-cart-hold="${i}">보류</button><button class="pill-btn tap" style="flex:1;background:var(--atlas-green);" data-cart-pay="${i}">결제</button></div></div>`
+ ).join('');
+
+ /* ==================== DEVICE ==================== */
+ $('#device-specs-body').innerHTML = DEVICE_SECTIONS.map((s, si) => {
+ let inner;
+ if (s.toggles) {
+ inner = s.toggles.map((t, ti) => `<div class="list-row"><span style="font-size:13px;">${t[0]}</span><div class="switch tap ${t[1] ? 'on' : ''}" data-devtoggle="${si}:${ti}"><div class="switch-knob"></div></div></div>`).join('');
+ } else {
+ inner = s.rows.map(r => `<div class="list-row"><span style="font-size:13px;color:var(--text-sub);">${r[0]}</span><span style="font-size:13px;font-weight:600;text-align:right;${r[1] === 'Aurélie' ? 'color:var(--pink-auri);' : ''}">${r[1]}</span></div>`).join('');
+ }
+ return `<div class="section-label">${s.label}</div><div class="card-list">${inner}</div>`;
+ }).join('');
+
+ /* ==================== CAMERA ==================== */
+ const hiddenAlbum = ALBUMS.find(a => a.id === 'hidden');
+ function addShots(n) {
+ hiddenAlbum.count += n;
+ $('#cam-counter').textContent = `Hidden Album · ${hiddenAlbum.count}장`;
+ renderAlbums();
+ }
+
+ /* ==================== DYNAMIC ISLAND ==================== */
+ const ISLAND = [
+ { label: '♯02', msg: '#02 · 월드 챔피언십 1위 · 299 pt' },
+ { label: '♪ 🌙', msg: '지금 재생 중: Debussy — Clair de Lune (오렐리 수면용)' },
+ { label: '84%', msg: '배터리 84% · 저전력 모드 OFF' }
+ ];
+ let islandIdx = 0;
+
+ /* ==================== EVENT DELEGATION ==================== */
+ document.addEventListener('click', function (e) {
+ const t = e.target;
+ let n;
+
+ if ((n = t.closest('[data-digit]'))) { pressDigit(n.dataset.digit); return; }
+ if ((n = t.closest('[data-action]'))) {
+ const act = n.dataset.action;
+ if (act === 'faceid') faceId();
+ else if (act === 'del') { pin = pin.slice(0, -1); renderDots(); }
+ else if (act === 'lock-now') lockNow();
+ else if (act === 'wallpaper-inspect') openSheet('WALLPAPER', 'Kyoto, Jul · 소매 끝 손가락',
+ '7월 교토 극비 여행 때 아라시야마 대나무숲에서 찍은 사진을 크롭한 배경.\n\n얼굴은 없다. 연분홍 유카타 소매 끝과, 그 소매 밖으로 나와 이반의 검지를 붙잡은 손가락 두 개만 남겼다.\n\n누가 화면을 봐도 오렐리인 줄 모르게 하려는 의도. 원본은 숨겨진 앨범에만 있다.');
+ return;
+ }
+ if ((n = t.closest('[data-nav="back"]'))) { back(); return; }
+ if ((n = t.closest('[data-subapp]'))) { openSubapp(n.dataset.subapp); return; }
+ if ((n = t.closest('[data-folder]'))) { openFolder(n.dataset.folder); return; }
+ if ((n = t.closest('[data-open]'))) { openScreen(n.dataset.open, { filter: n.dataset.filter }); return; }
+ if ((n = t.closest('[data-chat]'))) { openChat(n.dataset.chat); return; }
+ if ((n = t.closest('[data-call]'))) {
+ const c = CALL_LOGS[+n.dataset.call];
+ openSheet('CALL LOG · ' + c.time, c.name, c.meta + '\n\n' + c.detail); return;
+ }
+ if ((n = t.closest('[data-album]'))) { openAlbum(n.dataset.album); return; }
+ if ((n = t.closest('[data-photo]'))) {
+ const p = currentAlbum.photos[+n.dataset.photo];
+ openSheet((currentAlbum.hidden ? 'HIDDEN · ' : 'PHOTO · ') + p.tag, p.emo + ' ' + p.title, p.detail || '', p.img); return;
+ }
+ if ((n = t.closest('[data-tab]'))) { const x = SAFARI_TABS[+n.dataset.tab]; openSheet('OPEN TAB · ' + x.domain, x.title, x.sub + '\n\n' + x.detail); return; }
+ if ((n = t.closest('[data-history]'))) { const x = SAFARI_HISTORY[+n.dataset.history]; openSheet('SEARCH · ' + x.time, '🔍 ' + x.q, x.detail); return; }
+ if ((n = t.closest('[data-bookmark]'))) { const x = SAFARI_BOOKMARKS[+n.dataset.bookmark]; openSheet('BOOKMARK', x.emo + ' ' + x.name, x.detail); return; }
+ if ((n = t.closest('[data-note]'))) { openNote(n.dataset.note); return; }
+ if ((n = t.closest('[data-alarm]'))) {
+ const a = ALARMS[+n.dataset.alarm]; a.on = !a.on; renderAlarms();
+ toast(`${a.time} ${a.on ? '알람 켜짐 (무음 진동)' : '알람 꺼짐'}`); return;
+ }
+ if ((n = t.closest('[data-devtoggle]'))) {
+ const [si, ti] = n.dataset.devtoggle.split(':').map(Number);
+ const tg = DEVICE_SECTIONS[si].toggles[ti]; tg[1] = !tg[1];
+ n.classList.toggle('on', tg[1]);
+ toast(`${tg[0]} · ${tg[1] ? 'ON' : 'OFF'}`); return;
+ }
+ if ((n = t.closest('[data-cart]'))) { const c = CART[+n.dataset.cart]; openSheet('PRIVATE ORDER', c.emo + ' ' + c.name, c.meta + '\n' + c.price + '\n\n' + c.detail); return; }
+ if ((n = t.closest('[data-cart-pay]'))) {
+ const i = +n.dataset.cartPay;
+ toast(i === 0 ? 'Face ID 승인 직전에 취소함 · 8번째. 아직 타이밍이 아니다.' : '재입고 전이라 결제 불가 · 알림 대기 유지'); return;
+ }
+ if ((n = t.closest('[data-cart-hold]'))) { toast('보류 유지 · 오렐리 몰래 진행 중'); return; }
+ });
+
+ $('#home-indicator-btn').addEventListener('click', goHome);
+ $('#sheet-close-btn').addEventListener('click', closeSheet);
+ $('#detail-modal').addEventListener('click', e => { if (e.target.id === 'detail-modal') closeSheet(); });
+ $('#folder-close-btn').addEventListener('click', closeFolder);
+ $('#folder-modal').addEventListener('click', e => { if (e.target.id === 'folder-modal') closeFolder(); });
+
+ $('#dynamic-island').addEventListener('click', () => {
+ islandIdx = (islandIdx + 1) % ISLAND.length;
+ $('#island-label').textContent = ISLAND[islandIdx].label;
+ toast(ISLAND[islandIdx].msg);
+ });
+ $('#lock-info-pill').addEventListener('click', () => openSheet('DEVICE', 'Privacy Glass · Aramid Carbon',
+ '측면 30° 밖에서는 화면이 까맣게 보이는 프라이버시 필름.\n케이스는 레이싱 슈트와 같은 아라미드 카본 소재.\n\n패독에서 옆 사람이 화면을 훔쳐보는 걸 질색해서 시즌 시작 전에 교체했다.'));
+ $('#lock-brno-widget').addEventListener('click', () => openSheet('NEXT ROUND · R11', 'Czech GP · Brno Automotodrom',
+ '금요일 오후 Pre-Q 시간대 강수 확률 65%\n아침 숲 구역 체감 14–16°C · 현재 18°C\n\n전용기: 내일(08.13 목) 15:00 Le Mans → Brno\n챔피언십: 1위 · 299 pt · 시즌 6승'));
+ $('#safari-bar-tap').addEventListener('click', () => toast('시크릿 모드 해제됨 — 검색 기록이 그대로 남습니다'));
+ $('#weird-usagi-row').addEventListener('click', () => openSheet('SCREENSHOT · 일요일 밤', '🐰 우사기 야광봉 괴성 짤방',
+ '오렐리가 보던 영상을 일시정지하고 캡처한 것. 야광봉을 들고 소리를 지르는 노란 토끼.\n\n왜 웃긴지 끝내 이해하지 못해 연구하듯 째려보다가 지우지 못했다. 사진첩에서 유일하게 업무도 오렐리도 아닌 사진.'));
+
+ $('#toggle-emoji-btn').addEventListener('click', () => $('#emoji-popover').classList.toggle('show'));
+ $('#insert-thumb-btn').addEventListener('click', () => { const i = $('#chat-input'); i.value += '👍'; i.focus(); });
+ $('#chat-send-btn').addEventListener('click', sendMessage);
+ $('#chat-input').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); sendMessage(); } });
+
+ $('#shutter-btn').addEventListener('click', () => { addShots(1); toast('📷 무음 촬영 · 숨겨진 앨범에 저장됨'); });
+ $('#cam-burst-btn').addEventListener('click', () => { addShots(30); toast('📷 무음 30장 연사 완료 · 한 장도 안 지울 예정'); });
+
+ document.addEventListener('keydown', e => {
+ if (current !== 'screen-lock' || e.target.tagName === 'INPUT') return;
+ if (/^[0-9]$/.test(e.key)) pressDigit(e.key);
+ else if (e.key === 'Backspace') { pin = pin.slice(0, -1); renderDots(); }
+ });
+});
+</script>
+</body>
+</html>
